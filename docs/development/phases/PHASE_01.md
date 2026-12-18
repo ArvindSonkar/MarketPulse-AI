@@ -6,11 +6,11 @@ Establish a reproducible repository and local service skeleton without introduci
 
 ## Entry and exit gates
 
-P1-T01 is COMPLETED; all other tasks are NOT_STARTED. Phase 01 remains IN_PROGRESS (1/6 tasks complete). Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
+P1-T01 and P1-T02 are COMPLETED; all other tasks are NOT_STARTED. Phase 01 remains IN_PROGRESS (2/6 tasks complete). Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
 
 ## Validation convention
 
-Commands run from the repository root. P1-T01's validators exist and have passed; commands under P1-T02 through P1-T06 remain **future acceptance targets**, with no application/tests yet. Implement the named checks as part of each task, resolve supported tool versions, and record actual commands/results in SESSION_LOG.md. Use a disposable local test database for integration tests; never production data. Tests use synthetic fixtures/mocked providers, require no paid calls and must exercise the acceptance criteria. If a command changes, update this contract and explain why. Run `python scripts/validate_workflow.py` after documentation updates as well.
+Commands run from the repository root. P1-T01 repository checks and P1-T02 backend checks now exist; P1-T03 through P1-T06 commands remain **future acceptance targets**. Backend commands below use the isolated Windows interpreter; Linux uses backend/.venv/bin/python or the locked uv environment. Implement later checks within their task and record actual results. Use disposable local test data for integration, never production data. Tests use synthetic fixtures/mocks and no paid calls. Document changes to acceptance commands with a reason.
 
 ## P1-T01 — Repository scaffold and toolchain decisions
 
@@ -41,11 +41,18 @@ Completion evidence (2026-12-18): all nine deliverables exist; both commands pas
 - Validation commands:
 
 ```powershell
-python -m pytest backend/tests/test_health.py backend/tests/test_settings.py
+backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/test_health.py backend/tests/test_settings.py
+backend/.venv/Scripts/ruff.exe check backend
+backend/.venv/Scripts/ruff.exe format --check backend
+backend/.venv/Scripts/python.exe -m mypy --config-file backend/pyproject.toml backend/src
+python scripts/validate_workflow.py
+python scripts/validate_foundation.py
 ```
 
-- Status: NOT_STARTED
+- Status: COMPLETED
 - Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+Completion evidence (2026-12-18): source, tests and lockfile survived interruption. All listed checks pass under the isolated CPython 3.13.18 environment: 33 tests with warnings as errors, lint/format, strict source types and both repository validators. Locked offline sync/check and three real loopback startup scenarios also pass; see SESSION_LOG.md. Default readiness is service-only; required dependencies without a concrete check return 503. No database/Redis/provider adapter is implemented in this task. Linux/full-stack behavior is unverified and belongs to later work.
 
 ## P1-T03 — Next.js dashboard skeleton
 

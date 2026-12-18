@@ -86,3 +86,63 @@ Append concise factual checkpoints; do not replace earlier sessions. Never inven
 ### Staged-review correction
 
 The first real staged git diff --cached --check found extra blank lines at EOF in ROADMAP.md, TASK_TRACKER.md and all 12 phase documents. Earlier empty-index checks could not detect them. Removed only those final blank lines; all task content/statuses are unchanged. Re-run the staged whitespace gate and both validators before committing. No new feature or task was implemented.
+
+## 2026-12-18 — P1-T02 — recovery and pre-implementation checkpoint
+
+- Started: 2026-12-18T16:32:35+05:30. Scope: only FastAPI service skeleton; no commit/push.
+- Work performed: Followed AGENTS.md read order, read foundation/issues/current phase, inspected actual repository and tracked/untracked changes. Clean main at c074cf9a14ff621984add09442000529e432d3d4; local origin/main matches. P0-T01/P1-T01 verified, no interrupted task; selected P1-T02 and marked IN_PROGRESS before implementation.
+- Files changed: state, tracker, handover, Phase 01 and this log.
+- Commands executed: UTF-8 Get-Content; command-scoped Git status/diff/diff --cached/log/branch/rev-parse; rg file/instruction inventory; Get-Date/Get-Command; python --version; python scripts/validate_workflow.py; python scripts/validate_foundation.py.
+- Results: Both validators PASS. Python 3.10.6 available; uv/py absent from PATH. No application exists yet.
+- Remaining work: Isolated uv/CPython 3.13 provisioning, locked backend manifest/source/tests, runtime/startup evidence and documentation updates.
+- Blockers: None confirmed; required tool/dependency network actions may require sandbox escalation.
+- Next action: Complete P1-T02 only, preserving checkpoints after meaningful changes.
+
+### P1-T02 tooling checkpoint
+
+- Work: created ignored tmp/tooling venv with existing Python 3.10; installed uv 0.14.0 from PyPI; installed uv-managed standard CPython 3.13.18 under ignored tmp/python. No global Python replacement or AI model download.
+- Commands: python -m venv tmp/tooling; tmp/tooling/Scripts/python.exe -m pip install --disable-pip-version-check --no-cache-dir uv; local uv --version, python install 3.13 --no-bin, python find --managed-python 3.13, python list --only-installed, with workspace-local UV_PYTHON_INSTALL_DIR/UV_CACHE_DIR.
+- Result: installation and discovery succeeded. Optional registry registration denied; interpreter cache persistence warned about access. Explicit runtime path is available; dependency sync and tests will establish usability. No elevated retry needed for the successful install itself.
+- Remaining: backend manifest/source/tests/lock, validation and final documentation.
+
+## 2026-12-18 — P1-T02 — interruption recovery and first validation
+
+- Recovery timestamp: 2026-12-18T16:41:24+05:30. User requested recovery after usage interruption. Retained all work; actual source was ahead of the tooling-only persisted checkpoint.
+- Recovered work: backend/.python-version, pyproject.toml, uv.lock, four source modules and three test modules. Pending uv sync result collected: SUCCESS, 31 packages installed including FastAPI 0.168.3, Pydantic 2.14.4, pydantic-settings 2.16.4, Starlette 1.10.0 and Uvicorn 0.58.0 under CPython 3.13.18.
+- Inspection: Git status/diff/diff --cached/log and untracked source/manifest/lock; state/log re-read, previous AGENTS/foundation/phase context retained. No staged changes or other implementation task. main stays c074cf9.
+- Commands: both repository validators (default foundation mode); backend/.venv/Scripts/python.exe -m pytest backend/tests/test_health.py backend/tests/test_settings.py; backend/.venv/Scripts/ruff.exe check backend; ruff format --check backend; .venv/Scripts/python.exe -m mypy src from backend.
+- Results: validators PASS; pytest 33 PASS with Starlette's deprecated httpx warning; mypy PASS (four source files). Ruff FAILED: one E501, three files require formatting. Status set FAILED_VALIDATION; no completion claim.
+- Next: preserve existing implementation, correct formatting and test-client dependency, validate locked environment/startup and update docs. No task after P1-T02 started.
+
+### P1-T02 recovered implementation validation — 2026-12-18T16:44:25+05:30
+
+- Work: resumed IN_PROGRESS, formatted three existing files and replaced deprecated httpx with httpx2 2.18.1 after reading installed Starlette's compatibility code. uv.lock updated; obsolete httpx/httpcore/certifi removed by exact locked sync. No source restart.
+- Commands: local Ruff format backend; local uv add --project backend --dev httpx2; uv sync --project backend --locked --offline; uv lock --project backend --check --offline; backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/test_health.py backend/tests/test_settings.py; Ruff check backend and format --check backend; .venv/Scripts/python.exe -m mypy src from backend; inline stdlib subprocess/urllib live Uvicorn smoke harness on ephemeral loopback ports.
+- Results: 33 tests PASS with zero warnings; lint/format PASS (8 files); strict mypy PASS (4 source files); locked offline sync/check PASS. Live service health/readiness PASS 200/200, required missing dependency PASS 200/503, invalid APP_ENV startup fails with nonzero exit and raw input absent from process logs. All child processes stopped in finally blocks.
+- Remaining work: documentation reconciliation, tool/version provenance and final repository checks. P1-T02 remains IN_PROGRESS; no later task started.
+
+## 2026-12-18 — P1-T02 — recovered task completion
+
+- Timestamp: 2026-12-18T16:48:43+05:30. P1-T02 COMPLETED; Phase 01 is 2/6 complete. Last committed checkpoint remains c074cf9; no commit/push/staging in this session.
+- Recovery result: kept the previously written application/tests/manifest/lock; collected successful dependency installation instead of restarting it. Fixed formatting/deprecated client dependency, verified the recovered service and replaced stale recovery/setup notes with executable instructions.
+- Implemented behavior: FastAPI factory with startup-only validated settings; no implicit dotenv lookup; free-only selectors, zero budget and rejection of paid/live flags; masked unused credentials; /health liveness; /ready service-only default with missing/failed/timed-out required checks returning redacted 503 responses. No external adapters activated.
+- New files (10): backend/.python-version, backend/pyproject.toml, backend/uv.lock; backend/src/marketpulse_api/__init__.py, config.py, health.py, main.py; backend/tests/conftest.py, test_health.py, test_settings.py.
+- Modified files (15): .env.example, AGENTS.md, CHANGELOG.md, README.md, ROADMAP.md, backend/README.md, docs/architecture/FOUNDATION.md, docs/development/DEVELOPMENT_STATE.md, HANDOVER.md, KNOWN_ISSUES.md, MASTER_PLAN.md, SESSION_LOG.md, TASK_TRACKER.md, phases/PHASE_01.md, toolchain.json.
+- Final commands/results: backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/test_health.py backend/tests/test_settings.py — 33 PASS, no warnings; backend/.venv/Scripts/ruff.exe check backend — PASS; Ruff format --check backend — PASS (8 files); backend/.venv/Scripts/python.exe -m mypy --config-file backend/pyproject.toml backend/src — PASS (4 source files); both repository validators/default foundation — PASS; command-scoped git diff --check — PASS. Locked offline sync/check and three real Uvicorn smoke scenarios passed at the previous checkpoint.
+- Acceptance: minimal source/manifest/lock/startup docs/tests exist; expected health status verified; required unavailable dependencies produce safe 503 responses; invalid configuration fails without raw inputs in logs; import/startup/health make no provider calls. All P1-T02 criteria verified within the service skeleton scope.
+- Limits/blockers: no blocker. Windows x86-64 verified only; concrete database/Redis checks, Linux/full-stack services, frontend, providers, ML and production security remain future work. Optional registry/cache warnings are documented; explicit paths and locked sync work.
+- Remaining work: preserve uncommitted files for review. Next implementation task is P1-T03 only in a new authorized session. No paid APIs, subscriptions, private data or AI models used. All smoke servers stopped; tooling/.venv/cache remain ignored.
+- Recommended commit when authorized: feat: initialize FastAPI service skeleton [P1-T02]. Exact next-session instructions are in HANDOVER.md. Stop at this task boundary.
+
+## 2026-12-18 - P1-T02 authorized Git checkpoint preparation
+
+- Started: 2026-12-18T17:19:31+05:30. User explicitly authorized committing and pushing completed P1-T02 with message `feat: initialize FastAPI service skeleton [P1-T02]`. No new implementation task is authorized.
+- Recovery/review: read AGENTS.md, project/foundation/phase documents and development records; inspected status, tracked/staged diffs, all ten untracked backend files, lock metadata, branch, log and remote. P1-T02 completion agrees with source and tests. P0-T01/P1-T01/P1-T02 remain COMPLETED; P1-T03 and all 48 later tasks remain NOT_STARTED.
+- Validation rerun: `python scripts/validate_workflow.py` and `python scripts/validate_foundation.py` (default mode) PASS; `backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/test_health.py backend/tests/test_settings.py` reports 33 PASS with no warnings; `backend/.venv/Scripts/ruff.exe check backend` PASS; `backend/.venv/Scripts/ruff.exe format --check backend` PASS (8 files); `backend/.venv/Scripts/python.exe -m mypy --config-file backend/pyproject.toml backend/src` PASS (4 source modules). Local `uv lock --project backend --check --offline` PASS (32 packages). Earlier real loopback smoke evidence remains recorded above; no production/Linux integration claim is added.
+- Security review: all 25 candidate files are small UTF-8 project text. No real credential-pattern matches or private financial data found; .env.example credential fields are blank and its database password is REPLACE_LOCALLY. All 32 lock packages use public PyPI or the local editable project; all 117 artifact URLs/hashes validated. Ignore probes exclude environment secrets, virtual environments, tooling, caches, node_modules, data, model files, volumes and builds. No paid provider was activated.
+- Administrative edits: README.md, DEVELOPMENT_STATE.md, HANDOVER.md, KNOWN_ISSUES.md, TASK_TRACKER.md and this log now distinguish the previous implementation session from this authorized checkpoint. Historical session evidence is preserved. No application code changed in this session.
+- Remote at preparation: origin is https://github.com/ArvindSonkar/MarketPulse-AI; local and remote main match c074cf9a14ff621984add09442000529e432d3d4. Explicit staging scope is the 15 modified configuration/documentation files plus ten new backend files (including uv.lock) listed in the preceding completion entry.
+- Remaining checkpoint operations: rerun repository validators after these notes; stage only reviewed paths; review staged stat, whitespace and content; commit with the authorized message; normal push to origin main; verify remote hash equals HEAD and inspect final status. Stop on authentication failure or merge conflict; never force push or rewrite history. This entry records preparation, not an unexecuted publication result. Git history and remote refs are the final checkpoint evidence.
+- Next implementation task: P1-T03 only in a separately authorized session; follow HANDOVER.md's exact recovery prompt. No further task starts during this checkpoint.
+
+Checkpoint-note validation correction: the first post-edit workflow check rejected the renamed state label "Last verified commit before checkpoint preparation". Restored the required "Last verified commit" label and kept the historical qualifier in its value; no task status changed. Foundation and Git whitespace checks passed on that run. Both validators must pass again before staging.

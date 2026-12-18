@@ -1,6 +1,6 @@
 # Foundation decisions
 
-Decision ID: P1-T01. Reviewed: 2026-12-18. Scope: repository layout and toolchain policy only. No application, provider, dependency environment, container or executable CI workflow is initialized by this decision.
+Decision ID: P1-T01. Reviewed: 2026-12-18. Original scope: repository layout/toolchain policy. P1-T02 now implements only the minimal backend and its isolated dependency environment; its resolved versions/evidence are recorded below. No provider, container or executable CI workflow exists.
 
 ## Runtime and package-manager decisions
 
@@ -17,6 +17,16 @@ Decision ID: P1-T01. Reviewed: 2026-12-18. Scope: repository layout and toolchai
 These are **version-line selectors, not exact patch locks**. toolchain.json is the canonical decision record and the validator checks agreement with .nvmrc and .python-version. No tool automatically installs or upgrades a runtime from this file. Before initializing each application, resolve the current security-patched version within its selected line, record exact interpreter/runtime/package-manager versions and distribution provenance, pin CI/container versions, and commit the appropriate dependency lock. An unsupported/missing patch or incompatible dependency blocks that implementation task rather than causing a silent fallback. A line change requires updating this record, selectors and validation expectations together.
 
 The evidence establishes a reasonable toolchain choice, not full-stack execution compatibility. Full package resolution, binary-wheel availability, native library behavior and integration tests remain acceptance requirements of the implementing tasks. Do not pre-install ML dependencies in the minimal backend task.
+
+### P1-T02 resolved backend toolchain
+
+Standard CPython **3.13.18**, uv **0.14.0** and uv_build **0.14.0** were provisioned and exercised on Windows x86-64. The exact backend interpreter is pinned in [backend/.python-version](../../backend/.python-version); root selectors retain their reviewed release lines. uv was installed from PyPI into ignored tmp/tooling using the existing Python 3.10, and uv's python-build-standalone distribution was installed into ignored tmp/python. The application uses backend/.venv; global Python was not replaced. Optional registry registration was denied, but explicit interpreter discovery and execution succeeded.
+
+[backend/pyproject.toml](../../backend/pyproject.toml) and [backend/uv.lock](../../backend/uv.lock) define/lock the implemented service. Resolved direct runtime versions: FastAPI 0.168.3, Pydantic 2.14.4, pydantic-settings 2.16.4, Uvicorn 0.58.0. Development versions: httpx2 2.18.1, pytest 9.2.0, Ruff 0.17.8, mypy 1.20.2. Starlette 1.10.0 deprecated its httpx fallback, so the test client uses httpx2. No ML/data-provider dependencies were installed. Exact transitive artifacts/hashes are in uv.lock; use locked sync and deliberately update the lock when changing dependencies.
+
+Evidence: locked offline sync/check; 33 offline tests with warnings as errors; lint/format and strict source type checks; three real loopback Uvicorn scenarios (healthy, missing required check, redacted invalid startup). This does not establish Linux, database, Redis, provider or production readiness. [Backend setup and contracts](../../backend/README.md) give exact commands. Settings are loaded at lifespan startup, with no network on import; default readiness certifies service_only, not future dependencies.
+
+Implementation references reviewed: [FastAPI testing](https://fastapi.tiangolo.com/tutorial/testing/), [Pydantic settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/), [uv managed Python](https://docs.astral.sh/uv/guides/install-python/). Installed Starlette testclient source supplied the concrete httpx2 compatibility requirement when its public documentation endpoint was unavailable.
 
 ## Compatibility evidence
 
@@ -48,7 +58,7 @@ Keep all paid providers disabled and a zero budget in .env.example. Credentials 
 
 ## Windows setup and provisioning sequence
 
-This is a future setup sequence, not an installation performed by P1-T01:
+This sequence records the provisioning policy; P1-T02 completed the backend portion described above. Frontend and infrastructure provisioning remain future work:
 
 1. Keep the existing Windows checkout and all uncommitted work. Check Get-Command and --version for tools; use UTF-8 when reading Markdown with Windows PowerShell. Do not change global Git ownership exceptions.
 2. For P1-T02, provision a supported stable uv and a current CPython 3.13 patch through the normal permission mechanism. Verify uv --version and the exact interpreter path/version; record provenance. Use a backend-local .venv and uv.lock. Documentation validators also run on the existing Python 3.10 because they use only its standard library; that does not qualify it for application development.
@@ -69,17 +79,17 @@ This is a future setup sequence, not an installation performed by P1-T01:
 | wsl.exe | Found on PATH | Distribution/version/readiness not checked; presence is not operational proof. |
 | docker, psql, redis-server, ollama, gh, py | Not found on PATH | Installations outside PATH unknown; provision only when needed by the relevant task. |
 
-There is no runtime, dependency, license or end-to-end integration validation beyond the specific source/inventory evidence above. No subscription, model download, dependency installation, paid API call, commit or push occurred.
+The table records the historical P1-T01 inventory. P1-T02 added the isolated Python/uv/backend environment described above; Node and Linux infrastructure remain unchanged. No full-stack integration, provider-license or production validation has occurred. No subscriptions, models or paid API calls were used. This implementation session did not commit or push.
 
 ## Validation and scope boundary
 
 From the repository root, run with the available Python interpreter:
 
 ```powershell
-python scripts/validate_foundation.py --scaffold-only
+python scripts/validate_foundation.py
 python scripts/validate_workflow.py
 ```
 
 The foundation validator checks required documents/paths, declaration types and agreement, supported chosen lines, Linux worker policy, safe flags, decision sections, links and whitespace. --scaffold-only additionally requires the frontend/backend/infra/workflows directories to contain only their placeholder README files. It does not inspect installed runtime versions, download anything or prove application compatibility. After later application initialization, use its default mode to check decisions without rejecting legitimate source files.
 
-No application lint/typecheck/build/test command exists yet. Those checks are not applicable to P1-T01. Update [state](../development/DEVELOPMENT_STATE.md), [tracker](../development/TASK_TRACKER.md), [handover](../development/HANDOVER.md), [log](../development/SESSION_LOG.md) and the phase contract after validation, then stop. P1-T02 is next in tracker order.
+Backend tests/lint/type checks now exist; see backend/README.md. The original scaffold-only check is historical and should not be run against legitimate application source. Update [state](../development/DEVELOPMENT_STATE.md), [tracker](../development/TASK_TRACKER.md), [handover](../development/HANDOVER.md), [log](../development/SESSION_LOG.md) and the phase contract after validation, then stop. P1-T03 is next in tracker order after P1-T02 completion.

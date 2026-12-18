@@ -53,4 +53,4 @@ Only use NOT_STARTED, IN_PROGRESS, COMPLETED, BLOCKED or FAILED_VALIDATION for t
 
 ## Repository-specific notes
 
-The bootstrap creates documentation only. Application services, migrations, tests and CI in the plan do not exist yet. Use the inventory and exact next steps in HANDOVER.md. If this sandbox reports dubious Git ownership, use the documented command-scoped exception for this specific inspected repository; do not set a wildcard or change global settings.
+The bootstrap and scaffold exist, and P1-T02 adds a minimal backend with tests. Frontend, migrations, workers, providers and CI remain planned. Use the current inventory and exact next steps in HANDOVER.md; run foundation validation in default mode after application initialization. If this sandbox reports dubious Git ownership, use the documented command-scoped exception for this specific inspected repository; do not set a wildcard or change global settings.

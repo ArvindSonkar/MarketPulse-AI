@@ -28,7 +28,7 @@ git -c safe.directory=C:/Users/arso0922/Desktop/MarketPulse/MarketPulse-AI statu
 | --- | --- | --- | --- | --- |
 | P0-T01 | Initialize persistent development workflow | None | COMPLETED | [Bootstrap](#bootstrap-task) |
 | P1-T01 | Repository scaffold and toolchain decisions | P0-T01 | COMPLETED | [Phase 01](phases/PHASE_01.md) |
-| P1-T02 | FastAPI service skeleton | P1-T01 | NOT_STARTED | [Phase 01](phases/PHASE_01.md) |
+| P1-T02 | FastAPI service skeleton | P1-T01 | COMPLETED | [Phase 01](phases/PHASE_01.md) |
 | P1-T03 | Next.js dashboard skeleton | P1-T01 | NOT_STARTED | [Phase 01](phases/PHASE_01.md) |
 | P1-T04 | Local infrastructure stack | P1-T02 | NOT_STARTED | [Phase 01](phases/PHASE_01.md) |
 | P1-T05 | Offline CI and quality checks | P1-T02, P1-T03 | NOT_STARTED | [Phase 01](phases/PHASE_01.md) |
@@ -78,4 +78,6 @@ git -c safe.directory=C:/Users/arso0922/Desktop/MarketPulse/MarketPulse-AI statu
 | P12-T03 | Performance and release validation | P12-T02 | NOT_STARTED | [Phase 12](phases/PHASE_12.md) |
 | P12-T04 | Production handover and release decision | P12-T03 | NOT_STARTED | [Phase 12](phases/PHASE_12.md) |
 
-P0-T01 and **P1-T01** are COMPLETED with recorded validation. The remaining 49 tasks are NOT_STARTED. Next in tracker order: **P1-T02**, whose P1-T01 dependency is satisfied; implement it only in a new authorized session. This session stops at P1-T01.
+P0-T01/P1-T01 remain verified at c074cf9. **P1-T02 is COMPLETED** after interruption recovery and actual acceptance validation. Phase 01 has 2/6 tasks complete. All 48 later tasks remain NOT_STARTED. Next in tracker order: **P1-T03**; do not start it in this session.
+
+P1-T02 evidence: 33 tests with warnings as errors, Ruff lint/format, strict mypy, locked offline sync/check, three actual loopback startup scenarios, both repository validators and Git whitespace checks pass. Source/tests/lock and exact versions are included in the authorized P1-T02 checkpoint scope; inspect Git history for publication evidence; no paid services or later task was activated.

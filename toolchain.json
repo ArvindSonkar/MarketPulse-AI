@@ -10,7 +10,11 @@
     "version": "3.13",
     "implementation": "cpython",
     "requires_python": ">=3.13,<3.14",
-    "package_manager": "uv"
+    "package_manager": "uv",
+    "resolved_version": "3.13.18",
+    "package_manager_version": "0.14.0",
+    "pin_file": "backend/.python-version",
+    "distribution": "uv-managed python-build-standalone"
   },
   "patch_policy": "resolve-current-patch-and-pin-at-initialization",
   "platform": {

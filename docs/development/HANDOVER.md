@@ -1,101 +1,100 @@
 # Handover
 
-Last updated: 2026-12-18T16:21:11+05:30 (Asia/Calcutta; initial Git-checkpoint preparation).
+Last updated: 2026-12-18T17:21:01+05:30 (Asia/Calcutta).
 
 ## Current implementation state
 
-**P0-T01 and P1-T01 are COMPLETED with verified evidence.** Phase 01 is IN_PROGRESS with 1/6 tasks complete; all 49 later tasks are NOT_STARTED. The Git-checkpoint session is authorized only to review, commit and push existing completed work. The next implementation task is **P1-T02: FastAPI service skeleton**, in a subsequent authorized session.
+**P1-T02 is COMPLETED after interruption recovery. Stop here for this session.** P0-T01/P1-T01 remain verified. Phase 01 is IN_PROGRESS with 2/6 tasks complete; all 48 later tasks are NOT_STARTED. The next eligible task in tracker order is **P1-T03: Next.js dashboard skeleton**.
 
-The repository contains documentation, toolchain declarations, placeholder service directories and two standard-library validators. No frontend/backend application, provider, database schema, worker, ML model, paper ledger, executable CI or application tests exist.
+The minimal backend implements typed configuration, /health and /ready, an application factory, dependency locking and offline tests. Frontend/infra/CI remain placeholders. No database/provider adapter, worker, model, ingestion, backtest, paper ledger or live trading exists.
 
-This initial Git checkpoint on main covers 34 reviewed files: 25 preserved bootstrap files plus nine scaffold files, with recovery metadata updated for publication. At session entry all were untracked and HEAD did not exist. The configured origin is https://github.com/ArvindSonkar/MarketPulse-AI; git ls-remote origin succeeded and advertised no refs before checkpoint creation. The user explicitly authorized a normal commit and push. Resolve the checkpoint hash with git log -1 --format=%H and verify remote equality on recovery; this document does not predict a future push result. A commit cannot contain its own hash, so Git history is the authoritative checkpoint identifier.
+Checkpoint preparation began on main at **c074cf9a14ff621984add09442000529e432d3d4**, matching remote main. The user explicitly authorized committing and normally pushing P1-T02: 10 new backend files and 15 modified configuration/documentation files. The commit message is `feat: initialize FastAPI service skeleton [P1-T02]`. This note records preparation; inspect Git history and remote refs for the resulting hash and publication evidence. P1-T03 is not authorized in this checkpoint session.
 
-## Completed work
+## Previous interruption checkpoint and recovered work
 
-- Recovered all required documents, actual files, branch/diffs and tools; revalidated Phase 0 instead of trusting recorded status.
-- Verified every requested master-plan capability: free/paid adapters and configuration switching; zero additional subscription default; Groww data API; global news; Nifty 500; outcome evaluation; supervised learning and champion-challenger; historical backtesting; comparison experiments and budget enforcement; no live trading. Clarified budget reservations/caps in the master plan.
-- Added frontend/backend/infra/CI README placeholders and a sourced foundation architecture record.
-- Declared Node 24/npm 11 and standard CPython 3.13/uv. Selected Linux workers and WSL2/Linux containers for Windows service development.
-- Added offline foundation validation with an optional historical scaffold-only guard; verified failures are detected and later legitimate source files are allowed in default mode.
-- Updated project/development status, checkpoints, known issues and session evidence.
+The last persisted checkpoint described isolated tooling only, but actual repository contents already held the backend manifest, source and tests, and uv sync was finishing. Recovery collected its successful result, found uv.lock and the installed environment, and preserved all existing files.
 
-## Incomplete work
+The first recovered checks passed 33 tests and strict source types but failed Ruff formatting and emitted Starlette's deprecated httpx warning. Formatting was corrected and httpx replaced with httpx2 2.18.1; the locked environment was synchronized. Failure evidence and subsequent passing results remain in SESSION_LOG.md. No phase or project was restarted.
 
-P1-T02 must provision the required backend toolchain as needed, record exact versions, initialize a minimal FastAPI service with typed configuration, locked dependencies, health/readiness behavior and focused tests. No ingestion, prediction, ML library installation, database stack, frontend initialization or CI work belongs in that task.
+## Completed work and relevant files
 
-Node 24/npm 11 provisioning belongs to P1-T03; Linux Docker services and service versions belong to P1-T04. Current declarations are release-line selectors; exact runtime patches, uv/npm versions, dependency locks and immutable CI/container pins must be recorded at initialization. Do not infer installation or full-stack compatibility from the decision files.
+- [Backend README](../../backend/README.md): exact setup/start/stop/validation commands, endpoint contracts and consumed settings.
+- [Backend manifest](../../backend/pyproject.toml), [uv.lock](../../backend/uv.lock), [Python pin](../../backend/.python-version): reproducible service with CPython 3.13.18 and uv 0.14.0.
+- [config.py](../../backend/src/marketpulse_api/config.py): frozen typed settings and redacted startup failures; free-only choices, zero budget, paid/live flags rejected.
+- [main.py](../../backend/src/marketpulse_api/main.py), [health.py](../../backend/src/marketpulse_api/health.py): startup-only settings, lifecycle readiness and bounded async check hooks.
+- [Health tests](../../backend/tests/test_health.py), [settings tests](../../backend/tests/test_settings.py), [fixtures](../../backend/tests/conftest.py): 33 cases, isolated configuration and external-network guards.
+- [FOUNDATION.md](../architecture/FOUNDATION.md) and [toolchain.json](../../toolchain.json): resolved versions, interpreter provenance and platform decisions.
+- [.env.example](../../.env.example): consumed subset and readiness defaults; no actual credentials.
+- [State](DEVELOPMENT_STATE.md), [tracker](TASK_TRACKER.md), [Phase 01](phases/PHASE_01.md), [session log](SESSION_LOG.md), [issues](KNOWN_ISSUES.md): status, acceptance evidence and limitations.
 
-## Relevant files
+## Validation evidence and pending tests
 
-- [AGENTS.md](../../AGENTS.md), [README.md](../../README.md), [MASTER_PLAN.md](MASTER_PLAN.md): mandatory workflow and scope.
-- [FOUNDATION.md](../architecture/FOUNDATION.md): sourced runtime/package-manager decisions, Windows setup and service boundaries.
-- [toolchain.json](../../toolchain.json), [.nvmrc](../../.nvmrc), [.python-version](../../.python-version): canonical decisions and matching selectors.
-- [backend/README.md](../../backend/README.md): the next service boundary and future uv workflow.
-- [PHASE_01.md](phases/PHASE_01.md), [TASK_TRACKER.md](TASK_TRACKER.md), [DEVELOPMENT_STATE.md](DEVELOPMENT_STATE.md): task contracts and status.
-- [SESSION_LOG.md](SESSION_LOG.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md): actual evidence and environment limitations.
-- [Workflow validator](../../scripts/validate_workflow.py), [foundation validator](../../scripts/validate_foundation.py): offline checks.
-- [.env.example](../../.env.example), [.gitignore](../../.gitignore): proposed free defaults and exclusions; unchanged this session.
+All P1-T02 acceptance checks passed on Windows x86-64:
 
-## Pending commands
+- 33 pytest cases with warnings treated as errors; no warnings.
+- Ruff lint and formatting; strict mypy on four source modules.
+- uv locked offline sync and lock consistency check.
+- Both repository validators, using foundation default mode.
+- Real Uvicorn subprocesses on ephemeral loopback ports: /health and /ready return 200/200 by default; required missing dependency returns 200/503; invalid APP_ENV exits nonzero with raw input absent from process logs. Every child server was stopped.
+- Git diff whitespace check.
 
-No acceptance command remains pending for P1-T01. At next-session recovery, read the documents in AGENTS.md order and inspect the untracked files, then run from repository root:
+No P1-T02 test remains pending. Linux/full-stack/database/Redis/provider/model/production tests are future work and were not executed. Default readiness has scope service_only: it does not assert availability of future services. A required database/redis name with no injected adapter fails closed with 503/check_not_registered.
+
+## Pending commands and environment recovery
+
+No completion command remains pending for this task. At next-session recovery, follow AGENTS.md's read order and run from repository root:
 
 ```powershell
 git -c safe.directory=C:/Users/arso0922/Desktop/MarketPulse/MarketPulse-AI status --short --branch --untracked-files=all
 git -c safe.directory=C:/Users/arso0922/Desktop/MarketPulse/MarketPulse-AI diff
 git -c safe.directory=C:/Users/arso0922/Desktop/MarketPulse/MarketPulse-AI diff --cached
-git -c safe.directory=C:/Users/arso0922/Desktop/MarketPulse/MarketPulse-AI branch --show-current
+git -c safe.directory=C:/Users/arso0922/Desktop/MarketPulse/MarketPulse-AI log -5 --oneline
 python scripts/validate_workflow.py
 python scripts/validate_foundation.py
+backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/test_health.py backend/tests/test_settings.py
 ```
 
-Use the scoped Git exception only for the inspected checkout; do not alter global safe.directory. Inspect git log -5 --oneline and git rev-parse HEAD after this checkpoint exists. To verify publication, compare HEAD with git ls-remote origin refs/heads/main and inspect git status --short --branch. If no later code exists, --scaffold-only can recheck the P1-T01 boundary; after P1-T02 creates legitimate source, use the foundation validator's default mode.
+Existing tooling is isolated under ignored tmp/tooling; managed CPython lives under tmp/python; backend/.venv is the application environment. Do not recreate these if they still work. To check/resynchronize the existing locked environment:
 
-Before backend implementation, verify the intended interpreter and uv through their actual paths. Provisioning must follow normal tool permissions. Keep the global Python installation intact; use a backend-local .venv, pyproject.toml and uv.lock. Record exact tool/interpreter versions and provenance. No application start command exists yet.
+```powershell
+$env:UV_PYTHON_INSTALL_DIR = Join-Path (Get-Location) 'tmp/python'
+$env:UV_CACHE_DIR = Join-Path (Get-Location) '.cache/uv'
+tmp/tooling/Scripts/uv.exe sync --project backend --locked --offline
+tmp/tooling/Scripts/uv.exe lock --project backend --check --offline
+```
 
-## Pending tests and validation evidence
+Offline sync needs the cached interpreter/packages. If the environment is missing, use the first-time procedure in backend/README.md and normal download permissions. No global Python replacement is necessary. Do not use global Python 3.10 for application tests; it is sufficient for repository validators only.
 
-Passed in P1-T01:
+For a manual local server, use the README's Uvicorn command with --factory and loopback binding, and stop with Ctrl+C. No background server remains running from this task. Do not use foundation --scaffold-only now; it deliberately rejects legitimate backend source.
 
-- python scripts/validate_foundation.py --scaffold-only: paths, declaration schema/agreement, package managers, Linux/safety policies, decision sections, links, whitespace and absence of application/infra/CI initialization.
-- python scripts/validate_workflow.py: all 24 required bootstrap files, 12 phases, 51 task contracts and dependency/status/state consistency, safe examples and ignore rules.
-- python -m compileall -q scripts: syntax compilation, with only ignored bytecode artifacts.
-- Nine in-memory negative probes: malformed JSON, wrong JSON root, runtime drift, paid activation, Boolean type confusion, selector mismatch, broken link, missing document and early application initialization. Default mode also accepted simulated future application files.
-- Git diff whitespace checks: passed with an empty index, so validators directly inspect their files instead.
+## Known errors, limitations and incomplete work
 
-Application tests/lint/typechecks/builds and actual runtime/dependency compatibility remain pending because there is no application. P1-T02's contract targets health/settings tests. Run them with the selected backend environment, preserve offline fixtures and document the actual invocation; do not accidentally use global Python 3.10.
-
-## Known errors and limitations
-
-- npm.cmd --version fails under sandbox but returned 10.8.2 through an approved outside-sandbox read-only check. The restriction remains; no ACL/global setting was changed.
-- Detected Node 20.20.2 and Python 3.10.6 do not match selected application lines. Python 3.10 is sufficient only for the existing standard-library documentation scripts.
-- uv is absent from PATH. CPython 3.13 is security-maintained; use a current patched distributor, with uv-managed standard CPython selected, and record exact provenance when provisioning.
-- docker, psql, redis-server, ollama, gh and py are absent from PATH; installations elsewhere are unknown. wsl.exe exists, but WSL2/distribution readiness is unverified.
-- Celery does not support native Windows. Run workers on Linux; do not build the worker foundation around native workaround pools.
-- No end-to-end compatibility or live provider permissions/coverage has been proven. Source references establish decisions only.
+- uv's optional Windows registry registration was denied and an initial cache write warned about permissions. Explicit interpreter paths, installation, locked sync and application checks succeeded; no required operation remains blocked.
+- Global Node 20.20.2/npm 10.8.2 do not match the selected Node 24/npm 11. npm works outside sandbox but may need normal escalation inside it. Provisioning the frontend tools is P1-T03 work.
+- Docker/Compose and WSL2 distribution readiness remain unverified. Celery requires Linux; infra provisioning belongs to P1-T04.
+- The backend accepts but never uses credentials. It implements no paid-provider budget ledger, database connections or production authentication. LOG_LEVEL is validated, while Uvicorn logging is configured by --log-level.
+- Dependency URLs are opaque redacted strings until adapters exist. Async check timeouts assume cooperative checks; do not inject blocking code on the event loop.
+- Existing acceptance evidence is Windows-only. Do not claim Linux, CI or production validation.
 
 ## Next exact implementation steps
 
-1. Recover context and actual changes using AGENTS.md and the commands above; reconcile differences before trusting completion claims.
-2. Verify P0-T01/P1-T01 evidence, then select P1-T02 only if it remains the first eligible incomplete task.
-3. Mark P1-T02 IN_PROGRESS in its phase contract and tracker; update state/handover with current timestamp, intended files and pending checks BEFORE implementation.
-4. Read FOUNDATION.md and backend/README.md. Provision a current CPython 3.13 patch and stable uv through the normal approval mechanism if unavailable; record exact versions/provenance. Preserve the existing global environment and all uncommitted files.
-5. Create the minimal backend project and lock only required FastAPI/settings/test dependencies. Implement health/readiness and typed settings with redacted failures, no startup paid calls and no provider activation. Readiness must accurately describe dependencies actually configured; do not require a Docker stack that P1-T04 has not created.
-6. Add focused health/settings checks for healthy/unavailable readiness, invalid settings and safe error handling. Run the phase acceptance tests with the backend environment, plus both repository validators (foundation default mode). Update commands in the task contract if uv invocation changes them, with a reason.
-7. Update phase/tracker/state/handover/log/changelog and relevant README/issues with actual results; mark COMPLETED only after acceptance passes. Stop at P1-T02. Persist FAILED_VALIDATION/BLOCKED with concrete evidence if necessary.
+1. Recover and verify actual code/status rather than trusting this document. Locate the P1-T02 Git checkpoint and preserve any subsequent uncommitted changes.
+2. Confirm P1-T03 is still the first incomplete task with satisfied dependencies (P1-T01). Read its Phase 01 contract and frontend/README.md.
+3. Mark only P1-T03 IN_PROGRESS in phase/tracker and update state/handover BEFORE implementation.
+4. Inspect Node/npm availability. Provision a currently patched Node 24/npm 11 through normal permissions as needed; record exact versions and check current official Next.js/React/TypeScript compatibility.
+5. Initialize only the frontend shell and API client boundary with an appropriate lockfile, accessible placeholder states and no browser secrets. Preserve the backend and do not add prediction/portfolio functionality.
+6. Run P1-T03 lint/typecheck/build and relevant checks, plus both repository validators and relevant backend regression checks. Record actual results, update project/development documents, then stop at P1-T03. Do not enter P1-T04 automatically.
 
-## Important architecture decisions
+## Architecture decisions and constraints
 
-FastAPI owns backend contracts and durable writes; Next.js consumes APIs without browser secrets. PostgreSQL/pgvector is durable storage, Redis is transient queue/cache, Celery runs idempotent Linux workers, and MLflow records lineage and controlled model promotion. Local Ollama and permitted free sources are defaults; OpenAI/Groww data adapters are later paid opt-ins with explicit approval and budget enforcement. Predictions are point-in-time and immutable, labels mature before retraining, and backtests/paper trading have no live-order path.
+FastAPI owns backend contracts; Next.js consumes APIs; PostgreSQL/pgvector will provide durable storage; Redis is transient; Celery workers will run on Linux; MLflow will govern model lineage and promotion. None of the later services is implied by backend liveness.
 
-## Warnings and constraints
+Free/local mode remains the default. Paid integrations and live trading are rejected by current settings; no model/provider/paid API is called at import or startup. No subscriptions, real credentials, private financial data or AI model downloads were used. Keep ignored environments/cache out of Git and preserve uv.lock. No automatic commit/push or history rewrite.
 
-No paid service, subscription, paid API call, model download or actual credential was used. Example/toolchain flags are declarations, not implemented runtime security gates. Never commit private data/secrets; never implement automated real-money trading. Preserve existing user work. Local commits require authorization; GitHub pushes require explicit approval. Never force push/rewrite history. No task or phase starts automatically.
-
-Authorized initial checkpoint message: `chore: establish project foundation and resumable development workflow`. It groups the completed P0-T01/P1-T01 baseline; no later task is included. Subsequent commits remain subject to session authorization. Do not rewrite history or force-push if remote history changes during publication.
+Recommended commit when explicitly authorized: `feat: initialize FastAPI service skeleton [P1-T02]`.
 
 ## Exact next-session prompt
 
 ```text
-Resume MarketPulse AI using AGENTS.md's read order and recovery protocol. Inspect Git status/diffs and untracked files, then run python scripts/validate_workflow.py and python scripts/validate_foundation.py. Verify P0-T01 and P1-T01 against repository evidence. Implement only P1-T02 (FastAPI service skeleton) from docs/development/phases/PHASE_01.md. Mark it IN_PROGRESS and persist state/handover before implementation. Follow docs/architecture/FOUNDATION.md and backend/README.md; provision CPython 3.13/uv as needed through normal permissions, record exact versions, and install only required backend dependencies into an isolated environment with a lockfile. Implement typed settings and health/readiness with offline tests. Keep paid integrations disabled. Do not initialize frontend, Docker services, CI, provider ingestion or ML features; do not download models, call paid APIs, commit or push. Run relevant acceptance checks and both repository validators using foundation default mode, update all development records with actual results, and stop at the P1-T02 boundary.
+Resume MarketPulse AI using AGENTS.md's read order and recovery protocol. Inspect Git status/diffs and all untracked files; locate the P1-T02 Git checkpoint and preserve any subsequent uncommitted changes. Run both repository validators in default mode and the documented backend tests. Verify P1-T02 completion from source and actual results. Implement only P1-T03 (Next.js dashboard skeleton) from docs/development/phases/PHASE_01.md if it remains the first eligible incomplete task. Mark it IN_PROGRESS and update state/handover before implementation. Follow FOUNDATION.md/frontend/README.md; provision Node 24/npm 11 through normal permissions as needed, record exact versions, and lock frontend dependencies. Build only the accessible shell and API boundary. Keep paid integrations disabled; do not start infrastructure, ingestion, models, predictions or trading. Run task checks, persist evidence and update relevant docs. Do not commit or push. Stop at the P1-T03 boundary.
 ```

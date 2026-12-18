@@ -2,9 +2,9 @@
 
 MarketPulse AI is a planned stock market intelligence platform for Indian NSE/BSE equities, starting with the Nifty 500 universe. It will connect global news and market history to probabilistic forecasts, evaluate outcomes, and improve models through supervised retraining and champion-challenger validation.
 
-**Actual status:** the development workflow and repository scaffold are implemented. Frontend, backend, infrastructure and CI directories contain placeholder READMEs only. No application, database, prediction model, ingestion job, CI pipeline, backtest or paper trading implementation exists. Validation and next steps are recorded in [development state](docs/development/DEVELOPMENT_STATE.md).
+**Actual status:** the development workflow, repository scaffold and minimal FastAPI backend are implemented. The backend provides typed safe settings, health/readiness endpoints and offline tests. Frontend, infrastructure and CI still contain placeholder READMEs only. Database/provider adapters, predictions, ingestion, models, backtests and paper trading remain planned. Validation and next steps are recorded in [development state](docs/development/DEVELOPMENT_STATE.md).
 
-The intended stack is Next.js/React/TypeScript, Python/FastAPI, PostgreSQL/pgvector, Redis/Celery, XGBoost/LightGBM/scikit-learn, MLflow, Ollama, optional OpenAI and Groww data APIs, permitted free sources, GDELT/RSS, Docker and GitHub Actions. [Foundation decisions](docs/architecture/FOUNDATION.md) select Node 24/npm 11 and CPython 3.13/uv, with Linux workers and WSL2/Linux containers for Windows service development. These runtimes are declared, not provisioned; exact patches and dependency locks are recorded at application initialization.
+The intended stack is Next.js/React/TypeScript, Python/FastAPI, PostgreSQL/pgvector, Redis/Celery, XGBoost/LightGBM/scikit-learn, MLflow, Ollama, optional OpenAI and Groww data APIs, permitted free sources, GDELT/RSS, Docker and GitHub Actions. [Foundation decisions](docs/architecture/FOUNDATION.md) select Node 24/npm 11 and CPython 3.13/uv, with Linux workers and WSL2/Linux containers for Windows service development. The backend now pins CPython 3.13.18 and uv 0.14.0, with locked dependencies. Frontend/infrastructure tool provisioning remains future work.
 
 Default operation will use free providers without additional subscriptions. Paid integrations will be opt-in and require explicit approval. The system will support research and paper trading; automated real-money trading is excluded.
 
@@ -24,12 +24,18 @@ python scripts/validate_workflow.py
 python scripts/validate_foundation.py
 ```
 
-No application dependencies are needed for these checks; both run on the existing Python 3.10 interpreter as well. Use `python scripts/validate_foundation.py --scaffold-only` to verify the current P1-T01 boundary; omit that option after later tasks create application files. There is no application start command yet. Future application validation commands in phase documents are acceptance targets and must not be described as already passing.
+No application dependencies are needed for these repository checks; both run on the existing Python 3.10 interpreter as well. Foundation default mode is required now: --scaffold-only intentionally rejects the implemented backend. The backend requires its pinned environment; see [backend setup and validation](backend/README.md).
 
-The first eligible next task after P1-T01 validation is **P1-T02: FastAPI service skeleton**. Follow the handover before provisioning tools or creating application files.
+After backend setup, start locally from repository root:
+
+```powershell
+backend/.venv/Scripts/python.exe -m uvicorn marketpulse_api.main:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+GET /health reports liveness; GET /ready defaults to service-only readiness. Neither proves database/provider availability. Stop with Ctrl+C. The next task after P1-T02 completion is **P1-T03: Next.js dashboard skeleton**; follow the handover and do not start it automatically.
 
 ## Configuration and security
 
-[.env.example](.env.example) defines proposed configuration names and safe defaults; no runtime reads them yet. It contains no working credentials. [.gitignore](.gitignore) excludes environment secrets, private data, volumes, model artifacts, dependencies and build outputs. Do not add real values to the example file. Enforce its opt-in gates in provider implementation before any external calls.
+[.env.example](.env.example) contains safe shared configuration and no working credentials. The backend validates its documented subset from process environment or a file explicitly selected with MARKETPULSE_ENV_FILE; it rejects paid/live settings and never starts providers. Other service settings remain reserved. [.gitignore](.gitignore) excludes secrets, private data, volumes, models, dependencies and build outputs. Paid-provider authorization/budget accounting still belongs to future provider tasks.
 
-The repository remote is [ArvindSonkar/MarketPulse-AI](https://github.com/ArvindSonkar/MarketPulse-AI). The initial Git checkpoint covers completed P0-T01 and P1-T01 only; inspect Git history and remote branch state for publication evidence. Application development resumes at P1-T02.
+The repository remote is [ArvindSonkar/MarketPulse-AI](https://github.com/ArvindSonkar/MarketPulse-AI). Checkpoint c074cf9 covers P0-T01/P1-T01. The authorized P1-T02 checkpoint uses `feat: initialize FastAPI service skeleton [P1-T02]`; inspect Git history and remote refs for its hash and publication evidence. Future commits and pushes require authorization.

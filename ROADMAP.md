@@ -1,0 +1,20 @@
+# Roadmap
+
+The documentation bootstrap and Phase 01 repository scaffold are implemented. Phase 01 is IN_PROGRESS; phases 02–12 remain NOT_STARTED. No application feature exists yet. Each phase is gated by verified task dependencies and explicit session scope; agents stop after one bounded task and never automatically start the next phase. See the [task tracker](docs/development/TASK_TRACKER.md) for individual status and the [master plan](docs/development/MASTER_PLAN.md) for requirements.
+
+| Phase | Planned outcome | Tasks | Status | Specification |
+| --- | --- | --- | --- | --- |
+| 01 | Project foundation | 6 | IN_PROGRESS | [Tasks](docs/development/phases/PHASE_01.md) |
+| 02 | Free and paid provider abstraction | 4 | NOT_STARTED | [Tasks](docs/development/phases/PHASE_02.md) |
+| 03 | Database and data collection | 4 | NOT_STARTED | [Tasks](docs/development/phases/PHASE_03.md) |
+| 04 | News intelligence and stock mapping | 4 | NOT_STARTED | [Tasks](docs/development/phases/PHASE_04.md) |
+| 05 | Prediction engine | 4 | NOT_STARTED | [Tasks](docs/development/phases/PHASE_05.md) |
+| 06 | Prediction outcome evaluation | 4 | NOT_STARTED | [Tasks](docs/development/phases/PHASE_06.md) |
+| 07 | Continuous self-learning | 4 | NOT_STARTED | [Tasks](docs/development/phases/PHASE_07.md) |
+| 08 | Backtesting and paper trading | 4 | NOT_STARTED | [Tasks](docs/development/phases/PHASE_08.md) |
+| 09 | Frontend dashboard | 4 | NOT_STARTED | [Tasks](docs/development/phases/PHASE_09.md) |
+| 10 | Free vs paid comparison | 4 | NOT_STARTED | [Tasks](docs/development/phases/PHASE_10.md) |
+| 11 | Automation and monitoring | 4 | NOT_STARTED | [Tasks](docs/development/phases/PHASE_11.md) |
+| 12 | Production readiness | 4 | NOT_STARTED | [Tasks](docs/development/phases/PHASE_12.md) |
+
+P1-T01 creates layout and decisions only; backend initialization is **P1-T02**, the next task in tracker order, and frontend initialization is P1-T03. Provider integrations come later and remain free by default. Production readiness does not imply deployment authorization.

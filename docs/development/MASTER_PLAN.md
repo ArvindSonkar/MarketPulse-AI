@@ -1,0 +1,109 @@
+# MarketPulse AI master plan
+
+## Vision and actual baseline
+
+Build a reproducible market intelligence and research platform connecting global news and events to Indian NSE/BSE stock behavior. Begin with a versioned Nifty 500 universe. Produce calibrated probabilistic predictions with horizons, timestamps, confidence and provenance; evaluate matured outcomes and use supervised learning to test improvements over time.
+
+The current baseline contains a documentation workflow, placeholder service directories and reviewed toolchain declarations. No application exists; every application component below is PLANNED. [Foundation decisions](../architecture/FOUNDATION.md) select Node 24/npm 11 and CPython 3.13/uv, with Linux workers and WSL2/Linux containers on Windows. Runtime provisioning and dependency resolution remain later work. Completion requires the phase task's source, deliverables and executed acceptance evidence. Self-learning means governed supervised retraining on verified labels, never uncontrolled autonomous changes to production behavior.
+
+## Required capabilities and phase ownership
+
+| Requirement | Planned phases |
+| --- | --- |
+| Global news monitoring using GDELT and RSS | 02, 03, 04 |
+| NSE/BSE security identity and initial Nifty 500 universe | 02, 03 |
+| Historical market data and corporate-action-aware processing | 03, 05, 08 |
+| AI-powered news/event analysis and stock mapping | 04 |
+| Historical event retrieval using pgvector | 03, 04 |
+| Probabilistic forecasts with horizon and provenance | 05 |
+| Automated outcome evaluation and label maturity | 06 |
+| Continuous supervised model retraining | 07 |
+| Champion-challenger validation, model versioning and rollback | 07 |
+| Backtesting and paper trading | 08 |
+| User dashboard for research and observability | 09 |
+| Free and paid provider implementations and configuration switching | 02 |
+| Controlled free versus paid comparison experiments | 10 |
+| Scheduled automation, monitoring and recovery | 11 |
+| Deployment, security, backup and production acceptance | 12 |
+
+Zero additional subscription cost is the default. Automated real-money trading is prohibited in every phase.
+
+## Planned architecture
+
+```mermaid
+flowchart LR
+  Sources[Permitted market data and global news] --> Providers[Provider interfaces and policy gates]
+  Providers --> Ingest[Celery ingestion and normalization]
+  Ingest --> Store[PostgreSQL and pgvector]
+  Store --> News[News analysis and historical retrieval]
+  News --> Features[Point-in-time features]
+  Features --> Predict[Versioned probability models]
+  Predict --> Store
+  Store --> Evaluate[Matured outcome evaluation]
+  Evaluate --> Train[Supervised training and challenger checks]
+  Train --> Registry[MLflow registry and approved promotion]
+  Registry --> Predict
+  Store --> Research[Backtest and paper-only ledger]
+  Store --> API[FastAPI read and research APIs]
+  API --> UI[Next.js dashboard]
+  Redis[Redis queues and cache] --> Ingest
+```
+
+### Service boundaries
+
+- **Frontend:** Next.js, React and TypeScript; server-mediated API access and no provider secrets in browser bundles. Begin after a verified foundation task, not during bootstrap.
+- **Backend:** Python/FastAPI for validated APIs, provider selection, prediction queries and research operations. Use explicit schemas and migration-managed storage.
+- **Workers:** Celery with Redis for scheduled ingestion, enrichment, prediction, evaluation and retraining. Tasks must be idempotent, retryable with bounded backoff, observable and safe to replay.
+- **Database:** PostgreSQL for relational provenance and append-only prediction/outcome records; pgvector for licensed event embeddings. Redis is transient transport/cache, never the sole durable source of truth.
+- **ML:** scikit-learn preprocessing, metrics and calibration; XGBoost and LightGBM candidates; MLflow experiment tracking, artifact metadata, model registry and controlled promotion/rollback. Model artifacts remain outside Git.
+- **Analysis:** local Ollama as the default LLM route; optional OpenAI adapter behind paid gates. Missing local models produce a clear unavailable/degraded state, not an automatic paid fallback. LLM text is untrusted input and cannot execute code or trigger orders.
+- **Providers:** permitted free market data, GDELT and publisher-permitted RSS; optional Groww for approved market-data access. Separate market data, news, text analysis and embeddings interfaces, with normalized records and capability metadata.
+- **Operations:** Docker for a reproducible local service stack, GitHub Actions for offline checks and later approved deployment. Verify exact versions, provider terms and platform support during the implementing task; this document makes no claims about current vendor prices, availability or rights.
+
+### Repository layout
+
+`frontend/`, `backend/`, `infra/` and `.github/workflows/` now contain placeholder READMEs. `docs/architecture/` contains foundation decisions; `docs/development/` holds the workflow; `scripts/` contains documentation/foundation validators. Application code, migrations, package manifests, service manifests and executable CI workflows remain planned. Keep source, migrations and small synthetic fixtures in Git; keep raw feeds, private data, database volumes and model binaries out.
+
+### Data flow and domain entities
+
+1. Version a security master with exchange symbol, stable identity, aliases, sector, valid-from/to dates, corporate actions and universe membership history. Preserve delisted securities where permitted to reduce survivorship bias.
+2. Capture market bars, trading sessions and news with source ID, source event/publication time, ingestion time, license/retention classification, revision and content hash. Deduplicate without erasing provenance.
+3. Normalize events, entity links and sentiment with extraction/model versions and uncertainty. Store licensed text/embeddings only for permitted retention periods. Store links/metadata where full-text storage is not allowed.
+4. Build immutable feature snapshots using only data available as of prediction time. Retrieval excludes future events and restricts by embedding schema/version.
+5. Persist predictions with security, as-of time, target horizon, target definition, probability distribution, feature hash, data/provider versions and model version. Separate forecast probabilities from human-readable explanations.
+6. Mature outcomes only after the relevant exchange session and data-finality rules. Track missing/suspended securities and corrections explicitly. Append label versions rather than silently rewriting original predictions.
+7. Train on frozen, versioned datasets with chronological splits, embargo/purge where horizons overlap, and strict separation of tuning and final holdouts. Record metrics, seeds, code revision, dependencies and source manifests.
+8. Promote challengers only after documented calibration, quality, stability and risk gates. Retain the previous champion and rollback route; never allow a worker to promote itself merely because training succeeded.
+9. Use point-in-time predictions in cost-aware backtests and a separate paper-only ledger. Paper activity must have no path to live broker order execution.
+
+## Modeling and evaluation principles
+
+Start with explicit baselines and target definitions before complex models. Report Brier score/log loss, calibration, discrimination, coverage and performance by horizon/sector/regime; record sample sizes and uncertainty. Compare against naive baselines. Time splits, corporate actions, exchange holidays, revisions and survivorship bias are first-class concerns. Deterministic synthetic fixtures validate mechanics; real-world predictive value requires separately documented datasets and experiments and is never guaranteed.
+
+Backtests must model fees, slippage, liquidity constraints and executable timing without future information. Paper results are hypothetical. Train only on matured verified labels; protect against poisoning, duplicate labels and feedback loops. Drift may trigger retraining but cannot bypass promotion checks.
+
+## Provider and cost policy
+
+Provider selection must be configuration based, capability checked and fail closed. Default selectors are `free`, `gdelt_rss` and `ollama`; these are proposed adapter identifiers, not existing integrations. Paid selection requires the paid enable flag, an explicitly approved run, a positive budget limit and required credentials. Network checks must be mocked in CI. Free quota exhaustion causes delay, a visible degraded state or another permitted free source, never billing.
+
+Budget enforcement must occur before dispatch: reserve estimated cost for in-flight work, reject requests that would exceed the approved cap, and reconcile actual/uncertain spend conservatively, including retries and concurrent jobs. Stop a comparison at its cap; approval must never imply unlimited spending. This is a requirement for P2-T02/P10-T02, not an implemented guard in the example configuration.
+
+Implement both free and paid adapter contracts using offline mocks first. Verify provider licensing, redistribution, automation permissions, rate limits and credential scopes before live ingestion. Do not assume free data offers complete Nifty 500 history. Cost comparisons must use matched time windows, stock universes, inputs, caches, budgets and provider/model versions; count failures and missing coverage as well as quality, latency and cost. Local compute/electricity/storage and existing connectivity can still incur costs; zero subscription default is not a claim of zero resource consumption.
+
+## Security, privacy and operations
+
+Use typed validated configuration; secrets stay server-side and outside Git. Never commit private portfolio/account data. Restrict outbound requests, sanitize fetched text, defend against prompt injection, and cap payload sizes/timeouts. Apply authentication/authorization to exposed services before deployment; database and monitoring endpoints must not be publicly exposed by default. Provide redacted logs, audit trails for promotions and experiments, backup/restore verification and retention/deletion controls.
+
+No real-money order placement is permitted. A trading mode or flag must never unlock it; the implementation must omit live execution adapters entirely. Paid network actions require explicit user approval even if credentials are already present.
+
+## Development and delivery constraints
+
+Follow AGENTS.md and persist state before tasks and after checkpoints. All tasks have an ID, dependencies, bounded scope, deliverables, acceptance criteria, validation commands, status and blockers. Work one task at a time, validate it, update records, and stop at its boundary. Never automatically enter the next phase. Existing changes are preserved, commits require authorization, pushes require explicit approval, and history is never rewritten.
+
+P0-T01 was restricted to documentation and is complete. P1-T01 adds only scaffold/decisions and does not initialize frontend/backend, install application dependencies, download AI models, call paid APIs or purchase subscriptions. All later tasks remain NOT_STARTED; the tracker records current statuses. Future task commands are targets that implementing agents must make executable and revise with reasons if architecture changes.
+
+## Verification strategy and definition of done
+
+Each task has focused offline acceptance checks plus relevant integration checks where needed. Test realistic failure modes, idempotence, authorization, leakage and rollback rather than mirroring code. Live provider smoke checks are separately approved and never required for default offline CI. Track fixtures, versions and commands so another session can repeat the evidence.
+
+A task is COMPLETED only when deliverables exist, acceptance checks ran successfully, relevant regressions are addressed, and phase/tracker/state/handover/log agree. Required failures mean FAILED_VALIDATION; missing external prerequisites mean BLOCKED. A production claim additionally requires restoration drills, security review, operating runbooks and documented limitations. Bootstrap validation proves documentation consistency only, not application correctness.

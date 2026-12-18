@@ -1,0 +1,77 @@
+# Phase 02: Free and paid provider abstraction
+
+## Objective
+
+Create normalized provider boundaries with free defaults, approved paid opt-in and offline contract tests.
+
+## Entry and exit gates
+
+All tasks are NOT_STARTED. Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
+
+## Validation convention
+
+Commands run from the repository root. These are **future acceptance targets**: referenced application files, scripts and tests do not exist at bootstrap. Implement the named checks as part of each task, resolve supported tool versions, and record actual commands/results in SESSION_LOG.md. Use a disposable local test database for integration tests; never production data. Tests use synthetic fixtures/mocked providers, require no paid calls and must exercise the acceptance criteria. If a command changes, update this contract and explain why. Run `python scripts/validate_workflow.py` after documentation updates as well.
+
+## P2-T01 — Provider contracts and capability registry
+
+- Description: Provider contracts and capability registry.
+- Dependencies: P1-T06
+- Implementation scope: Define market data, news, analysis and embeddings protocols; normalized envelopes include source, timestamps, capabilities and error categories.
+- Expected deliverables: Provider interfaces, registry, synthetic fixtures and contract tests.
+- Acceptance criteria: Each contract validates timestamps/provenance; unsupported capabilities are explicit; malformed data and rate limits map to stable errors.
+- Validation commands:
+
+```powershell
+python -m pytest backend/tests/providers/test_contracts.py
+```
+
+- Status: NOT_STARTED
+- Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+## P2-T02 — Configuration, budget and approval gates
+
+- Description: Configuration, budget and approval gates.
+- Dependencies: P2-T01
+- Implementation scope: Implement typed selectors, free/local defaults and fail-closed paid authorization/budget checks; disallow live trading modes.
+- Expected deliverables: Provider factory, settings guards, secret redaction and configuration tests.
+- Acceptance criteria: Absent/invalid approval, budget or credentials prevents outbound paid requests; free exhaustion never falls back to paid; invalid selectors and live mode fail safely.
+- Validation commands:
+
+```powershell
+python -m pytest backend/tests/providers/test_configuration.py
+```
+
+- Status: NOT_STARTED
+- Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+## P2-T03 — Free market, GDELT, RSS and Ollama adapters
+
+- Description: Free market, GDELT, RSS and Ollama adapters.
+- Dependencies: P2-T02
+- Implementation scope: Review source permissions/capabilities; implement permitted free adapters, timeouts, throttling and local Ollama analysis/embedding clients using offline fixtures.
+- Expected deliverables: Free adapters, docs/architecture/PROVIDER_POLICY.md with dated official references and offline adapter tests.
+- Acceptance criteria: Mocks verify normalization, duplicates, quota handling, retries and malformed responses; missing Ollama model has a clear error; no automatic downloads or paid fallback.
+- Validation commands:
+
+```powershell
+python -m pytest backend/tests/providers/test_free_adapters.py
+```
+
+- Status: NOT_STARTED
+- Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+## P2-T04 — Optional OpenAI and Groww data adapters
+
+- Description: Optional OpenAI and Groww data adapters.
+- Dependencies: P2-T03
+- Implementation scope: Review current official contracts and terms; implement approved paid analysis and read-only market-data capabilities with mocks and bounded cost accounting. No live paid calls or order endpoints.
+- Expected deliverables: Optional adapters, capability/credential-scope notes and isolation tests.
+- Acceptance criteria: Mocked success and failure paths conform to contracts; all paid requests require gates; adapters expose no order placement; denied requests produce zero transport calls.
+- Validation commands:
+
+```powershell
+python -m pytest backend/tests/providers/test_paid_adapters.py backend/tests/providers/test_isolation.py
+```
+
+- Status: NOT_STARTED
+- Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.

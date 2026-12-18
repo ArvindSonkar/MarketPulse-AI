@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-18",
+  "node": {
+    "version": "24",
+    "package_manager": "npm",
+    "package_manager_major": 11
+  },
+  "python": {
+    "version": "3.13",
+    "implementation": "cpython",
+    "requires_python": ">=3.13,<3.14",
+    "package_manager": "uv"
+  },
+  "patch_policy": "resolve-current-patch-and-pin-at-initialization",
+  "platform": {
+    "workers": "linux",
+    "windows_services": "wsl2-linux-containers"
+  },
+  "safety": {
+    "paid_providers_enabled": false,
+    "live_trading_enabled": false
+  }
+}

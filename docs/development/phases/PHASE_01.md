@@ -1,0 +1,122 @@
+# Phase 01: Project foundation
+
+## Objective
+
+Establish a reproducible repository and local service skeleton without introducing domain predictions.
+
+## Entry and exit gates
+
+P1-T01 is COMPLETED; all other tasks are NOT_STARTED. Phase 01 remains IN_PROGRESS (1/6 tasks complete). Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
+
+## Validation convention
+
+Commands run from the repository root. P1-T01's validators exist and have passed; commands under P1-T02 through P1-T06 remain **future acceptance targets**, with no application/tests yet. Implement the named checks as part of each task, resolve supported tool versions, and record actual commands/results in SESSION_LOG.md. Use a disposable local test database for integration tests; never production data. Tests use synthetic fixtures/mocked providers, require no paid calls and must exercise the acceptance criteria. If a command changes, update this contract and explain why. Run `python scripts/validate_workflow.py` after documentation updates as well.
+
+## P1-T01 — Repository scaffold and toolchain decisions
+
+- Description: Repository scaffold and toolchain decisions.
+- Dependencies: P0-T01
+- Implementation scope: Inspect and preserve bootstrap files; choose supported compatible runtime versions using current official documentation; create source directories and architecture records only. No application initialization in this task.
+- Expected deliverables: docs/architecture/FOUNDATION.md, frontend/README.md, backend/README.md, infra/README.md, .github/workflows/README.md, runtime version declarations and scripts/validate_foundation.py.
+- Acceptance criteria: Decisions name versions, Windows setup, package managers and service boundaries; all skeleton paths exist; no app or provider is initialized; scaffold validator checks these decisions and paths.
+- Validation commands:
+
+```powershell
+python scripts/validate_foundation.py --scaffold-only
+python scripts/validate_workflow.py
+```
+
+- Status: COMPLETED
+- Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+Completion evidence (2026-12-18): all nine deliverables exist; both commands pass, nine negative probes plus future-source compatibility pass, and Python syntax compilation passes. See [session log](../SESSION_LOG.md) and [foundation decisions](../../architecture/FOUNDATION.md). The --scaffold-only option verifies this task's historical boundary; use default mode after later application initialization. Exact runtime patches/dependency locks are deliberately recorded at initialization; the selected runtime lines and managers are declared now. No application lint/typecheck/tests are applicable yet.
+
+## P1-T02 — FastAPI service skeleton
+
+- Description: FastAPI service skeleton.
+- Dependencies: P1-T01
+- Implementation scope: Initialize a minimal Python backend with typed settings, dependency locks, health/readiness APIs and offline tests. No data ingestion or model inference.
+- Expected deliverables: backend/ service source, dependency manifest/lock, startup instructions and health/settings tests.
+- Acceptance criteria: Health returns expected status; readiness exposes unavailable dependencies safely; invalid config fails without revealing secrets; no paid calls occur at import/startup.
+- Validation commands:
+
+```powershell
+python -m pytest backend/tests/test_health.py backend/tests/test_settings.py
+```
+
+- Status: NOT_STARTED
+- Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+## P1-T03 — Next.js dashboard skeleton
+
+- Description: Next.js dashboard skeleton.
+- Dependencies: P1-T01
+- Implementation scope: Initialize Next.js/React/TypeScript with an accessible shell and API client boundary; no prediction or portfolio functionality.
+- Expected deliverables: frontend/ application, dependency lock, documented lint/typecheck/build scripts and basic shell.
+- Acceptance criteria: Production build, lint and typecheck succeed; browser configuration contains no server secrets; placeholders explicitly indicate unavailable functionality.
+- Validation commands:
+
+```powershell
+npm --prefix frontend run lint
+npm --prefix frontend run typecheck
+npm --prefix frontend run build
+```
+
+- Status: NOT_STARTED
+- Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+## P1-T04 — Local infrastructure stack
+
+- Description: Local infrastructure stack.
+- Dependencies: P1-T02
+- Implementation scope: Define Docker services for PostgreSQL/pgvector, Redis and MLflow, with loopback binding, ignored persistent volumes and health checks; provide deterministic health verification.
+- Expected deliverables: infra/compose.yaml, local setup runbook and scripts/check_local_stack.py.
+- Acceptance criteria: Compose config validates; started local services pass readiness checks including pgvector extension availability; secrets and volumes are excluded; restart preserves test data.
+- Validation commands:
+
+```powershell
+docker compose -f infra/compose.yaml config --quiet
+docker compose -f infra/compose.yaml up -d
+python scripts/check_local_stack.py
+```
+
+- Status: NOT_STARTED
+- Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+## P1-T05 — Offline CI and quality checks
+
+- Description: Offline CI and quality checks.
+- Dependencies: P1-T02, P1-T03
+- Implementation scope: Add GitHub Actions with supported pinned tools, locked installs, backend tests, frontend lint/typecheck/build and workflow validation; no live providers or deployment.
+- Expected deliverables: CI workflow, shared quality configuration and scripts/validate_ci.py.
+- Acceptance criteria: CI definition includes each local check and least permissions, no deployment/secrets/paid access; equivalent local checks pass; any hosted run not executed is recorded as pending evidence.
+- Validation commands:
+
+```powershell
+python scripts/validate_ci.py
+python scripts/validate_workflow.py
+python -m pytest backend/tests/test_health.py backend/tests/test_settings.py
+npm --prefix frontend run lint
+npm --prefix frontend run typecheck
+npm --prefix frontend run build
+```
+
+- Status: NOT_STARTED
+- Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+## P1-T06 — Foundation integration and developer runbook
+
+- Description: Foundation integration and developer runbook.
+- Dependencies: P1-T04, P1-T05
+- Implementation scope: Connect app health to local services; document startup/shutdown, migration entry point and troubleshooting; close foundation only after integration evidence.
+- Expected deliverables: docs/architecture/LOCAL_DEVELOPMENT.md and backend/tests/integration/test_foundation.py.
+- Acceptance criteria: A fresh local configuration starts successfully; dependency outage produces a useful readiness error; reconnect works; onboarding steps are reproducible and no provider activity occurs.
+- Validation commands:
+
+```powershell
+python -m pytest backend/tests/integration/test_foundation.py
+python scripts/validate_workflow.py
+```
+
+- Status: NOT_STARTED
+- Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.

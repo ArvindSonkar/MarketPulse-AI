@@ -10,7 +10,7 @@ Decision ID: P1-T01. Reviewed: 2026-12-18. Original scope: repository layout/too
 | Frontend packages | npm 11.x; package-lock.json | [toolchain.json](../../toolchain.json) | One frontend package manager; record exact npm version and use npm ci after initialization. |
 | Backend runtime | Standard CPython 3.13.x, not free-threaded | [.python-version](../../.python-version) | Security-maintained release line with published FastAPI and scikit-learn support; avoids using the detected Python 3.10 as the application runtime. |
 | Backend packages | uv; pyproject.toml plus uv.lock | [toolchain.json](../../toolchain.json) | Resolve one reproducible dependency graph and isolated .venv; select and record an exact stable uv version in P1-T02. |
-| Frontend libraries | Next.js App Router, React, TypeScript | P1-T03 manifest/lock, not yet created | Select currently supported mutually compatible package versions when initializing; Next.js minimum Node requirement is satisfied by the selected line. |
+| Frontend libraries | Next.js App Router, React, TypeScript | P1-T03 package.json/package-lock.json | Select currently supported mutually compatible package versions when initializing; Next.js minimum Node requirement is satisfied by the selected line. |
 | Service execution | Linux workers; WSL2/Linux containers on Windows | [toolchain.json](../../toolchain.json) | Celery does not support native Windows. FastAPI/offline tests may run natively once verified. |
 | Database/queue/model services | PostgreSQL/pgvector, Redis, MLflow; Docker Compose plugin | P1-T04 manifest, not yet created | Select compatible versions and immutable image references together during infrastructure work. |
 
@@ -27,6 +27,16 @@ Standard CPython **3.13.18**, uv **0.14.0** and uv_build **0.14.0** were provisi
 Evidence: locked offline sync/check; 33 offline tests with warnings as errors; lint/format and strict source type checks; three real loopback Uvicorn scenarios (healthy, missing required check, redacted invalid startup). This does not establish Linux, database, Redis, provider or production readiness. [Backend setup and contracts](../../backend/README.md) give exact commands. Settings are loaded at lifespan startup, with no network on import; default readiness certifies service_only, not future dependencies.
 
 Implementation references reviewed: [FastAPI testing](https://fastapi.tiangolo.com/tutorial/testing/), [Pydantic settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/), [uv managed Python](https://docs.astral.sh/uv/guides/install-python/). Installed Starlette testclient source supplied the concrete httpx2 compatibility requirement when its public documentation endpoint was unavailable.
+
+### P1-T03 resolved frontend toolchain
+
+Node **24.24.0** and bundled npm **11.21.3** were recovered and exercised from ignored tmp/node/node-v24.24.0-win-x64. The original session downloaded the official Windows x64 archive and verified SHA256 97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc against nodejs.org SHASUMS256.txt. Global Node 20 remains unchanged. [frontend/.node-version](../../frontend/.node-version) pins the exact runtime; root .nvmrc still selects 24.
+
+Resolved direct libraries: Next.js 16.5.3, React/React DOM 19.3.1, TypeScript 6.0.3, ESLint 10.17.0, eslint-config-next 16.5.3, Vitest 5.1.2, Playwright 1.66.1, server-only 0.0.1. Exact type packages/transitives are in [package-lock.json](../../frontend/package-lock.json). TypeScript was selected within eslint-config-next's declared <6.1 range. Initial ESLint 9 was EOL and was replaced with supported ESLint 10; npm warns about older peer ranges on three transitive plugins, as Next.js documents. Do not bypass resolution with force/legacy-peer-deps. The final lint/types/build and lock dry run pass.
+
+Architecture: static App Router shell plus dynamic same-origin status route; only the server-only entry reads BACKEND_API_BASE_URL. Fixed health/readiness paths, redacted schema reconstruction, three-second upstream/five-second browser deadlines, 16 KiB body caps, no redirects or credentials, no-store responses. Default service-only readiness does not imply data/model availability. No backend CORS changes, provider calls, authentication or infrastructure implementation were introduced. See [frontend runbook](../../frontend/README.md) and session log for evidence and remaining limits.
+
+Sources reviewed during initialization/recovery: [Next.js installation](https://nextjs.org/docs/app/getting-started/installation), [Next.js ESLint compatibility](https://nextjs.org/docs/app/api-reference/config/eslint), [ESLint version support](https://eslint.org/version-support/), [official Node releases](https://nodejs.org/dist/index.json) and public npm registry package/peer metadata. Existing Edge exercised desktop/mobile layouts; Linux and other browsers remain unverified.
 
 ## Compatibility evidence
 
@@ -58,7 +68,7 @@ Keep all paid providers disabled and a zero budget in .env.example. Credentials 
 
 ## Windows setup and provisioning sequence
 
-This sequence records the provisioning policy; P1-T02 completed the backend portion described above. Frontend and infrastructure provisioning remain future work:
+This sequence records the provisioning policy; P1-T02 completed the backend portion described above. P1-T03 also completed isolated frontend provisioning; infrastructure remains future work:
 
 1. Keep the existing Windows checkout and all uncommitted work. Check Get-Command and --version for tools; use UTF-8 when reading Markdown with Windows PowerShell. Do not change global Git ownership exceptions.
 2. For P1-T02, provision a supported stable uv and a current CPython 3.13 patch through the normal permission mechanism. Verify uv --version and the exact interpreter path/version; record provenance. Use a backend-local .venv and uv.lock. Documentation validators also run on the existing Python 3.10 because they use only its standard library; that does not qualify it for application development.
@@ -79,7 +89,7 @@ This sequence records the provisioning policy; P1-T02 completed the backend port
 | wsl.exe | Found on PATH | Distribution/version/readiness not checked; presence is not operational proof. |
 | docker, psql, redis-server, ollama, gh, py | Not found on PATH | Installations outside PATH unknown; provision only when needed by the relevant task. |
 
-The table records the historical P1-T01 inventory. P1-T02 added the isolated Python/uv/backend environment described above; Node and Linux infrastructure remain unchanged. No full-stack integration, provider-license or production validation has occurred. No subscriptions, models or paid API calls were used. This implementation session did not commit or push.
+The table records the historical P1-T01 inventory. P1-T02 added the isolated Python/uv/backend environment described above; global Node and Linux infrastructure remain unchanged; P1-T03 added the isolated Node/npm/frontend environment above. No full-stack integration, provider-license or production validation has occurred. No subscriptions, models or paid API calls were used. This implementation session did not commit or push.
 
 ## Validation and scope boundary
 
@@ -92,4 +102,4 @@ python scripts/validate_workflow.py
 
 The foundation validator checks required documents/paths, declaration types and agreement, supported chosen lines, Linux worker policy, safe flags, decision sections, links and whitespace. --scaffold-only additionally requires the frontend/backend/infra/workflows directories to contain only their placeholder README files. It does not inspect installed runtime versions, download anything or prove application compatibility. After later application initialization, use its default mode to check decisions without rejecting legitimate source files.
 
-Backend tests/lint/type checks now exist; see backend/README.md. The original scaffold-only check is historical and should not be run against legitimate application source. Update [state](../development/DEVELOPMENT_STATE.md), [tracker](../development/TASK_TRACKER.md), [handover](../development/HANDOVER.md), [log](../development/SESSION_LOG.md) and the phase contract after validation, then stop. P1-T03 is next in tracker order after P1-T02 completion.
+Backend tests/lint/type checks now exist; see backend/README.md. The original scaffold-only check is historical and should not be run against legitimate application source. Update [state](../development/DEVELOPMENT_STATE.md), [tracker](../development/TASK_TRACKER.md), [handover](../development/HANDOVER.md), [log](../development/SESSION_LOG.md) and the phase contract after validation, then stop. P1-T03 is completed with frontend tests/build and connectivity evidence; P1-T04 is next in tracker order.

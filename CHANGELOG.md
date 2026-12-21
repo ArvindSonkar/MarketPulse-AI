@@ -2,6 +2,14 @@
 
 Only record actual repository changes. Planned functionality belongs in ROADMAP.md and phase documents.
 
+## Unreleased - 2026-12-21
+
+- Completed recovered P1-T03: responsive Next.js/React dashboard shell, reusable components and strict TypeScript; all research features explicitly unavailable with no fabricated market data.
+- Added a typed same-origin server-mediated health/readiness boundary with timeouts, bounded responses, redaction, loading/error/retry states and no browser secrets.
+- Pinned Node 24.24.0/npm 11.21.3 and frontend dependencies with package-lock.json; local runtime reused without replacing global tools.
+- Added 29 contract tests, seven browser scenarios and a real FastAPI connectivity/security smoke script; production build, lint, strict types and repository checks pass. No infrastructure/provider work, commit or push.
+- Phase 01 is 3/6 complete; P1-T04 is next. See SESSION_LOG.md and HANDOVER.md for evidence and platform limits.
+
 ## Unreleased — 2026-12-18
 
 - Added minimal FastAPI application factory, typed safe configuration, liveness and bounded readiness responses [P1-T02].
@@ -9,7 +17,7 @@ Only record actual repository changes. Planned functionality belongs in ROADMAP.
 - Added 33 offline tests, Ruff lint/format and strict mypy configuration. Verified real loopback startup, missing required checks and redacted startup failures; all smoke servers stopped.
 - Recovered partially implemented P1-T02 after interruption, preserving existing source and correcting formatting/deprecated test-client dependency.
 - Added repository scaffold READMEs for frontend, backend, infrastructure and CI [P1-T01].
-- Added sourced foundation decisions, Node 24/CPython 3.13 selectors and toolchain.json; selected npm 11/uv with Linux workers and documented Windows setup. No runtimes or dependencies installed.
+- Added sourced foundation decisions, Node 24/CPython 3.13 selectors and toolchain.json; selected npm 11/uv with Linux workers and documented Windows setup. No runtimes or dependencies were installed in P1-T01.
 - Added a dependency-free foundation validator with optional scaffold-only scope enforcement; verified nine negative cases and later-source compatibility.
 - Added persistent agent instructions, interruption recovery and task-boundary rules.
 - Added project vision, 12 development phase specifications, task tracking, state, session log, handover and known issues.

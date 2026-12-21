@@ -79,4 +79,4 @@ The P1-T02 session also verified real Uvicorn startup on ephemeral loopback port
 
 ## Next boundaries
 
-Follow [Phase 01](../docs/development/phases/PHASE_01.md) and [handover](../docs/development/HANDOVER.md). P1-T03 is the next task in tracker order; P1-T04 adds infrastructure separately. Preserve this service and its lockfile. No automatic commit, push or next-task execution.
+Follow [Phase 01](../docs/development/phases/PHASE_01.md) and [handover](../docs/development/HANDOVER.md). P1-T03 now supplies the frontend shell and server-mediated connectivity check; P1-T04 is the next task and adds infrastructure separately. Preserve this service and its lockfile. No automatic commit, push or next-task execution.

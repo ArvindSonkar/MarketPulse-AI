@@ -4,7 +4,7 @@
 
 Build a reproducible market intelligence and research platform connecting global news and events to Indian NSE/BSE stock behavior. Begin with a versioned Nifty 500 universe. Produce calibrated probabilistic predictions with horizons, timestamps, confidence and provenance; evaluate matured outcomes and use supervised learning to test improvements over time.
 
-The current baseline contains the documentation workflow, scaffold and minimal FastAPI/settings/health/readiness backend with offline tests. All market-intelligence components below remain PLANNED. [Foundation decisions](../architecture/FOUNDATION.md) select Node 24/npm 11 and CPython 3.13/uv; the backend now pins CPython 3.13.18/uv 0.14.0 with a dependency lock. Linux workers and frontend/infrastructure provisioning remain future work. Completion requires actual deliverables and executed acceptance evidence. Self-learning means governed supervised retraining on verified labels, never uncontrolled autonomous production changes.
+The current baseline contains the documentation workflow, scaffold and minimal FastAPI/settings/health/readiness backend with offline tests. All market-intelligence components below remain PLANNED. [Foundation decisions](../architecture/FOUNDATION.md) select Node 24/npm 11 and CPython 3.13/uv; the backend now pins CPython 3.13.18/uv 0.14.0 with a dependency lock. P1-T03 adds the responsive Next.js shell and server-mediated typed connectivity check with Node 24.24.0/npm 11.21.3 and locked dependencies. Linux workers and infrastructure provisioning remain future work. Completion requires actual deliverables and executed acceptance evidence. Self-learning means governed supervised retraining on verified labels, never uncontrolled autonomous production changes.
 
 ## Required capabilities and phase ownership
 
@@ -62,7 +62,7 @@ flowchart LR
 
 ### Repository layout
 
-`backend/` contains the src/marketpulse_api package, tests, pyproject.toml and uv.lock. `frontend/`, `infra/` and `.github/workflows/` remain placeholders. `docs/architecture/` holds foundation decisions; `docs/development/` holds the workflow; `scripts/` contains repository validators. Migrations, domain APIs, service manifests and executable CI remain planned. Keep source, locks, migrations and synthetic fixtures in Git; keep feeds, private data, environments, database volumes and model binaries out.
+`backend/` contains the src/marketpulse_api package, tests, pyproject.toml and uv.lock. `frontend/` contains the App Router shell, server-mediated status route, typed API boundary, tests and npm lockfile. `infra/` and `.github/workflows/` remain placeholders. `docs/architecture/` holds foundation decisions; `docs/development/` holds the workflow; `scripts/` contains repository validators. Migrations, domain APIs, service manifests and executable CI remain planned. Keep source, locks, migrations and synthetic fixtures in Git; keep feeds, private data, environments, database volumes and model binaries out.
 
 ### Data flow and domain entities
 
@@ -100,7 +100,7 @@ No real-money order placement is permitted. A trading mode or flag must never un
 
 Follow AGENTS.md and persist state before tasks and after checkpoints. All tasks have an ID, dependencies, bounded scope, deliverables, acceptance criteria, validation commands, status and blockers. Work one task at a time, validate it, update records, and stop at its boundary. Never automatically enter the next phase. Existing changes are preserved, commits require authorization, pushes require explicit approval, and history is never rewritten.
 
-P0-T01 established documentation; P1-T01 added only scaffold/decisions. P1-T02 adds the minimal backend with locked dependencies, without providers/ML/infra/frontend. Later tasks remain NOT_STARTED; the tracker records current statuses. Future task commands are targets that implementing agents must make executable and revise with reasons if architecture changes. No AI model download, paid API call or subscription purchase is needed for foundation work.
+P0-T01 established documentation; P1-T01 added only scaffold/decisions. P1-T02 adds the minimal backend with locked dependencies, without providers/ML/infra/frontend. P1-T03 adds only the frontend shell and connectivity boundary. Later tasks remain NOT_STARTED; the tracker records current statuses. Future task commands are targets that implementing agents must make executable and revise with reasons if architecture changes. No AI model download, paid API call or subscription purchase is needed for foundation work.
 
 ## Verification strategy and definition of done
 

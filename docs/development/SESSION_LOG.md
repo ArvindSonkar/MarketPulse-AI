@@ -146,3 +146,54 @@ The first real staged git diff --cached --check found extra blank lines at EOF i
 - Next implementation task: P1-T03 only in a separately authorized session; follow HANDOVER.md's exact recovery prompt. No further task starts during this checkpoint.
 
 Checkpoint-note validation correction: the first post-edit workflow check rejected the renamed state label "Last verified commit before checkpoint preparation". Restored the required "Last verified commit" label and kept the historical qualifier in its value; no task status changed. Foundation and Git whitespace checks passed on that run. Both validators must pass again before staging.
+
+## 2026-12-18T18:03:28+05:30 - P1-T03 start
+
+Recovered clean main at 0e3b19d. Both repository validators/default mode, 33 backend tests, Ruff lint/format and strict mypy PASS. Read recovery/foundation/phase documents; selected P1-T03 and marked IN_PROGRESS before implementation. No interrupted work, no commit/push authorized. Existing Node 20.20.2 does not match Node 24; provision isolated tools next.
+
+### P1-T03 recovery checkpoint - 2026-12-21T11:49:02+05:30
+
+Recovered 18 untracked frontend files: shell, reusable components, strict TS config and server-mediated health/readiness API. Node 24.24.0/npm 11.21.3 work from tmp/node/node-v24.24.0-win-x64; no node_modules or package-lock.json exists. Both validators/default mode and 33 backend tests PASS. Remaining: correct npm metadata, install/lock once, add tests, validate frontend and reconcile docs.
+
+### P1-T03 dependency checkpoint - 2026-12-21T12:03:00+05:30
+
+Installed 377 frontend packages once; package-lock.json now exists. Preserved recovered shell/API source, corrected npm pin to 11.21.3 and damaged Unicode text, added strict API contract tests. Node 24.24.0 reused. npm warned ESLint 9 unsupported; compatibility/upgrade and first lint/type/test results pending. No task completion claimed.
+
+### First frontend checks - 2026-12-21T12:04:35+05:30
+
+First frontend validation: lint PASS; strict typecheck FAILED on status-panel union narrowing; Vitest 26 PASS/1 FAIL because the test reused an already-consumed Response object. Vite also warned package lacked ESM declaration. These are in-scope corrections; no acceptance completion claim.
+
+Resumed IN_PROGRESS for scoped fixes: explicit union narrowing, fresh Response per request in fixture, ESM package declaration, supported ESLint 10.17.0. Browser scenarios added; all frontend checks must be rerun.
+
+### P1-T03 validation checkpoint - 2026-12-21T12:07:05+05:30
+
+Validation checkpoint: ESLint 10.17.0 lint PASS; strict TypeScript PASS; 27 Vitest tests PASS; production build PASS. Seven browser scenarios passed (runner shutdown result pending). Real Next.js/FastAPI smoke PASS for ready, stopped backend, missing database check, recovery, invalid config redaction and browser asset secret scan; all smoke child processes stopped. npm ci --dry-run lock verification PASS with documented upstream ESLint peer-range warnings. Next.js parent-lock warning corrected with explicit frontend roots; final rebuild/docs/security review remain.
+
+### P1-T03 implementation checkpoint - 2026-12-21T12:10:15+05:30
+
+All seven Playwright scenarios passed; runner initially stalled in Windows sandbox cleanup. Verified only owned test PIDs and stopped both servers through normal escalation; runner exited 0 (7 passed). Real smoke already stopped its children. Added strict scope/reason checks and a 16 KiB response cap; 29 unit tests, lint and strict types now PASS. Final production rebuild and browser rerun with normal process permissions follow. No global tool or backend code changed.
+
+Final pre-completion review: both validators PASS; 37 candidate files passed text/secret/ignore review; 457 lock entries use public npm registry URLs with integrity hashes and match direct pins; backend unchanged, index empty, test ports 3100/18100 closed. Git whitespace check with autocrlf disabled flagged CRLF-only toolchain.json lines; normalized that metadata to LF before the final gate. Browser rerun outside sandbox completed automatically: 7 PASS in 29 seconds, no cleanup intervention needed. Real FastAPI smoke rerun PASS, all children stopped.
+
+## 2026-12-21T12:14:24+05:30 - P1-T03 recovered completion
+
+- Completed P1-T03 only. Preserved the 18 existing untracked frontend files and installed Node tooling; no source restart or unnecessary dependency reinstall. Fixed documented narrowing/fixture/Unicode/metadata issues and added missing lock/tests/runbooks.
+- Final implementation: responsive App Router shell with reusable sections and explicit unavailable research placeholders; strict TypeScript; typed same-origin server-mediated health/readiness with deadlines, bounded bodies, schema validation, no-store responses and redacted failure states. No backend application changes, paid services, infrastructure, ingestion, models, predictions or trading.
+- Actual validation: npm.cmd --prefix frontend ci --dry-run --ignore-scripts --no-audit --no-fund PASS; run lint PASS; run typecheck PASS; test PASS (29); run build PASS; run test:e2e PASS (7, 29 seconds on final rerun); python scripts/check_frontend_backend.py PASS for ready/outage/degraded/recovery/config redaction/browser asset checks. Both repository validators/default mode PASS; Git whitespace PASS after LF correction. Baseline backend pytest -W error reported 33 PASS. No unexecuted Linux/production claim.
+- Security/reproducibility: public registry lock URLs/integrity and exact direct pins verified; no actual credentials/private data found; frontend .env.example has safe localhost configuration only; no browser bundle/HTML server markers or synthetic secrets. Dependencies/builds/screenshots/tooling ignored. All test processes stopped and fixed test ports closed.
+- Files: frontend source/config/manifests/lock/tests/runbook; scripts/check_frontend_backend.py; toolchain.json; AGENTS.md, README.md, ROADMAP.md, CHANGELOG.md, backend/README.md (next-task note only), FOUNDATION.md and development state/tracker/handover/log/issues/master plan/Phase 01.
+- Phase 01 is 3/6 completed, 47 later tasks NOT_STARTED. P1-T04 is next only in a new authorized session. All P1-T03 changes remain uncommitted/unstaged on main at 0e3b19d. No commit/push. Recommended commit: feat: initialize Next.js dashboard skeleton [P1-T03]. Exact resume prompt and executable validation commands are in HANDOVER.md.
+- Limitations: Windows/Edge only; no full accessibility/production security or hosted CI validation. npm transitive ESLint peer-range warnings documented; supported combination passes. Final document validators and whitespace gate are rerun after this completion record.
+
+Final inventory: 26 new files (25 frontend files plus scripts/check_frontend_backend.py), 15 modified documentation/configuration files. Branch main and HEAD 0e3b19d unchanged; index empty; backend application source/tests/lock unchanged. Final repository validators and Git whitespace checks PASS after completion records. All candidate text files have clean whitespace; test ports are closed. No further task started.
+
+## 2026-12-21T12:25:40+05:30 - Authorized P1-T03 Git checkpoint preparation
+
+- Scope: user explicitly authorized commit/push with message `feat: initialize Next.js dashboard skeleton [P1-T03]`. P1-T03 remains COMPLETED, Phase 01 remains 3/6 complete and P1-T04 remains NOT_STARTED. No application code changed and no later task started during this administrative session.
+- Recovery/review: followed AGENTS.md and read current task/recovery/foundation/runbook records; inspected status, unstaged/staged diffs, stat, 26 untracked files, branch, commits and remote. Local and remote main match 0e3b19d365472acde28d6d84e4c27ee83dbc1d7a. origin is https://github.com/ArvindSonkar/MarketPulse-AI.
+- Actual checks rerun using existing Node 24.24.0/npm 11.21.3 and backend/.venv: both repository validators/default mode PASS; backend pytest -W error PASS (33), Ruff check/format PASS, strict mypy PASS (4 source files). Frontend npm ci --dry-run --ignore-scripts --no-audit --no-fund PASS; lint PASS; typecheck PASS; test PASS (29); build PASS; test:e2e PASS (7, 28.3 seconds). The documented upstream ESLint peer-range warnings remain non-blocking. No dependency reinstall occurred.
+- Real connectivity/security smoke: python scripts/check_frontend_backend.py PASS for production Next.js to real FastAPI, service-only readiness, outage, missing required dependency, recovery, invalid configuration redaction and absence of server configuration/synthetic secrets in browser assets/HTML. All test servers stopped; ports 3100/18100 closed. Browser tests used normal Windows process permissions to avoid the previously documented sandbox cleanup issue.
+- Security/hygiene review: all 41 candidate files are small UTF-8 project text; no actual credential patterns, private financial records or unrelated files found. frontend/.env.example contains only loopback backend origin and telemetry-off value. All 457 npm lock entries use public registry URLs and integrity hashes; direct pins agree with the manifest. Backend application source/tests/lock unchanged. Ignore probes exclude private env files, node_modules, .next, Playwright artifacts, generated typings/build metadata, Python environments, caches, logs and temporary tooling. No paid APIs/services activated.
+- Checkpoint document corrections: README/state/handover/tracker now identify this authorized publication step rather than stale uncommitted-only instructions; historical implementation entries remain intact. Fixed a blank line splitting the known-issues table, without changing issue contents/statuses. Exact next-session prompt locates the P1-T03 checkpoint and preserves subsequent changes.
+- Explicit staging scope: 26 new files (25 frontend files plus scripts/check_frontend_backend.py) and 15 modified project/development/runbook/configuration files. Include package-lock.json and retain existing backend uv.lock. Inspect staged stat, whitespace and full content before committing; then use a normal push to origin main and verify remote hash equals HEAD and final working tree is clean. Stop on conflicts/authentication failure; no force push or history rewrite.
+- This entry records preparation, not an unexecuted publication result. Git history and remote refs provide final commit/push evidence. Run repository validators after these notes. Stop after the authorized checkpoint; next eligible task is P1-T04 only in another session.

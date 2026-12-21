@@ -6,11 +6,11 @@ Establish a reproducible repository and local service skeleton without introduci
 
 ## Entry and exit gates
 
-P1-T01 and P1-T02 are COMPLETED; all other tasks are NOT_STARTED. Phase 01 remains IN_PROGRESS (2/6 tasks complete). Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
+P1-T01, P1-T02 and P1-T03 are COMPLETED; later tasks are NOT_STARTED. Phase 01 remains IN_PROGRESS (3/6 tasks complete). Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
 
 ## Validation convention
 
-Commands run from the repository root. P1-T01 repository checks and P1-T02 backend checks now exist; P1-T03 through P1-T06 commands remain **future acceptance targets**. Backend commands below use the isolated Windows interpreter; Linux uses backend/.venv/bin/python or the locked uv environment. Implement later checks within their task and record actual results. Use disposable local test data for integration, never production data. Tests use synthetic fixtures/mocks and no paid calls. Document changes to acceptance commands with a reason.
+Commands run from the repository root. P1-T01 repository checks and P1-T02 backend checks now exist; P1-T03 commands now exist; P1-T04 through P1-T06 remain **future acceptance targets**. Backend commands below use the isolated Windows interpreter; Linux uses backend/.venv/bin/python or the locked uv environment. Implement later checks within their task and record actual results. Use disposable local test data for integration, never production data. Tests use synthetic fixtures/mocks and no paid calls. Document changes to acceptance commands with a reason.
 
 ## P1-T01 — Repository scaffold and toolchain decisions
 
@@ -64,13 +64,21 @@ Completion evidence (2026-12-18): source, tests and lockfile survived interrupti
 - Validation commands:
 
 ```powershell
-npm --prefix frontend run lint
-npm --prefix frontend run typecheck
-npm --prefix frontend run build
+npm.cmd --prefix frontend ci --dry-run --ignore-scripts --no-audit --no-fund
+npm.cmd --prefix frontend run lint
+npm.cmd --prefix frontend run typecheck
+npm.cmd --prefix frontend test
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend run test:e2e
+python scripts/check_frontend_backend.py
+python scripts/validate_workflow.py
+python scripts/validate_foundation.py
 ```
 
-- Status: NOT_STARTED
+- Status: COMPLETED
 - Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+Validation setup: use Node 24.24.0/npm 11.21.3 as documented in frontend/README.md. Commands now include contract/browser tests, real FastAPI connectivity and lock consistency checks to verify the expanded user acceptance requirements. No infrastructure or provider calls. Completion evidence (2026-12-21): lock dry run, lint, strict types, 29 unit tests, production build, seven Edge browser scenarios and real Next.js/FastAPI smoke pass; both repository validators and whitespace checks pass. Backend secrets/configuration excluded from HTML/browser assets and sanitized status output. All temporary servers stopped. Windows/Edge only; Linux, hosted CI and full accessibility audit remain future work. See SESSION_LOG.md for failure/recovery details.
 
 ## P1-T04 — Local infrastructure stack
 

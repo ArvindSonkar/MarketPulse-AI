@@ -4,7 +4,11 @@
   "node": {
     "version": "24",
     "package_manager": "npm",
-    "package_manager_major": 11
+    "package_manager_major": 11,
+    "resolved_version": "24.24.0",
+    "package_manager_version": "11.21.3",
+    "pin_file": "frontend/.node-version",
+    "distribution": "official nodejs.org Windows x64 archive"
   },
   "python": {
     "version": "3.13",

@@ -267,3 +267,15 @@ Final post-completion gates: both repository validators/default mode and Git whi
 ## Authorized P1-T04 Git checkpoint preparation
 
 User authorized commit and normal push with message feat: add local infrastructure stack [P1-T04]. Reviewed staged/unstaged changes and all 20 candidate files; generated local credentials absent from candidate contents. P1-T04 COMPLETED, Phase 01 4/6, P1-T05 NOT_STARTED. Both repository validators/default mode and whitespace PASS. Local/remote main matched fcf5602 before checkpoint. Paid/live defaults remain disabled; static infrastructure validation confirms policy. Only administrative state/handover/tracker notes adjusted to reflect authorization; implementation unchanged. Stage explicit reviewed paths, inspect staged content/whitespace, commit and normal push; verify remote hash/clean tree afterward. This entry is preparation evidence, not a claim of unexecuted publication.
+
+## P1-T05 start checkpoint
+
+P1-T05 IN_PROGRESS. Clean main and live remote verified at 2080c49448c298b696c61564c3e7b17aa812a93f; P1-T02/P1-T03 prerequisites completed. Baseline validators PASS. Implement pinned Actions, shared check configuration and CI validator, then local acceptance. Hosted execution pending. No container changes, paid access, commit/push or P1-T06.
+
+P1-T05 implementation checkpoint: added SHA-pinned Actions workflow (JSON-compatible YAML), shared quality command manifest/runner, policy validator and seven negative policy probes. Validators/static infrastructure, 16 stdlib tests, backend 33 tests/lint/format/mypy PASS. Frontend checks running; hosted execution remains pending. No dependency/source/volume changes.
+
+## P1-T05 completion - 2026-12-22
+
+Local shared runner PASS: 16 stdlib tests/seven policy mutations; 33 backend tests/lint/format/mypy; 29 frontend tests/lint/typecheck/production build; CI/static/workflow/foundation validation. Phase 01 5/6. Hosted Linux run pending until authorized publication, explicitly allowed by contract. No paid access, container/volume changes, commit/push or P1-T06. Existing application source/locks preserved. Initial documentation edit hit Windows encoding error; resumed with explicit UTF-8 before implementation.
+
+Final checkpoint: frontend production build PASS. npm locked dry-run and uv locked offline sync initially denied sandbox cache access; authorized normal-permission retry PASS (existing three ESLint plugin peer-range warnings; no force/legacy override or lock changes). Both validators, CI validator and whitespace PASS after completion records. Hosted Linux evidence remains pending.

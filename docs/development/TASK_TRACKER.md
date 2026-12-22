@@ -31,7 +31,7 @@ git -c safe.directory=C:/Users/arso0922/Desktop/MarketPulse/MarketPulse-AI statu
 | P1-T02 | FastAPI service skeleton | P1-T01 | COMPLETED | [Phase 01](phases/PHASE_01.md) |
 | P1-T03 | Next.js dashboard skeleton | P1-T01 | COMPLETED | [Phase 01](phases/PHASE_01.md) |
 | P1-T04 | Local infrastructure stack | P1-T02 | COMPLETED | [Phase 01](phases/PHASE_01.md) |
-| P1-T05 | Offline CI and quality checks | P1-T02, P1-T03 | NOT_STARTED | [Phase 01](phases/PHASE_01.md) |
+| P1-T05 | Offline CI and quality checks | P1-T02, P1-T03 | COMPLETED | [Phase 01](phases/PHASE_01.md) |
 | P1-T06 | Foundation integration and developer runbook | P1-T04, P1-T05 | NOT_STARTED | [Phase 01](phases/PHASE_01.md) |
 | P2-T01 | Provider contracts and capability registry | P1-T06 | NOT_STARTED | [Phase 02](phases/PHASE_02.md) |
 | P2-T02 | Configuration, budget and approval gates | P2-T01 | NOT_STARTED | [Phase 02](phases/PHASE_02.md) |
@@ -78,6 +78,4 @@ git -c safe.directory=C:/Users/arso0922/Desktop/MarketPulse/MarketPulse-AI statu
 | P12-T03 | Performance and release validation | P12-T02 | NOT_STARTED | [Phase 12](phases/PHASE_12.md) |
 | P12-T04 | Production handover and release decision | P12-T03 | NOT_STARTED | [Phase 12](phases/PHASE_12.md) |
 
-P0-T01 through P1-T04 are COMPLETED. Phase 01: 4/6 completed; all 46 later tasks remain NOT_STARTED. P1-T04 is validated; its commit/push is authorized. Inspect Git history and remote refs for publication evidence. Next eligible task: **P1-T05 - Offline CI and quality checks**, only in a separately authorized session.
-
-P1-T03 evidence remains in SESSION_LOG.md and Git checkpoint fcf5602. P1-T04 completion (2026-12-22): Compose config/start/wait, PostgreSQL/pgvector and Redis authentication, MLflow tracking, container health, Windows/Rancher-WSL loopback publication and isolated restart/recreation persistence PASS. All test resources cleaned; development containers healthy and volumes preserved. Fifteen offline tests/static policy, backend 33 tests/lint/format/mypy, frontend 29 tests/lint/typecheck, repository validators/default mode and whitespace/ignore checks PASS. P1-T04 historical Docker/network/timeout failures and corrections are retained in SESSION_LOG.md. No commit/push or P1-T05 work.
+P0-T01 through P1-T05 are COMPLETED. Phase 01: 5/6 completed. P1-T06 and all later tasks remain NOT_STARTED. P1-T04 checkpoint 2080c49448c298b696c61564c3e7b17aa812a93f verified on local/live remote main. P1-T05 local checks PASS; hosted CI evidence pending. Stop here; no commit/push authorized.

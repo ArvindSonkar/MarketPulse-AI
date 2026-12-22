@@ -1,6 +1,6 @@
 # Foundation decisions
 
-Decision ID: P1-T01. Reviewed: 2026-12-18. Original scope: repository layout/toolchain policy. P1-T02 now implements only the minimal backend and its isolated dependency environment; its resolved versions/evidence are recorded below. P1-T04 now adds the validated local container stack; no provider or executable CI workflow exists.
+Decision ID: P1-T01. Reviewed: 2026-12-18. Original scope: repository layout/toolchain policy. P1-T02 now implements only the minimal backend and its isolated dependency environment; its resolved versions/evidence are recorded below. P1-T04 now adds the validated local container stack; P1-T05 adds offline CI; no provider exists.
 
 ## Runtime and package-manager decisions
 

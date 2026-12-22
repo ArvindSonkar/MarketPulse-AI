@@ -6,11 +6,11 @@ Establish a reproducible repository and local service skeleton without introduci
 
 ## Entry and exit gates
 
-P1-T01 through P1-T04 are COMPLETED; P1-T05/P1-T06 remain NOT_STARTED. Phase 01 remains IN_PROGRESS (4/6 tasks complete). Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
+P1-T01 through P1-T05 are COMPLETED; P1-T06 remains NOT_STARTED. Phase 01 remains IN_PROGRESS (5/6 tasks complete). Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
 
 ## Validation convention
 
-Commands run from the repository root. P1-T01 repository checks and P1-T02 backend checks now exist; P1-T03 commands now exist; P1-T04 runtime acceptance is verified; P1-T05/P1-T06 remain **future acceptance targets**. Backend commands below use the isolated Windows interpreter; Linux uses backend/.venv/bin/python or the locked uv environment. Implement later checks within their task and record actual results. Use disposable local test data for integration, never production data. Tests use synthetic fixtures/mocks and no paid calls. Document changes to acceptance commands with a reason.
+Commands run from the repository root. P1-T01 repository checks and P1-T02 backend checks now exist; P1-T03 commands now exist; P1-T04 runtime acceptance is verified; P1-T05 local CI checks now exist; P1-T06 remains a **future acceptance target**. Backend commands below use the isolated Windows interpreter; Linux uses backend/.venv/bin/python or the locked uv environment. Implement later checks within their task and record actual results. Use disposable local test data for integration, never production data. Tests use synthetic fixtures/mocks and no paid calls. Document changes to acceptance commands with a reason.
 
 ## P1-T01 — Repository scaffold and toolchain decisions
 
@@ -121,14 +121,16 @@ Scoped runtime corrections: the prepared internal-only development network preve
 ```powershell
 python scripts/validate_ci.py
 python scripts/validate_workflow.py
-python -m pytest backend/tests/test_health.py backend/tests/test_settings.py
+backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/test_health.py backend/tests/test_settings.py
 npm --prefix frontend run lint
 npm --prefix frontend run typecheck
 npm --prefix frontend run build
 ```
 
-- Status: NOT_STARTED
+- Status: COMPLETED
 - Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+Completion evidence (2026-12-22): shared quality runner PASS: CI policy, both repository validators, 16 stdlib tests (seven CI mutation probes), static infrastructure policy, 33 backend tests/lint/format/mypy, frontend lint/typecheck/29 tests/production build. Hosted Linux execution remains pending as permitted by this contract; no push/dispatch. Commands use the pinned backend interpreter rather than global Python. Full local command: python scripts/run_quality.py.
 
 ## P1-T06 — Foundation integration and developer runbook
 

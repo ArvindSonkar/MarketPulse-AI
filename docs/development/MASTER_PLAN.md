@@ -62,7 +62,7 @@ flowchart LR
 
 ### Repository layout
 
-`backend/` contains the src/marketpulse_api package, tests, pyproject.toml and uv.lock. `frontend/` contains the App Router shell, server-mediated status route, typed API boundary, tests and npm lockfile. `infra/` contains the verified P1-T04 manifest/configs/runbooks with Rancher Desktop runtime/network/persistence acceptance. `.github/workflows/` remains a placeholder. `docs/architecture/` holds foundation decisions; `docs/development/` holds the workflow; `scripts/` contains repository validators. Migrations, domain APIs and executable CI remain planned. Keep source, locks, migrations and synthetic fixtures in Git; keep feeds, private data, environments, database volumes and model binaries out.
+`backend/` contains the src/marketpulse_api package, tests, pyproject.toml and uv.lock. `frontend/` contains the App Router shell, server-mediated status route, typed API boundary, tests and npm lockfile. `infra/` contains the verified P1-T04 manifest/configs/runbooks with Rancher Desktop runtime/network/persistence acceptance. `.github/workflows/` contains P1-T05 offline CI; hosted execution pending. `docs/architecture/` holds foundation decisions; `docs/development/` holds the workflow; `scripts/` contains repository validators. Migrations and domain APIs remain planned. Keep source, locks, migrations and synthetic fixtures in Git; keep feeds, private data, environments, database volumes and model binaries out.
 
 ### Data flow and domain entities
 

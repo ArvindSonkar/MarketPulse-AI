@@ -32,3 +32,7 @@ Only record actual repository changes. Planned functionality belongs in ROADMAP.
 - Added safe configuration placeholders and Git exclusions for secrets and generated/private artifacts.
 - Added a dependency-free documentation validator.
 - No market-intelligence features implemented; Phase 01 has the scaffold and minimal backend only. See [session log](docs/development/SESSION_LOG.md) for actual evidence and limitations.
+
+## P1-T05 - Offline CI
+
+Added pinned least-permission CI, locked setup, shared portable quality runner and policy regression probes. Local checks pass; hosted execution pending. No application or infrastructure behavior changes.

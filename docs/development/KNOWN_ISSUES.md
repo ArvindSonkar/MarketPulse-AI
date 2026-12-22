@@ -22,3 +22,7 @@
 | KI-018 | Five-second MLflow test HTTP deadline timed out after restart. | Bounded 15-second request deadline with endpoint-specific redacted diagnostics, no automatic retries; isolated restart/recreation test subsequently passed. | Resolved for local acceptance |
 
 No blocker currently identified for completed P1-T02/P1-T03/P1-T04. Ignored local infrastructure credentials were generated without output; no provider credentials, paid providers or AI models were used. Public package/interpreter downloads and loopback-only service smoke tests were performed; there were no external application/provider calls. See [FOUNDATION.md](../architecture/FOUNDATION.md) for sources and provenance. Ignore patterns do not replace reviewing staged content. Preserve concrete failures and resolution evidence in the session log.
+
+## P1-T05 completion - 2026-12-22
+
+Local shared runner PASS: 16 stdlib tests/seven policy mutations; 33 backend tests/lint/format/mypy; 29 frontend tests/lint/typecheck/production build; CI/static/workflow/foundation validation. Phase 01 5/6. Hosted Linux run pending until authorized publication, explicitly allowed by contract. No paid access, container/volume changes, commit/push or P1-T06. Existing application source/locks preserved. Initial documentation edit hit Windows encoding error; resumed with explicit UTF-8 before implementation.

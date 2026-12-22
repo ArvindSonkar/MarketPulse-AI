@@ -1,3 +1,13 @@
+# Current handover: P1-T05 COMPLETED
+
+Phase 01 is 5/6 complete. P1-T05 local acceptance passed through `python scripts/run_quality.py` using existing pinned environments: 16 stdlib tests including seven CI mutation probes, 33 backend tests plus lint/format/mypy, 29 frontend tests plus lint/typecheck/production build, static infrastructure and both repository validators. See [.github/workflows/README.md](../../.github/workflows/README.md) for shared commands and hosted limits.
+
+Clean main and live remote were verified at 2080c49448c298b696c61564c3e7b17aa812a93f before implementation. Changes are uncommitted. No push/dispatch, dependencies, application source, database volumes or container changes. Paid integrations disabled. Hosted Linux execution remains pending evidence, not claimed passed.
+
+Resume instruction: Follow AGENTS.md, review Git changes and P1-T05 completion evidence, run repository validators and review the CI checkpoint. Do not commit/push or begin P1-T06 without explicit authorization. Stop at P1-T05.
+
+## Historical P1-T04 handover (superseded task selection)
+
 # Handover
 
 Updated 2026-12-22. **P1-T04 is COMPLETED. Stop at this boundary.** Phase 01 is 4/6 complete. All 46 later tasks remain NOT_STARTED. P1-T05 is next only after separate authorization. The user authorized the completed P1-T04 commit and normal push. These notes describe checkpoint preparation; inspect Git history/remote refs for the resulting hash.
@@ -66,3 +76,9 @@ Exact next-session resume instruction (only after P1-T05 is authorized):
 ```text
 Resume MarketPulse AI following AGENTS.md and docs/development/HANDOVER.md. Preserve the completed, validated P1-T04 infrastructure checkpoint and existing development volumes. Inspect Git changes and current Rancher Desktop Docker state, verify the saved acceptance evidence and repository validators, then implement only P1-T05 from PHASE_01.md if explicitly authorized. Mark P1-T05 IN_PROGRESS before implementation, persist checkpoints, keep paid integrations disabled, and stop at the P1-T05 boundary. Do not commit/push or start P1-T06 automatically.
 ```
+
+## P1-T05 start checkpoint
+
+P1-T05 IN_PROGRESS. Clean main and live remote verified at 2080c49448c298b696c61564c3e7b17aa812a93f; P1-T02/P1-T03 prerequisites completed. Baseline validators PASS. Implement pinned Actions, shared check configuration and CI validator, then local acceptance. Hosted execution pending. No container changes, paid access, commit/push or P1-T06.
+
+P1-T05 implementation checkpoint: added SHA-pinned Actions workflow (JSON-compatible YAML), shared quality command manifest/runner, policy validator and seven negative policy probes. Validators/static infrastructure, 16 stdlib tests, backend 33 tests/lint/format/mypy PASS. Frontend checks running; hosted execution remains pending. No dependency/source/volume changes.

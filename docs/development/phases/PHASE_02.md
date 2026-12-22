@@ -6,7 +6,7 @@ Create normalized provider boundaries with free defaults, approved paid opt-in a
 
 ## Entry and exit gates
 
-All tasks are NOT_STARTED. Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
+Phase 02 IN_PROGRESS; P2-T01 COMPLETED (1/4); other tasks NOT_STARTED. Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
 
 ## Validation convention
 
@@ -22,10 +22,10 @@ Commands run from the repository root. These are **future acceptance targets**: 
 - Validation commands:
 
 ```powershell
-python -m pytest backend/tests/providers/test_contracts.py
+backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/providers/test_contracts.py
 ```
 
-- Status: NOT_STARTED
+- Status: COMPLETED
 - Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
 
 ## P2-T02 — Configuration, budget and approval gates
@@ -75,3 +75,5 @@ python -m pytest backend/tests/providers/test_paid_adapters.py backend/tests/pro
 
 - Status: NOT_STARTED
 - Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+P2-T01 completion (2026-12-23): typed protocols/envelopes/provenance, explicit availability, immutable capability registry and safe error boundaries implemented without adapters or dependencies. 23 deterministic synthetic contract tests PASS; shared runner PASS (57 backend tests, one explicit live skip, lint/format/mypy; 16 stdlib tests; frontend 29 tests/lint/typecheck/build; CI/workflow/foundation validators). Acceptance uses pinned backend interpreter instead of global Python. See [contract architecture](../../architecture/PROVIDER_CONTRACTS.md). P2-T02 remains NOT_STARTED.

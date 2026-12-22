@@ -40,3 +40,7 @@ Added pinned least-permission CI, locked setup, shared portable quality runner a
 ## P1-T06
 
 Added opt-in authenticated PostgreSQL/pgvector and Redis readiness, locked drivers, fresh configuration/outage/recovery integration tests and local development runbook. Phase 01 local closure verified. Recorded hosted P1-T05 CI success.
+
+## P2-T01
+
+Added typed provider protocols, immutable provenance/availability envelopes, capability registry, redacted error mapping and 23 synthetic contract tests. No concrete adapters or network calls.

@@ -293,3 +293,15 @@ P1-T06 regression checkpoint: shared runner exit 0; 34 backend offline tests, on
 ## P1-T06 completed / Phase 01 closure
 
 Final live fresh dotenv configuration and actual postgres/redis outage/recovery exit 0: 2 passed in 19.11s. All services restored, volumes preserved, no model/provider calls. Shared runner and live infrastructure checker PASS. Optional pytest cache disabled and unique workspace basetemp resolved shared Windows permission failures without ACL changes. Phase 01 6/6 COMPLETED; Phase 02 entry ready but unauthorized. Runbook documents migration entry boundary (P3-T01), Windows driver threading and local-only security limits. No commit/push.
+
+## P2-T01 start - 2026-12-23
+
+Authorized contracts/registry only. Clean main/live remote match 3ae32606ea6da753bef76eae5f90c0b997a1f6bb. P1-T06 COMPLETED; hosted run 51167035975 SUCCESS verified in preceding publication session. Phase 02/P2-T01 IN_PROGRESS. Add typed envelopes/provenance/time semantics, explicit availability/capabilities, safe errors, deterministic synthetic tests. No adapters, calls, dependencies, paid activation, commit/push or P2-T02.
+
+P2-T01 implementation checkpoint: immutable discriminated payload envelopes, provenance with conservative retrieval-time cutoff, four injected async protocols, availability values and metadata-only capability registry implemented. Stable error mapping and malformed-response redaction contain no raw exception context. No new dependencies or network clients. Initial lint/strict source types PASS; synthetic acceptance tests added, results pending.
+
+P2-T01 validation checkpoint: 23 synthetic contract tests PASS; full backend 57 passed/one explicit live skip; backend lint/format/strict types PASS; 16 stdlib tests/static infrastructure and all validators PASS. Initial fixture line-length lint findings resolved by formatter. Frontend regression still running. Architecture contract semantics and limits documented in PROVIDER_CONTRACTS.md.
+
+## P2-T01 completion - 2026-12-23
+
+23 synthetic contract cases PASS. Shared runner exit 0: 57 backend tests/one explicit live skip, lint/format/mypy, 16 stdlib tests, frontend 29 tests/lint/typecheck/build, CI/repository validators. No blocker; point-in-time helper conservatively uses observed/retrieved timestamps, not event date. Actual provider semantics/licensing and authorization remain later tasks. No new dependencies, API calls, models, infrastructure operations, commit/push or P2-T02. Phase 02 1/4 IN_PROGRESS; P2-T01 COMPLETED.

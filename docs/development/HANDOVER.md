@@ -1,19 +1,17 @@
-# Handover - Phase 01 COMPLETED
+# Handover - P2-T01 COMPLETED
 
-P1-T06 COMPLETED; Phase 01 6/6. Stop at this boundary. P2-T01 and all Phase 02 tasks remain NOT_STARTED.
+Phase 01 remains COMPLETED (6/6). Phase 02 IN_PROGRESS (1/4); P2-T01 COMPLETED. Stop here. P2-T02 and later tasks remain NOT_STARTED.
 
-Read [local development](../architecture/LOCAL_DEVELOPMENT.md) for locked setup, integrated configuration, readiness, migration boundary, diagnostics and shutdown. Existing Rancher Desktop Moby stack and development volumes preserved; postgres/redis restored after real outage tests, MLflow untouched. Application servers were not left running.
+Baseline 3ae32606ea6da753bef76eae5f90c0b997a1f6bb verified against live GitHub main from clean checkout; hosted run 51167035975 SUCCESS verified in prior publication session. New contracts-only changes are uncommitted; no push.
 
-Git baseline main 2bdad61d7c8b1daba275b9255967632ebb6ad880 matches remote. P1-T05 [Offline quality run 51048583498](https://github.com/ArvindSonkar/MarketPulse-AI/actions/runs/51048583498) is independently confirmed SUCCESS. User reports 50 seconds total and 45 seconds quality job. P1-T06 changes remain uncommitted; no push or hosted test of this revision.
+See [provider contracts](../architecture/PROVIDER_CONTRACTS.md). Added providers/contracts.py (typed requests, four structural async protocols, immutable discriminated envelopes and payloads), providers/registry.py (injected metadata, capability checks, redacted errors/parser), and tests/providers/test_contracts.py (explicitly synthetic deterministic fixtures).
 
-Acceptance: fresh explicit dotenv settings authenticate to PostgreSQL/pgvector and Redis. Real stop/start of each project dependency gives readiness 503 then 200 with unchanged app, health 200, finally restoration, no data writes/deletion. Two integration tests passed in 19.11 seconds. Shared runner passed: 34 backend offline tests, explicit live skip, backend lint/format/mypy, 16 stdlib tests, 29 frontend tests/lint/typecheck/build and CI/repository validators. Infrastructure live checker PASS. Historical frontend browser/connectivity and infrastructure persistence evidence remains in SESSION_LOG.md; unchanged functionality preserved.
+Validation: 23 contract tests PASS. Shared quality runner exit 0: 57 backend tests, one explicitly skipped live infrastructure test, backend lint/format/mypy, 16 stdlib tests, frontend 29 tests/lint/typecheck/build, static infrastructure policy and both repository/CI validators. No infrastructure restart or volume modification. No dependencies/lock changes, external provider calls, models, ingestion, predictions or trading. Paid flags remain disabled.
 
-Windows live test: set MARKETPULSE_LIVE_TEST=1 and MARKETPULSE_OUTAGE_TEST=1, select Rancher CLI on PATH, run pinned backend Python pytest with -W error -p no:cacheprovider and --basetemp pointing to a new unique path beneath ignored tmp. Verify path is within workspace and does not exist; pytest owns its test temp directory. Shared existing cache/temp ACLs failed; no permission bypass or ACL alteration. Local config containing test credentials is deleted after parsing; never print it.
+Temporal policy: event time may be unknown/scheduled; observation <= retrieval; conservative as-of eligibility requires both knowledge timestamps <= cutoff. Preserve revision/source/model/input IDs. This provides a contract, not a backtesting engine or guarantee that an adapter's timestamps are truthful. Absence states are separate from zero. Error boundaries expose stable codes only; future adapters must avoid logging raw payloads/validation errors. No automatic retry/fallback, selection, paid/hybrid/comparison mode or authorization gate implemented.
 
-Limitations: local trusted-machine use; no production authentication/TLS/backups. PostgreSQL probe uses a bounded worker thread for Windows compatibility; high-concurrency production health monitoring remains future work. MLflow verified separately and not an API readiness dependency. Bootstrap SQL is not migrations; P3-T01 owns application schema/migrations. No paid APIs, ingestion/models/predictions/trading.
+Next task, only after authorization: P2-T02 - Configuration, budget and approval gates. Its contract is in PHASE_02.md. Do not infer authorization from this handover.
 
-Phase 01 closure review: scaffold/toolchain declarations intact; backend safe settings and liveness preserved; frontend shell/contracts/build pass; infrastructure authenticated health and retained storage verified; offline/hosted P1-T05 CI evidence complete; app integration/runbook acceptance passed. Phase 02 entry dependencies satisfied, but implementation requires authorization and provider licensing decisions remain future work.
+Resume instruction: Follow AGENTS.md and this handover; inspect uncommitted P2-T01 changes and existing validation evidence, run repository validators, and await explicit authorization to publish or begin P2-T02. Preserve existing infrastructure and disabled paid defaults.
 
-Resume: Follow AGENTS.md and this handover. Review uncommitted P1-T06 changes and Phase 01 closure evidence, run repository validators, then await explicit authorization for publication or P2-T01. Do not commit/push or implement Phase 02 automatically.
-
-Suggested commit: feat: integrate local foundation readiness [P1-T06]
+Suggested commit: feat: define provider contracts and capability registry [P2-T01]

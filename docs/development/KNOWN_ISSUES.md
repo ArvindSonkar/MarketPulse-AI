@@ -30,3 +30,7 @@ Local shared runner PASS: 16 stdlib tests/seven policy mutations; 33 backend tes
 ## P1-T06 completed / Phase 01 closure
 
 Final live fresh dotenv configuration and actual postgres/redis outage/recovery exit 0: 2 passed in 19.11s. All services restored, volumes preserved, no model/provider calls. Shared runner and live infrastructure checker PASS. Optional pytest cache disabled and unique workspace basetemp resolved shared Windows permission failures without ACL changes. Phase 01 6/6 COMPLETED; Phase 02 entry ready but unauthorized. Runbook documents migration entry boundary (P3-T01), Windows driver threading and local-only security limits. No commit/push.
+
+## P2-T01 completion - 2026-12-23
+
+23 synthetic contract cases PASS. Shared runner exit 0: 57 backend tests/one explicit live skip, lint/format/mypy, 16 stdlib tests, frontend 29 tests/lint/typecheck/build, CI/repository validators. No blocker; point-in-time helper conservatively uses observed/retrieved timestamps, not event date. Actual provider semantics/licensing and authorization remain later tasks. No new dependencies, API calls, models, infrastructure operations, commit/push or P2-T02. Phase 02 1/4 IN_PROGRESS; P2-T01 COMPLETED.

@@ -108,4 +108,6 @@ Each task has focused offline acceptance checks plus relevant integration checks
 
 A task is COMPLETED only when deliverables exist, acceptance checks ran successfully, relevant regressions are addressed, and phase/tracker/state/handover/log agree. Required failures mean FAILED_VALIDATION; missing external prerequisites mean BLOCKED. A production claim additionally requires restoration drills, security review, operating runbooks and documented limitations. Bootstrap validation proves documentation consistency only, not application correctness.
 
-Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](../architecture/LOCAL_DEVELOPMENT.md). Phase 02 remains NOT_STARTED; separate authorization required. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.
+Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](../architecture/LOCAL_DEVELOPMENT.md). P2-T01 contracts/registry are COMPLETED; Phase 02 IN_PROGRESS (1/4). P2-T02 requires separate authorization. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.
+
+P2-T01 adds offline typed provider contracts, provenance/time/availability envelopes, capability registry and synthetic tests. No concrete provider adapters or external calls exist.

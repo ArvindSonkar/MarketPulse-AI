@@ -40,4 +40,6 @@ GET /health reports liveness; GET /ready defaults to service-only readiness. Nei
 
 The repository remote is [ArvindSonkar/MarketPulse-AI](https://github.com/ArvindSonkar/MarketPulse-AI). Checkpoint c074cf9 covers P0-T01/P1-T01. P1-T02 is checkpoint 0e3b19d. The user authorized the completed P1-T03 checkpoint with message `feat: initialize Next.js dashboard skeleton [P1-T03]`; inspect Git history and remote refs for its hash and publication evidence. Future commits and pushes require authorization.
 
-Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](docs/architecture/LOCAL_DEVELOPMENT.md). Phase 02 remains NOT_STARTED; separate authorization required. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.
+Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](docs/architecture/LOCAL_DEVELOPMENT.md). P2-T01 contracts/registry are COMPLETED; Phase 02 IN_PROGRESS (1/4). P2-T02 requires separate authorization. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.
+
+P2-T01 adds offline typed provider contracts, provenance/time/availability envelopes, capability registry and synthetic tests. No concrete provider adapters or external calls exist.

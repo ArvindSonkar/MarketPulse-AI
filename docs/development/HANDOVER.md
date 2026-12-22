@@ -1,84 +1,19 @@
-# Current handover: P1-T05 COMPLETED
+# Handover - Phase 01 COMPLETED
 
-Phase 01 is 5/6 complete. P1-T05 local acceptance passed through `python scripts/run_quality.py` using existing pinned environments: 16 stdlib tests including seven CI mutation probes, 33 backend tests plus lint/format/mypy, 29 frontend tests plus lint/typecheck/production build, static infrastructure and both repository validators. See [.github/workflows/README.md](../../.github/workflows/README.md) for shared commands and hosted limits.
+P1-T06 COMPLETED; Phase 01 6/6. Stop at this boundary. P2-T01 and all Phase 02 tasks remain NOT_STARTED.
 
-Clean main and live remote were verified at 2080c49448c298b696c61564c3e7b17aa812a93f before implementation. Changes are uncommitted. No push/dispatch, dependencies, application source, database volumes or container changes. Paid integrations disabled. Hosted Linux execution remains pending evidence, not claimed passed.
+Read [local development](../architecture/LOCAL_DEVELOPMENT.md) for locked setup, integrated configuration, readiness, migration boundary, diagnostics and shutdown. Existing Rancher Desktop Moby stack and development volumes preserved; postgres/redis restored after real outage tests, MLflow untouched. Application servers were not left running.
 
-Resume instruction: Follow AGENTS.md, review Git changes and P1-T05 completion evidence, run repository validators and review the CI checkpoint. Do not commit/push or begin P1-T06 without explicit authorization. Stop at P1-T05.
+Git baseline main 2bdad61d7c8b1daba275b9255967632ebb6ad880 matches remote. P1-T05 [Offline quality run 51048583498](https://github.com/ArvindSonkar/MarketPulse-AI/actions/runs/51048583498) is independently confirmed SUCCESS. User reports 50 seconds total and 45 seconds quality job. P1-T06 changes remain uncommitted; no push or hosted test of this revision.
 
-## Historical P1-T04 handover (superseded task selection)
+Acceptance: fresh explicit dotenv settings authenticate to PostgreSQL/pgvector and Redis. Real stop/start of each project dependency gives readiness 503 then 200 with unchanged app, health 200, finally restoration, no data writes/deletion. Two integration tests passed in 19.11 seconds. Shared runner passed: 34 backend offline tests, explicit live skip, backend lint/format/mypy, 16 stdlib tests, 29 frontend tests/lint/typecheck/build and CI/repository validators. Infrastructure live checker PASS. Historical frontend browser/connectivity and infrastructure persistence evidence remains in SESSION_LOG.md; unchanged functionality preserved.
 
-# Handover
+Windows live test: set MARKETPULSE_LIVE_TEST=1 and MARKETPULSE_OUTAGE_TEST=1, select Rancher CLI on PATH, run pinned backend Python pytest with -W error -p no:cacheprovider and --basetemp pointing to a new unique path beneath ignored tmp. Verify path is within workspace and does not exist; pytest owns its test temp directory. Shared existing cache/temp ACLs failed; no permission bypass or ACL alteration. Local config containing test credentials is deleted after parsing; never print it.
 
-Updated 2026-12-22. **P1-T04 is COMPLETED. Stop at this boundary.** Phase 01 is 4/6 complete. All 46 later tasks remain NOT_STARTED. P1-T05 is next only after separate authorization. The user authorized the completed P1-T04 commit and normal push. These notes describe checkpoint preparation; inspect Git history/remote refs for the resulting hash.
+Limitations: local trusted-machine use; no production authentication/TLS/backups. PostgreSQL probe uses a bounded worker thread for Windows compatibility; high-concurrency production health monitoring remains future work. MLflow verified separately and not an API readiness dependency. Bootstrap SQL is not migrations; P3-T01 owns application schema/migrations. No paid APIs, ingestion/models/predictions/trading.
 
-## Exact recovered checkpoint
+Phase 01 closure review: scaffold/toolchain declarations intact; backend safe settings and liveness preserved; frontend shell/contracts/build pass; infrastructure authenticated health and retained storage verified; offline/hosted P1-T05 CI evidence complete; app integration/runbook acceptance passed. Phase 02 entry dependencies satisfied, but implementation requires authorization and provider licensing decisions remain future work.
 
-Main remains fcf560258847f579e33a29360d74b8e9ee5c5f8e (P1-T03). Preserve the P1-T04 checkpoint and any subsequent changes. Frontend/backend source and both lockfiles are unchanged. Prior manual FastAPI/Next.js servers were stopped after ownership verification; do not reuse historical PIDs.
+Resume: Follow AGENTS.md and this handover. Review uncommitted P1-T06 changes and Phase 01 closure evidence, run repository validators, then await explicit authorization for publication or P2-T01. Do not commit/push or implement Phase 02 automatically.
 
-The usage-limit interruption happened after the final persistence test was launched. Collected its result on recovery: exit 0, with successful restart and recreation verification. Docker inspection independently confirmed only the three healthy development containers, their original named volumes and the project network; no disposable marketpulse-check resources remained. No task restart, image re-pull or development volume deletion was needed. The final non-mutating live/config check and offline/documentation checks passed after recovery.
-
-## Implemented and tested
-
-- infra/compose.yaml pins PostgreSQL 18.7 + pgvector 1.0.0, Redis 8.12.2 and MLflow 3.18.2 by immutable image index digest. PostgreSQL enables vector on first initialization; Redis uses generated ACLs/AOF; MLflow stores SQLite metadata and artifacts locally. No provider/model/training/ingestion/trading implementation.
-- Credentials generated by scripts/init_local_stack.py are ignored and never printed/overwritten. Development volumes are marketpulse-local_postgres_data, marketpulse-local_redis_data and marketpulse-local_mlflow_data; preserve them with their credential files.
-- Development network is a project bridge with loopback default publication plus explicit 127.0.0.1 ports. The original internal-only network suppressed host mappings; corrected without replacing services/images or changing Rancher/firewall settings. This bridge allows outbound connectivity and is not an egress firewall; no paid credentials/workloads are configured and telemetry is disabled.
-- scripts/check_local_stack.py validates actual port bindings, health/versions, PostgreSQL valid/invalid auth and pgvector operations, Redis auth/rejection, MLflow APIs and host loopback protocols/Host protection. Fifteen offline tests cover policy/failure behavior. It uses only the standard library and Docker CLI.
-- --persistence uses a uniquely named, internal, portless project with separate volumes. Exact synthetic SQL/Redis/MLflow metadata/artifacts survive graceful restart AND container recreation. Cleanup removes only its own disposable resources. The original five-second MLflow request deadline timed out after restart; the successful bounded deadline is 15 seconds with no automatic retries. Historical failures remain in SESSION_LOG.md.
-
-## Runtime and operational state
-
-User installed Rancher Desktop with dockerd/Moby. Observed tools: Windows Rancher CLI 29.9.3-rd, Linux Engine 29.9.2 (amd64), Compose v5.7.0, default context. The user also reported a 29.4.1 CLI; do not replace tools to force agreement. This session selected the already-installed Rancher binary under C:/Users/arso0922/AppData/Local/Programs/Rancher Desktop/resources/resources/win32/bin for its process PATH only.
-
-Docker named-pipe/config access is denied in the agent sandbox; normal approved Windows execution works. Never bypass permissions, change socket ACLs or silently select a remote daemon. Rancher's WSL distro/socket and Windows localhost forwarding are verified. Separate Ubuntu integration remains unavailable and is not required for this Windows workflow. Native Ubuntu use later requires explicit integration and verification of the same daemon.
-
-Three development containers are **running and healthy**, available at 127.0.0.1:5432 (PostgreSQL), 127.0.0.1:6379 (Redis) and http://127.0.0.1:5000 (MLflow). Windows listeners and Docker active bindings are loopback only. No disposable test resources remain. All images are cached; no pull/reinstall is necessary for routine resumption.
-
-## Actual validation evidence
-
-PASS: Compose config/up/up --wait; all three container health checks; exact service versions; PostgreSQL authenticated SQL and invalid password rejection; pgvector extension/distance operation; Redis authentication and unauthenticated rejection; MLflow health/version/UI/metadata and untrusted Host rejection; requested/active loopback bindings; host PostgreSQL SCRAM challenge and Redis AUTH/PING; Windows and Rancher-WSL HTTP access; isolated restart/recreation data persistence and cleanup.
-
-PASS: 15 offline infrastructure tests, static policy, scoped Ruff lint/format and Python compilation; both repository validators in default mode; Git whitespace and secret/generated-file ignore checks. Relevant regressions passed before interruption and remain valid with unchanged application source/locks: 33 backend tests with warnings as errors, backend Ruff lint/format and strict mypy; 29 frontend tests, lint and strict typecheck. No application build/browser rerun was needed for this infrastructure change; P1-T03 production/browser evidence remains historical.
-
-## Commands from repository root (Windows PowerShell)
-
-```powershell
-# Only if the existing terminal cannot resolve docker:
-$env:PATH = 'C:/Users/arso0922/AppData/Local/Programs/Rancher Desktop/resources/resources/win32/bin;' + $env:PATH
-docker version
-docker compose version
-docker context show
-python scripts/init_local_stack.py
-docker compose -f infra/compose.yaml config --quiet
-docker compose -f infra/compose.yaml up -d --wait --wait-timeout 180
-python scripts/check_local_stack.py
-# Runs disposable writes/restarts, never development-volume cleanup:
-python scripts/check_local_stack.py --persistence
-python -m unittest discover -s scripts/tests -p test_local_stack.py -v
-python scripts/validate_workflow.py
-python scripts/validate_foundation.py
-# Optional shutdown preserving development volumes:
-docker compose -f infra/compose.yaml down
-```
-
-See [infrastructure runbook](../../infra/README.md) and [image provenance](../../infra/IMAGES.md). Do not use down --volumes or prune on development storage. No host driver packages, application dependencies or model downloads were added during runtime recovery. Keep Windows and WSL application environments separate.
-
-## Limits and next boundary
-
-Local trusted-machine use only: MLflow has no login/TLS, PostgreSQL bootstrap user is administrative, backups/restoration and image security scanning are not established. Redis every-second AOF can lose recent writes on abrupt power loss; graceful restart/recreation is what was tested. FastAPI remains service-only; application database/Redis adapters belong to P1-T06/later tasks. No CI was implemented.
-
-Configured aggregate ceiling is 2.5 GiB RAM/2.5 CPU per stack; plan 4 GiB RAM for one or 8 GiB for concurrent development/test stacks, plus host/application overhead and about 10 GiB initial disk. These are planning estimates, not measured container usage. Rancher reported 8 CPUs and 16594784256 bytes RAM. No GPU required.
-
-Suggested commit only with explicit authorization: feat: add local infrastructure stack [P1-T04].
-
-Exact next-session resume instruction (only after P1-T05 is authorized):
-
-```text
-Resume MarketPulse AI following AGENTS.md and docs/development/HANDOVER.md. Preserve the completed, validated P1-T04 infrastructure checkpoint and existing development volumes. Inspect Git changes and current Rancher Desktop Docker state, verify the saved acceptance evidence and repository validators, then implement only P1-T05 from PHASE_01.md if explicitly authorized. Mark P1-T05 IN_PROGRESS before implementation, persist checkpoints, keep paid integrations disabled, and stop at the P1-T05 boundary. Do not commit/push or start P1-T06 automatically.
-```
-
-## P1-T05 start checkpoint
-
-P1-T05 IN_PROGRESS. Clean main and live remote verified at 2080c49448c298b696c61564c3e7b17aa812a93f; P1-T02/P1-T03 prerequisites completed. Baseline validators PASS. Implement pinned Actions, shared check configuration and CI validator, then local acceptance. Hosted execution pending. No container changes, paid access, commit/push or P1-T06.
-
-P1-T05 implementation checkpoint: added SHA-pinned Actions workflow (JSON-compatible YAML), shared quality command manifest/runner, policy validator and seven negative policy probes. Validators/static infrastructure, 16 stdlib tests, backend 33 tests/lint/format/mypy PASS. Frontend checks running; hosted execution remains pending. No dependency/source/volume changes.
+Suggested commit: feat: integrate local foundation readiness [P1-T06]

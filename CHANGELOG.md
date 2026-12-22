@@ -36,3 +36,7 @@ Only record actual repository changes. Planned functionality belongs in ROADMAP.
 ## P1-T05 - Offline CI
 
 Added pinned least-permission CI, locked setup, shared portable quality runner and policy regression probes. Local checks pass; hosted execution pending. No application or infrastructure behavior changes.
+
+## P1-T06
+
+Added opt-in authenticated PostgreSQL/pgvector and Redis readiness, locked drivers, fresh configuration/outage/recovery integration tests and local development runbook. Phase 01 local closure verified. Recorded hosted P1-T05 CI success.

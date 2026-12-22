@@ -26,3 +26,7 @@ No blocker currently identified for completed P1-T02/P1-T03/P1-T04. Ignored loca
 ## P1-T05 completion - 2026-12-22
 
 Local shared runner PASS: 16 stdlib tests/seven policy mutations; 33 backend tests/lint/format/mypy; 29 frontend tests/lint/typecheck/production build; CI/static/workflow/foundation validation. Phase 01 5/6. Hosted Linux run pending until authorized publication, explicitly allowed by contract. No paid access, container/volume changes, commit/push or P1-T06. Existing application source/locks preserved. Initial documentation edit hit Windows encoding error; resumed with explicit UTF-8 before implementation.
+
+## P1-T06 completed / Phase 01 closure
+
+Final live fresh dotenv configuration and actual postgres/redis outage/recovery exit 0: 2 passed in 19.11s. All services restored, volumes preserved, no model/provider calls. Shared runner and live infrastructure checker PASS. Optional pytest cache disabled and unique workspace basetemp resolved shared Windows permission failures without ACL changes. Phase 01 6/6 COMPLETED; Phase 02 entry ready but unauthorized. Runbook documents migration entry boundary (P3-T01), Windows driver threading and local-only security limits. No commit/push.

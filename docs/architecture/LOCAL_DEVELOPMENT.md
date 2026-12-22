@@ -1,0 +1,19 @@
+# Local foundation development
+
+Use pinned tools and locked setup in [backend](../../backend/README.md), [frontend](../../frontend/README.md) and [infrastructure](../../infra/README.md). Windows uses Rancher Desktop Moby and separate Windows environments; Linux uses its own .venv/node_modules. Never share them across platforms.
+
+From repository root: run `python scripts/init_local_stack.py`, then `docker compose -f infra/compose.yaml up -d --wait --wait-timeout 180` and `python scripts/check_local_stack.py`. Existing credentials and volumes must be preserved. A fresh cluster enables pgvector via infra/postgres/init.sql; initialized clusters do not replay it.
+
+For integrated readiness create an ignored local environment file, accessible only to your user. Set DATABASE_URL to the PostgreSQL URL for user/database marketpulse at 127.0.0.1:5432 using the existing infra/secrets/postgres_password, and REDIS_URL to the authenticated Redis URL at 127.0.0.1:6379/0 using infra/secrets/redis_password. URL-encode credentials when necessary. Never paste credentials into logs, source or shell commands. Set READINESS_REQUIRED_DEPENDENCIES=["database","redis"] and READINESS_TIMEOUT_SECONDS=5. Select the file using MARKETPULSE_ENV_FILE; loading is explicit, never automatic. Keep all paid/live flags false and budget zero.
+
+Start `backend/.venv/Scripts/python.exe -m uvicorn marketpulse_api.main:create_app --factory --host 127.0.0.1 --port 8000` and `npm.cmd --prefix frontend run dev` in separate terminals with pinned Node on PATH. Linux uses .venv/bin/python. Open http://127.0.0.1:3000; the server-mediated status route reflects backend /ready. MLflow is separately available at http://127.0.0.1:5000 and verified by the infrastructure checker; it is not a required API dependency.
+
+/health is liveness. /ready checks authenticated PostgreSQL pgvector availability and Redis PING only for explicitly required configured dependencies. Missing configuration returns check_not_registered; failures return check_failed or check_timed_out without credentials. No tables, models, providers or paid APIs are invoked. Stop/start a dependency and repeat /ready to observe 503 then 200 without restarting FastAPI. The default remains service-only for compatibility.
+
+PostgreSQL uses a synchronous established driver in an asyncio worker thread for Windows event-loop compatibility, bounded connection and SQL deadlines. Redis uses an async client. Connections are closed per probe, no long-lived pool. This is local readiness, not a production high-throughput monitoring system; cancellation of the awaiting thread does not instantly terminate its bounded database call.
+
+Validation: `python scripts/run_quality.py`; with local services explicitly enabled set MARKETPULSE_LIVE_TEST=1 and run `backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/integration/test_foundation.py`. MARKETPULSE_OUTAGE_TEST=1 additionally stops/restarts only project postgres/redis in finally; do not run during other manual work. It preserves volumes and data. Offline CI skips the live test explicitly.
+
+Shutdown: Ctrl+C in frontend/backend terminals; `docker compose -f infra/compose.yaml stop` preserves storage. Start again with up -d --wait. Never use down --volumes or prune. For failures inspect compose ps, verify Rancher integration and loopback ports, credential-file/volume pairing and vector extension. Never regenerate credentials or delete volumes to repair authentication. Missing services are a readiness failure, not permission to enable paid fallback.
+
+Migration entry point: infra/postgres/init.sql is bootstrap only. No application schema or migration runner exists yet; schema/migration baseline is P3-T01. Do not run ad hoc schema changes or claim bootstrap SQL is an upgrade migration. Backups, production roles/TLS and deployment remain future work.

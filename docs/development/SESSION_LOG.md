@@ -279,3 +279,17 @@ P1-T05 implementation checkpoint: added SHA-pinned Actions workflow (JSON-compat
 Local shared runner PASS: 16 stdlib tests/seven policy mutations; 33 backend tests/lint/format/mypy; 29 frontend tests/lint/typecheck/production build; CI/static/workflow/foundation validation. Phase 01 5/6. Hosted Linux run pending until authorized publication, explicitly allowed by contract. No paid access, container/volume changes, commit/push or P1-T06. Existing application source/locks preserved. Initial documentation edit hit Windows encoding error; resumed with explicit UTF-8 before implementation.
 
 Final checkpoint: frontend production build PASS. npm locked dry-run and uv locked offline sync initially denied sandbox cache access; authorized normal-permission retry PASS (existing three ESLint plugin peer-range warnings; no force/legacy override or lock changes). Both validators, CI validator and whitespace PASS after completion records. Hosted Linux evidence remains pending.
+
+## P1-T06 start checkpoint
+
+P1-T06 IN_PROGRESS. Clean main/local/live remote verified at 2bdad61d7c8b1daba275b9255967632ebb6ad880. GitHub API independently confirms Offline quality run [51048583498](https://github.com/ArvindSonkar/MarketPulse-AI/actions/runs/51048583498) completed successfully; user reports total 50 seconds/quality 45 seconds. All three Rancher Moby services healthy on loopback. Dependencies P1-T04/P1-T05 verified. Add authenticated readiness adapters, fresh-config/outage/reconnect tests and local runbook with migration boundary. Preserve volumes. No paid access, commit/push or Phase 02.
+
+P1-T06 adapter checkpoint: added opt-in authenticated PostgreSQL extension/Redis PING probes and readiness integration tests. Existing 33 tests plus outage/reconnect contract pass; live test pending. Added locked psycopg 3.3.10/redis 7.4.1. Initial lint formatting and Redis union-return mypy failure corrected; verification follows. No development writes/restarts.
+
+P1-T06 live checkpoint: authenticated PostgreSQL/pgvector and Redis readiness PASS after Windows async PostgreSQL compatibility correction to bounded synchronous driver in worker thread. Initial test path error fixed; live outage/recovery running with finally restoration and no volume deletion. Local runbook created including explicit configuration, migration boundary and shutdown. Fresh dotenv onboarding test added.
+
+P1-T06 regression checkpoint: shared runner exit 0; 34 backend offline tests, one explicitly skipped live case, backend lint/format/mypy, 16 stdlib tests, frontend 29 tests/lint/typecheck/build and all validators PASS. Infrastructure live checker PASS. Real outage assertions passed but pytest cache teardown denied access; alternate relative cache path rejected by pytest, then shared tmp fixture directory denied access. Retrying with cache disabled and a new checked workspace basetemp; no ACL changes or volume deletion.
+
+## P1-T06 completed / Phase 01 closure
+
+Final live fresh dotenv configuration and actual postgres/redis outage/recovery exit 0: 2 passed in 19.11s. All services restored, volumes preserved, no model/provider calls. Shared runner and live infrastructure checker PASS. Optional pytest cache disabled and unique workspace basetemp resolved shared Windows permission failures without ACL changes. Phase 01 6/6 COMPLETED; Phase 02 entry ready but unauthorized. Runbook documents migration entry boundary (P3-T01), Windows driver threading and local-only security limits. No commit/push.

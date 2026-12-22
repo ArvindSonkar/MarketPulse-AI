@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from fastapi import FastAPI, Response
 
 from marketpulse_api.config import DependencyName, Settings, load_settings
+from marketpulse_api.dependencies import dependency_checks
 from marketpulse_api.health import (
     HealthResponse,
     ReadinessCheck,
@@ -35,6 +36,13 @@ def create_app(
             settings
             if settings is not None
             else load_settings(os.environ.get("MARKETPULSE_ENV_FILE"))
+        )
+        checks.update(
+            {
+                key: value
+                for key, value in dependency_checks(state.settings).items()
+                if key not in checks
+            }
         )
         state.started = True
         try:

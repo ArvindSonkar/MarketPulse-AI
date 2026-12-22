@@ -86,4 +86,4 @@ docker compose -f infra/compose.yaml ps
 docker compose -f infra/compose.yaml logs --tail 100
 ```
 
-Never use `down --volumes`, volume prune or system prune on development storage. Backups/restoration, production authentication/TLS, application database/Redis adapters and CI remain later work. FastAPI still reports service-only readiness; this stack does not integrate it with the application. P1-T04 is complete; P1-T05 requires separate authorization.
+Never use `down --volumes`, volume prune or system prune on development storage. Backups/restoration, production authentication/TLS, production application data access remains later work. P1-T06 adds opt-in authenticated read-only readiness; see ../docs/architecture/LOCAL_DEVELOPMENT.md. Phase 01 is complete; Phase 02 requires separate authorization.

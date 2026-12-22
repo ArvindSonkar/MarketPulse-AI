@@ -62,7 +62,7 @@ flowchart LR
 
 ### Repository layout
 
-`backend/` contains the src/marketpulse_api package, tests, pyproject.toml and uv.lock. `frontend/` contains the App Router shell, server-mediated status route, typed API boundary, tests and npm lockfile. `infra/` contains the verified P1-T04 manifest/configs/runbooks with Rancher Desktop runtime/network/persistence acceptance. `.github/workflows/` contains P1-T05 offline CI; hosted execution pending. `docs/architecture/` holds foundation decisions; `docs/development/` holds the workflow; `scripts/` contains repository validators. Migrations and domain APIs remain planned. Keep source, locks, migrations and synthetic fixtures in Git; keep feeds, private data, environments, database volumes and model binaries out.
+`backend/` contains the src/marketpulse_api package, tests, pyproject.toml and uv.lock. `frontend/` contains the App Router shell, server-mediated status route, typed API boundary, tests and npm lockfile. `infra/` contains the verified P1-T04 manifest/configs/runbooks with Rancher Desktop runtime/network/persistence acceptance. `.github/workflows/` contains P1-T05 offline CI; P1-T05 hosted execution succeeded. `docs/architecture/` holds foundation decisions; `docs/development/` holds the workflow; `scripts/` contains repository validators. Migrations and domain APIs remain planned. Keep source, locks, migrations and synthetic fixtures in Git; keep feeds, private data, environments, database volumes and model binaries out.
 
 ### Data flow and domain entities
 
@@ -107,3 +107,5 @@ P0-T01 established documentation; P1-T01 added only scaffold/decisions. P1-T02 a
 Each task has focused offline acceptance checks plus relevant integration checks where needed. Test realistic failure modes, idempotence, authorization, leakage and rollback rather than mirroring code. Live provider smoke checks are separately approved and never required for default offline CI. Track fixtures, versions and commands so another session can repeat the evidence.
 
 A task is COMPLETED only when deliverables exist, acceptance checks ran successfully, relevant regressions are addressed, and phase/tracker/state/handover/log agree. Required failures mean FAILED_VALIDATION; missing external prerequisites mean BLOCKED. A production claim additionally requires restoration drills, security review, operating runbooks and documented limitations. Bootstrap validation proves documentation consistency only, not application correctness.
+
+Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](../architecture/LOCAL_DEVELOPMENT.md). Phase 02 remains NOT_STARTED; separate authorization required. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.

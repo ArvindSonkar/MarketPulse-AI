@@ -6,11 +6,11 @@ Establish a reproducible repository and local service skeleton without introduci
 
 ## Entry and exit gates
 
-P1-T01 through P1-T05 are COMPLETED; P1-T06 remains NOT_STARTED. Phase 01 remains IN_PROGRESS (5/6 tasks complete). Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
+P1-T01 through P1-T06 are COMPLETED. Phase 01 is COMPLETED (6/6 tasks complete). Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
 
 ## Validation convention
 
-Commands run from the repository root. P1-T01 repository checks and P1-T02 backend checks now exist; P1-T03 commands now exist; P1-T04 runtime acceptance is verified; P1-T05 local CI checks now exist; P1-T06 remains a **future acceptance target**. Backend commands below use the isolated Windows interpreter; Linux uses backend/.venv/bin/python or the locked uv environment. Implement later checks within their task and record actual results. Use disposable local test data for integration, never production data. Tests use synthetic fixtures/mocks and no paid calls. Document changes to acceptance commands with a reason.
+Commands run from the repository root. P1-T01 repository checks and P1-T02 backend checks now exist; P1-T03 commands now exist; P1-T04 runtime acceptance is verified; P1-T05 local CI checks now exist; P1-T06 integration acceptance is now verified. Backend commands below use the isolated Windows interpreter; Linux uses backend/.venv/bin/python or the locked uv environment. Implement later checks within their task and record actual results. Use disposable local test data for integration, never production data. Tests use synthetic fixtures/mocks and no paid calls. Document changes to acceptance commands with a reason.
 
 ## P1-T01 — Repository scaffold and toolchain decisions
 
@@ -130,7 +130,7 @@ npm --prefix frontend run build
 - Status: COMPLETED
 - Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
 
-Completion evidence (2026-12-22): shared quality runner PASS: CI policy, both repository validators, 16 stdlib tests (seven CI mutation probes), static infrastructure policy, 33 backend tests/lint/format/mypy, frontend lint/typecheck/29 tests/production build. Hosted Linux execution remains pending as permitted by this contract; no push/dispatch. Commands use the pinned backend interpreter rather than global Python. Full local command: python scripts/run_quality.py.
+Completion evidence (2026-12-22): shared quality runner PASS: CI policy, both repository validators, 16 stdlib tests (seven CI mutation probes), static infrastructure policy, 33 backend tests/lint/format/mypy, frontend lint/typecheck/29 tests/production build. Hosted Linux run 51048583498 subsequently succeeded for 2bdad61; independently verified during P1-T06. Commands use the pinned backend interpreter rather than global Python. Full local command: python scripts/run_quality.py.
 
 ## P1-T06 — Foundation integration and developer runbook
 
@@ -142,9 +142,11 @@ Completion evidence (2026-12-22): shared quality runner PASS: CI policy, both re
 - Validation commands:
 
 ```powershell
-python -m pytest backend/tests/integration/test_foundation.py
+backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/integration/test_foundation.py
 python scripts/validate_workflow.py
 ```
 
-- Status: NOT_STARTED
+- Status: COMPLETED
 - Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+
+P1-T06 completion: fresh explicit dotenv configuration and authenticated PostgreSQL/pgvector/Redis readiness PASS. Real project postgres and redis stop/start each yield 503 then 200 in the same app; liveness stays 200, finally restores services and volumes remain intact. Live test exit 0: 2 passed (19.11 seconds). Windows test required -p no:cacheprovider and a unique checked workspace --basetemp because shared pytest directories had incompatible permissions. Enable MARKETPULSE_LIVE_TEST=1 and MARKETPULSE_OUTAGE_TEST=1 only for explicit local acceptance. Shared regression runner PASS; migration boundary documented without premature schema work. P1-T05 hosted CI success independently verified. Phase 01 closure review PASS; Phase 02 remains NOT_STARTED.

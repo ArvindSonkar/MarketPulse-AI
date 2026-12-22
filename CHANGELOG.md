@@ -2,6 +2,14 @@
 
 Only record actual repository changes. Planned functionality belongs in ROADMAP.md and phase documents.
 
+## Unreleased - 2026-12-22
+
+- Completed P1-T04 on Rancher Desktop Moby: digest-pinned PostgreSQL 18.7/pgvector 1.0.0, Redis 8.12.2 and MLflow 3.18.2 with persistent volumes, authenticated health checks, local credentials, telemetry off and resource limits.
+- Corrected the prepared internal-only development network to a project bridge with explicit/default loopback publication; verified active bindings and Windows/Rancher-WSL access. Disposable test networks remain internal and portless.
+- Added standard-library setup/check scripts and 15 offline safety tests; verified exact SQL/Redis/MLflow metadata/artifact persistence after restart and container recreation with scoped cleanup. Adjusted bounded MLflow acceptance timeout after a recorded post-restart failure.
+- Recovered interruption without reimplementing, re-pulling images or deleting development volumes. Three development services healthy; no disposable test resources remain. Phase 01 is 4/6 complete; P1-T05 remains NOT_STARTED.
+- Application source/lockfiles unchanged; relevant backend/frontend regressions and repository validators pass. No providers, models, ingestion, predictions, trading, commit or push.
+
 ## Unreleased - 2026-12-21
 
 - Completed recovered P1-T03: responsive Next.js/React dashboard shell, reusable components and strict TypeScript; all research features explicitly unavailable with no fabricated market data.

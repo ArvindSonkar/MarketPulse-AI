@@ -1,6 +1,6 @@
 # Foundation decisions
 
-Decision ID: P1-T01. Reviewed: 2026-12-18. Original scope: repository layout/toolchain policy. P1-T02 now implements only the minimal backend and its isolated dependency environment; its resolved versions/evidence are recorded below. No provider, container or executable CI workflow exists.
+Decision ID: P1-T01. Reviewed: 2026-12-18. Original scope: repository layout/toolchain policy. P1-T02 now implements only the minimal backend and its isolated dependency environment; its resolved versions/evidence are recorded below. P1-T04 now adds the validated local container stack; no provider or executable CI workflow exists.
 
 ## Runtime and package-manager decisions
 
@@ -12,7 +12,7 @@ Decision ID: P1-T01. Reviewed: 2026-12-18. Original scope: repository layout/too
 | Backend packages | uv; pyproject.toml plus uv.lock | [toolchain.json](../../toolchain.json) | Resolve one reproducible dependency graph and isolated .venv; select and record an exact stable uv version in P1-T02. |
 | Frontend libraries | Next.js App Router, React, TypeScript | P1-T03 package.json/package-lock.json | Select currently supported mutually compatible package versions when initializing; Next.js minimum Node requirement is satisfied by the selected line. |
 | Service execution | Linux workers; WSL2/Linux containers on Windows | [toolchain.json](../../toolchain.json) | Celery does not support native Windows. FastAPI/offline tests may run natively once verified. |
-| Database/queue/model services | PostgreSQL/pgvector, Redis, MLflow; Docker Compose plugin | P1-T04 manifest, not yet created | Select compatible versions and immutable image references together during infrastructure work. |
+| Database/queue/model services | PostgreSQL/pgvector, Redis, MLflow; Docker Compose plugin | P1-T04 manifest and runtime acceptance verified | Select compatible versions and immutable image references together during infrastructure work. |
 
 These are **version-line selectors, not exact patch locks**. toolchain.json is the canonical decision record and the validator checks agreement with .nvmrc and .python-version. No tool automatically installs or upgrades a runtime from this file. Before initializing each application, resolve the current security-patched version within its selected line, record exact interpreter/runtime/package-manager versions and distribution provenance, pin CI/container versions, and commit the appropriate dependency lock. An unsupported/missing patch or incompatible dependency blocks that implementation task rather than causing a silent fallback. A line change requires updating this record, selectors and validation expectations together.
 
@@ -37,6 +37,16 @@ Resolved direct libraries: Next.js 16.5.3, React/React DOM 19.3.1, TypeScript 6.
 Architecture: static App Router shell plus dynamic same-origin status route; only the server-only entry reads BACKEND_API_BASE_URL. Fixed health/readiness paths, redacted schema reconstruction, three-second upstream/five-second browser deadlines, 16 KiB body caps, no redirects or credentials, no-store responses. Default service-only readiness does not imply data/model availability. No backend CORS changes, provider calls, authentication or infrastructure implementation were introduced. See [frontend runbook](../../frontend/README.md) and session log for evidence and remaining limits.
 
 Sources reviewed during initialization/recovery: [Next.js installation](https://nextjs.org/docs/app/getting-started/installation), [Next.js ESLint compatibility](https://nextjs.org/docs/app/api-reference/config/eslint), [ESLint version support](https://eslint.org/version-support/), [official Node releases](https://nodejs.org/dist/index.json) and public npm registry package/peer metadata. Existing Edge exercised desktop/mobile layouts; Linux and other browsers remain unverified.
+
+### P1-T04 validated infrastructure (2026-12-22)
+
+PostgreSQL 18.7/pgvector 1.0.0, Redis 8.12.2 and MLflow 3.18.2 are pinned by immutable image index digest in [compose.yaml](../../infra/compose.yaml). [Image provenance](../../infra/IMAGES.md) records exact digests and upstream sources. PostgreSQL 18 data mounts /var/lib/postgresql; MLflow uses local SQLite/artifacts without provider/model workloads. JSON-form YAML supports standard-library policy checks; actual Compose and runtime acceptance passed.
+
+User-provisioned Rancher Desktop dockerd/Moby was verified with Windows CLI 29.9.3-rd, Linux Engine 29.9.2/amd64, Compose v5.7.0 and default context. The sandbox cannot access Docker's named pipe; normal approved Windows execution works. Rancher WSL and Windows localhost networking pass; separate Ubuntu integration remains unavailable and optional. No Docker Desktop subscription, daemon/firewall or socket permission change was required.
+
+The development project bridge uses explicit and default 127.0.0.1 publication. An initial internal-only network prevented host mappings; checker now verifies actual bindings and host protocols. This bridge permits outbound connectivity; telemetry is off and no paid credentials/workloads are configured. Disposable persistence tests remain internal/portless with separate named volumes. Local file secrets, authenticated PostgreSQL/Redis and bounded resources/logs are retained. See [runbook](../../infra/README.md) for limits and commands.
+
+PASS: Compose config/up/wait, service health/authentication/pgvector, Windows/Rancher-WSL networking, isolated SQL/Redis/MLflow metadata/artifact persistence after restart and recreation, and cleanup. Fifteen offline tests and relevant application regressions pass. MLflow test request timeout is bounded to 15 seconds after a five-second post-restart timeout; no retries or relaxed data assertions. P1-T04 is COMPLETED; production authentication/TLS/backups, ARM, native Ubuntu integration, application adapters and CI remain unverified/later work.
 
 ## Compatibility evidence
 
@@ -68,7 +78,7 @@ Keep all paid providers disabled and a zero budget in .env.example. Credentials 
 
 ## Windows setup and provisioning sequence
 
-This sequence records the provisioning policy; P1-T02 completed the backend portion described above. P1-T03 also completed isolated frontend provisioning; infrastructure remains future work:
+This sequence records the provisioning policy; P1-T02 completed the backend portion described above. P1-T03 completed isolated frontend provisioning and P1-T04 verified the local Rancher Desktop stack:
 
 1. Keep the existing Windows checkout and all uncommitted work. Check Get-Command and --version for tools; use UTF-8 when reading Markdown with Windows PowerShell. Do not change global Git ownership exceptions.
 2. For P1-T02, provision a supported stable uv and a current CPython 3.13 patch through the normal permission mechanism. Verify uv --version and the exact interpreter path/version; record provenance. Use a backend-local .venv and uv.lock. Documentation validators also run on the existing Python 3.10 because they use only its standard library; that does not qualify it for application development.
@@ -102,4 +112,4 @@ python scripts/validate_workflow.py
 
 The foundation validator checks required documents/paths, declaration types and agreement, supported chosen lines, Linux worker policy, safe flags, decision sections, links and whitespace. --scaffold-only additionally requires the frontend/backend/infra/workflows directories to contain only their placeholder README files. It does not inspect installed runtime versions, download anything or prove application compatibility. After later application initialization, use its default mode to check decisions without rejecting legitimate source files.
 
-Backend tests/lint/type checks now exist; see backend/README.md. The original scaffold-only check is historical and should not be run against legitimate application source. Update [state](../development/DEVELOPMENT_STATE.md), [tracker](../development/TASK_TRACKER.md), [handover](../development/HANDOVER.md), [log](../development/SESSION_LOG.md) and the phase contract after validation, then stop. P1-T03 is completed with frontend tests/build and connectivity evidence; P1-T04 is next in tracker order.
+Backend tests/lint/type checks now exist; see backend/README.md. The original scaffold-only check is historical and should not be run against legitimate application source. Update [state](../development/DEVELOPMENT_STATE.md), [tracker](../development/TASK_TRACKER.md), [handover](../development/HANDOVER.md), [log](../development/SESSION_LOG.md) and the phase contract after validation, then stop. P1-T04 is completed with live/network/persistence evidence; P1-T05 is next only when separately authorized.

@@ -1,6 +1,6 @@
 # Session log
 
-## 2026-12-18 — P1-T01 — recovery and pre-implementation checkpoint
+## 2026-12-18 â€” P1-T01 â€” recovery and pre-implementation checkpoint
 
 - Session start: 2026-12-18T16:07:55+05:30.
 - Work performed: Read required project context, existing file inventory and validators; compared Phase 0 acceptance criteria and all 13 requested master-plan capabilities with source documents. No missing requirement found. Revalidated P0-T01 and selected first eligible task P1-T01; marked IN_PROGRESS before implementation.
@@ -11,7 +11,7 @@
 - Blockers: None for P1-T01. Future runtime upgrades/installations are outside this task.
 - Next recommended action: Complete only P1-T01 and stop.
 
-## 2026-12-18 — P1-T01 — implementation checkpoint
+## 2026-12-18 â€” P1-T01 â€” implementation checkpoint
 
 - Timestamp: 2026-12-18T16:12:49+05:30.
 - Work performed: Created nine scaffold/decision files; selected Node 24/npm 11 and standard CPython 3.13/uv with exact patch locking deferred to application initialization. Read official Node, Python, Next.js, Celery, uv, Docker and Microsoft sources plus maintainer FastAPI/scikit-learn metadata; references and evidence limits persisted in FOUNDATION.md. Documented Linux workers and Windows provisioning sequence without installing tools.
@@ -22,10 +22,10 @@
 - Blockers: None for scaffold. Runtime upgrades/uv provisioning belong to subsequent implementation tasks.
 - Next recommended action: Finish P1-T01 validation and records, then stop.
 
-## 2026-12-18 — P1-T01 — validated completion
+## 2026-12-18 â€” P1-T01 â€” validated completion
 
 - Timestamp: 2026-12-18T16:15:22+05:30.
-- Task: P1-T01 Repository scaffold and toolchain decisions — COMPLETED. Phase 01 is IN_PROGRESS (1/6 complete); 49 later tasks remain NOT_STARTED.
+- Task: P1-T01 Repository scaffold and toolchain decisions â€” COMPLETED. Phase 01 is IN_PROGRESS (1/6 complete); 49 later tasks remain NOT_STARTED.
 - Work performed: Reconciled actual project status, tool limitations and exact next-task recovery; clarified the existing master-plan budget requirement with pre-dispatch reservations, retry accounting and a hard approved cap. Kept paid/live flags disabled and all application initialization outside this task.
 - New files (9): .nvmrc, .python-version, toolchain.json, frontend/README.md, backend/README.md, infra/README.md, .github/workflows/README.md, docs/architecture/FOUNDATION.md, scripts/validate_foundation.py.
 - Existing files updated (10): README.md, ROADMAP.md, CHANGELOG.md, docs/development/MASTER_PLAN.md, DEVELOPMENT_STATE.md, TASK_TRACKER.md, HANDOVER.md, KNOWN_ISSUES.md, SESSION_LOG.md, phases/PHASE_01.md. All original work preserved; .env.example, .gitignore and AGENTS.md unchanged.
@@ -38,7 +38,7 @@
 
 Append concise factual checkpoints; do not replace earlier sessions. Never invent validation results, usage or quota.
 
-## 2026-12-18 — P0-T01 — checkpoint 1
+## 2026-12-18 â€” P0-T01 â€” checkpoint 1
 
 - Started: 2026-12-18T15:39:13+05:30 (Asia/Calcutta).
 - Work performed: Read attached user request; inspected empty repository and tools; persisted initial recovery state before document implementation.
@@ -50,7 +50,7 @@ Append concise factual checkpoints; do not replace earlier sessions. Never inven
 - Blockers: None for bootstrap; tool limitations recorded for future foundation work.
 - Next recommended action: Finish P0-T01; do not start Phase 01.
 
-## 2026-12-18 — P0-T01 — checkpoint 2
+## 2026-12-18 â€” P0-T01 â€” checkpoint 2
 
 - Work performed: Created core instructions, master plan, 12 phase specifications with 50 planned application tasks, tracker, roadmap, security defaults and standard-library validator.
 - Files changed: Root documentation/security files, docs/development documents and phases, scripts/validate_workflow.py.
@@ -60,7 +60,7 @@ Append concise factual checkpoints; do not replace earlier sessions. Never inven
 - Blockers: No external bootstrap blocker.
 - Next recommended action: Resume P0-T01, fix ignore validation and rerun; do not start Phase 01.
 
-## 2026-12-18 — P0-T01 — validated completion checkpoint
+## 2026-12-18 â€” P0-T01 â€” validated completion checkpoint
 
 - Timestamp: 2026-12-18T15:47:27+05:30.
 - Work performed: Diagnosed CRLF translation using a Python Git-stdin probe; changed ignore validation to NUL delimiters; narrowed model exclusions and synthetic fixture exception; completed recovery instructions and exact next-session prompt. P0-T01 is COMPLETED; all 50 application tasks remain NOT_STARTED.
@@ -71,7 +71,7 @@ Append concise factual checkpoints; do not replace earlier sessions. Never inven
 - Blockers: None for bootstrap. npm EPERM, unavailable PATH tools, runtime support decisions and provider permissions/coverage are documented future work in KNOWN_ISSUES.md.
 - Next recommended action: Stop this session. In the next authorized session, verify bootstrap and implement only P1-T01 using HANDOVER.md. Recommended commit when authorized: `docs: initialize development workflow [P0-T01]`.
 
-## 2026-12-18 — Git checkpoint for P0-T01 and P1-T01
+## 2026-12-18 â€” Git checkpoint for P0-T01 and P1-T01
 
 - Session start: 2026-12-18T16:21:11+05:30. Scope: user explicitly authorized reviewing, committing and pushing completed project changes; no new implementation task.
 - Work performed: Inspected branch/status, tracked/staged diffs and all 34 untracked candidates. Re-read completed task contracts and recovery documents. Corrected current Git recovery wording while preserving historical session evidence. P0-T01/P1-T01 stay COMPLETED; all 49 later tasks stay NOT_STARTED.
@@ -87,7 +87,7 @@ Append concise factual checkpoints; do not replace earlier sessions. Never inven
 
 The first real staged git diff --cached --check found extra blank lines at EOF in ROADMAP.md, TASK_TRACKER.md and all 12 phase documents. Earlier empty-index checks could not detect them. Removed only those final blank lines; all task content/statuses are unchanged. Re-run the staged whitespace gate and both validators before committing. No new feature or task was implemented.
 
-## 2026-12-18 — P1-T02 — recovery and pre-implementation checkpoint
+## 2026-12-18 â€” P1-T02 â€” recovery and pre-implementation checkpoint
 
 - Started: 2026-12-18T16:32:35+05:30. Scope: only FastAPI service skeleton; no commit/push.
 - Work performed: Followed AGENTS.md read order, read foundation/issues/current phase, inspected actual repository and tracked/untracked changes. Clean main at c074cf9a14ff621984add09442000529e432d3d4; local origin/main matches. P0-T01/P1-T01 verified, no interrupted task; selected P1-T02 and marked IN_PROGRESS before implementation.
@@ -105,7 +105,7 @@ The first real staged git diff --cached --check found extra blank lines at EOF i
 - Result: installation and discovery succeeded. Optional registry registration denied; interpreter cache persistence warned about access. Explicit runtime path is available; dependency sync and tests will establish usability. No elevated retry needed for the successful install itself.
 - Remaining: backend manifest/source/tests/lock, validation and final documentation.
 
-## 2026-12-18 — P1-T02 — interruption recovery and first validation
+## 2026-12-18 â€” P1-T02 â€” interruption recovery and first validation
 
 - Recovery timestamp: 2026-12-18T16:41:24+05:30. User requested recovery after usage interruption. Retained all work; actual source was ahead of the tooling-only persisted checkpoint.
 - Recovered work: backend/.python-version, pyproject.toml, uv.lock, four source modules and three test modules. Pending uv sync result collected: SUCCESS, 31 packages installed including FastAPI 0.168.3, Pydantic 2.14.4, pydantic-settings 2.16.4, Starlette 1.10.0 and Uvicorn 0.58.0 under CPython 3.13.18.
@@ -114,21 +114,21 @@ The first real staged git diff --cached --check found extra blank lines at EOF i
 - Results: validators PASS; pytest 33 PASS with Starlette's deprecated httpx warning; mypy PASS (four source files). Ruff FAILED: one E501, three files require formatting. Status set FAILED_VALIDATION; no completion claim.
 - Next: preserve existing implementation, correct formatting and test-client dependency, validate locked environment/startup and update docs. No task after P1-T02 started.
 
-### P1-T02 recovered implementation validation — 2026-12-18T16:44:25+05:30
+### P1-T02 recovered implementation validation â€” 2026-12-18T16:44:25+05:30
 
 - Work: resumed IN_PROGRESS, formatted three existing files and replaced deprecated httpx with httpx2 2.18.1 after reading installed Starlette's compatibility code. uv.lock updated; obsolete httpx/httpcore/certifi removed by exact locked sync. No source restart.
 - Commands: local Ruff format backend; local uv add --project backend --dev httpx2; uv sync --project backend --locked --offline; uv lock --project backend --check --offline; backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/test_health.py backend/tests/test_settings.py; Ruff check backend and format --check backend; .venv/Scripts/python.exe -m mypy src from backend; inline stdlib subprocess/urllib live Uvicorn smoke harness on ephemeral loopback ports.
 - Results: 33 tests PASS with zero warnings; lint/format PASS (8 files); strict mypy PASS (4 source files); locked offline sync/check PASS. Live service health/readiness PASS 200/200, required missing dependency PASS 200/503, invalid APP_ENV startup fails with nonzero exit and raw input absent from process logs. All child processes stopped in finally blocks.
 - Remaining work: documentation reconciliation, tool/version provenance and final repository checks. P1-T02 remains IN_PROGRESS; no later task started.
 
-## 2026-12-18 — P1-T02 — recovered task completion
+## 2026-12-18 â€” P1-T02 â€” recovered task completion
 
 - Timestamp: 2026-12-18T16:48:43+05:30. P1-T02 COMPLETED; Phase 01 is 2/6 complete. Last committed checkpoint remains c074cf9; no commit/push/staging in this session.
 - Recovery result: kept the previously written application/tests/manifest/lock; collected successful dependency installation instead of restarting it. Fixed formatting/deprecated client dependency, verified the recovered service and replaced stale recovery/setup notes with executable instructions.
 - Implemented behavior: FastAPI factory with startup-only validated settings; no implicit dotenv lookup; free-only selectors, zero budget and rejection of paid/live flags; masked unused credentials; /health liveness; /ready service-only default with missing/failed/timed-out required checks returning redacted 503 responses. No external adapters activated.
 - New files (10): backend/.python-version, backend/pyproject.toml, backend/uv.lock; backend/src/marketpulse_api/__init__.py, config.py, health.py, main.py; backend/tests/conftest.py, test_health.py, test_settings.py.
 - Modified files (15): .env.example, AGENTS.md, CHANGELOG.md, README.md, ROADMAP.md, backend/README.md, docs/architecture/FOUNDATION.md, docs/development/DEVELOPMENT_STATE.md, HANDOVER.md, KNOWN_ISSUES.md, MASTER_PLAN.md, SESSION_LOG.md, TASK_TRACKER.md, phases/PHASE_01.md, toolchain.json.
-- Final commands/results: backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/test_health.py backend/tests/test_settings.py — 33 PASS, no warnings; backend/.venv/Scripts/ruff.exe check backend — PASS; Ruff format --check backend — PASS (8 files); backend/.venv/Scripts/python.exe -m mypy --config-file backend/pyproject.toml backend/src — PASS (4 source files); both repository validators/default foundation — PASS; command-scoped git diff --check — PASS. Locked offline sync/check and three real Uvicorn smoke scenarios passed at the previous checkpoint.
+- Final commands/results: backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/test_health.py backend/tests/test_settings.py â€” 33 PASS, no warnings; backend/.venv/Scripts/ruff.exe check backend â€” PASS; Ruff format --check backend â€” PASS (8 files); backend/.venv/Scripts/python.exe -m mypy --config-file backend/pyproject.toml backend/src â€” PASS (4 source files); both repository validators/default foundation â€” PASS; command-scoped git diff --check â€” PASS. Locked offline sync/check and three real Uvicorn smoke scenarios passed at the previous checkpoint.
 - Acceptance: minimal source/manifest/lock/startup docs/tests exist; expected health status verified; required unavailable dependencies produce safe 503 responses; invalid configuration fails without raw inputs in logs; import/startup/health make no provider calls. All P1-T02 criteria verified within the service skeleton scope.
 - Limits/blockers: no blocker. Windows x86-64 verified only; concrete database/Redis checks, Linux/full-stack services, frontend, providers, ML and production security remain future work. Optional registry/cache warnings are documented; explicit paths and locked sync work.
 - Remaining work: preserve uncommitted files for review. Next implementation task is P1-T03 only in a new authorized session. No paid APIs, subscriptions, private data or AI models used. All smoke servers stopped; tooling/.venv/cache remain ignored.
@@ -197,3 +197,73 @@ Final inventory: 26 new files (25 frontend files plus scripts/check_frontend_bac
 - Checkpoint document corrections: README/state/handover/tracker now identify this authorized publication step rather than stale uncommitted-only instructions; historical implementation entries remain intact. Fixed a blank line splitting the known-issues table, without changing issue contents/statuses. Exact next-session prompt locates the P1-T03 checkpoint and preserves subsequent changes.
 - Explicit staging scope: 26 new files (25 frontend files plus scripts/check_frontend_backend.py) and 15 modified project/development/runbook/configuration files. Include package-lock.json and retain existing backend uv.lock. Inspect staged stat, whitespace and full content before committing; then use a normal push to origin main and verify remote hash equals HEAD and final working tree is clean. Stop on conflicts/authentication failure; no force push or history rewrite.
 - This entry records preparation, not an unexecuted publication result. Git history and remote refs provide final commit/push evidence. Run repository validators after these notes. Stop after the authorized checkpoint; next eligible task is P1-T04 only in another session.
+
+## 2026-12-21 - P1-T04 entry checkpoint
+
+Authorized P1-T04 only. Clean main fcf5602; both diffs empty. Required documents read. Both repository validators/default mode and 33 backend tests PASS. Phase/tracker/state/handover marked IN_PROGRESS before implementation. First administrative update script stopped with NameError after phase/tracker edits; corrected immediately before implementation. Windows Docker missing; Ubuntu 24.04.3 WSL2 exists but docker reports Permission denied. Normal-permission process inspection identified manual server trees rooted at Python 25064 and cmd 3884. No unrelated services or system permissions changed.
+
+### P1-T04 manifest checkpoint
+
+Added Compose (JSON syntax, valid YAML), PostgreSQL pgvector initialization, Redis AOF/ACL configuration and non-overwriting local credential setup. Upstream metadata verified PostgreSQL 18.7, pgvector 1.0.0, Redis 8.12.2 and MLflow 3.18.2; image index digests resolved from Docker Hub/GHCR and pinned. No images pulled. Redis bookworm tag returned 404; selected published trixie tag. Compose has loopback ports, internal network, named volumes, bounded resources/logs and telemetry off. Live acceptance remains pending.
+
+Docker prerequisite confirmed unavailable: /usr/bin/docker links into absent Docker Desktop CLI, docker daemon inactive. No system installation/permission change attempted. Stop-Process returned NullReferenceException; revalidated owned root PIDs and taskkill stopped only manual server trees 25064/3884 successfully.
+
+### P1-T04 checker/runbook checkpoint
+
+Added stdlib-only static/runtime checker, isolated restart/recreation persistence test and 11 offline tests (including 12 unsafe policy mutations), plus local runbook and image provenance. Initial offline/static/compile checks PASS; Ruff found three import-order violations, corrected with scoped fix/format before continuing. No live acceptance claim. First README patch rejected duplicate delete/add target without modifying files; reapplied as update. Runtime validation remains blocked on unusable Docker.
+
+## 2026-12-22 - P1-T04 blocked acceptance checkpoint
+
+- Required live commands attempted in WSL with a Linux-only PATH: docker compose -f infra/compose.yaml config --quiet and up -d each returned docker: not found. python3 scripts/check_local_stack.py and --persistence each exited 1: Docker CLI unavailable. No schema/runtime pass claimed; status changed to BLOCKED in definition/tracker/state/handover because Docker is an external prerequisite.
+- Scope review added Docker context precedence protection and network-collision check; added tests proving a failed isolated startup cleans only its generated project. Thirteen tests now PASS. Ruff initially found SIM117 in the new test; combined context managers before the final gate. Earlier import-order failure/fix remains above.
+- Regression evidence: 33 backend tests PASS; 29 frontend tests PASS; frontend lint exits 0. Static policy, Python compilation and secret/volume/temp ignore probes PASS. No frontend/backend code or lockfile changes; no rebuild/browser rerun needed. Prior P1-T03 acceptance remains historical evidence.
+- Implementation: Compose JSON-form YAML with immutable image versions; PostgreSQL extension init, Redis ACL/AOF; MLflow SQLite/artifacts, telemetry/paid/live off; loopback publication/internal bridge; bounded resources/logging; credential helper; live/static/isolated persistence checker; tests and runbooks. No actual development secrets created; temporary setup test credentials removed automatically. Public registry metadata queried; no images pulled or providers contacted.
+- Documentation reconciled: task contract/tracker/state/handover/log/issues/changelog plus README/ROADMAP/master plan/foundation. P1-T04 is BLOCKED, Phase 01 3/6 complete, all 46 later tasks NOT_STARTED. Main remains fcf5602; changes unstaged, no commit/push. Exact next-session instruction and acceptance commands are in HANDOVER.md. Final scoped lint/format, workflow/foundation default mode and Git whitespace gates follow this record.
+
+Final P1-T04 checkpoint gates: workflow and foundation validators/default mode PASS; static infrastructure policy PASS; 13 offline tests PASS; scoped Ruff check/format PASS (3 files); Python compilation PASS; Git whitespace and secret/volume/temp ignore probes PASS. No frontend/backend source/lock changes; no staged changes; 12 modified records/runbook files and 7 new infrastructure/check/test files. Manual ports 3000/8000 closed. Task remains BLOCKED solely on required live Docker acceptance; stop here without P1-T05, commit or push.
+
+## 2026-12-22 - Rancher Desktop P1-T04 recovery
+
+Read mandatory workflow/foundation/runbook files and all untracked implementation; inspected both Git diffs, status, branch and recent commits. Main remains fcf5602, 12 modified/7 new P1-T04 files preserved, index empty. Both repository validators/default mode PASS. Docker absent from inherited PATH; found installed Rancher CLI under user AppData and selected it for this process only. Sandbox denied Docker config/named-pipe access; normal-permission inspection succeeded: CLI 29.9.3-rd, Engine 29.9.2 linux/amd64, Compose v5.7.0, default context, Rancher Desktop WSL Distribution. These observed versions differ from the user reported CLI 29.4.1 and are recorded without changing tools. No project containers/volumes existed. Marked P1-T04 IN_PROGRESS in phase/tracker/state/handover before runtime work. No architecture/system permissions changes, commit or push.
+
+### Rancher runtime startup checkpoint
+
+Existing credential setup created ignored local secret files without printing values; static policy and all 13 offline tests PASS. Real docker compose -f infra/compose.yaml config --quiet PASS with Compose v5.7.0. Existing up -d is downloading pinned images; startup/health/persistence not yet complete. Backend/frontend regressions and Ubuntu integration inspection are running. No manifest/source changes.
+
+### Rancher host-network failure checkpoint
+
+Pinned images pulled and Compose up/up --wait succeeded. All three containers healthy; default checker PASS for versions/auth/pgvector/MLflow. Required Windows host tests failed at 5432, 6379 and 5000 with connection refused, repeated outside sandbox. Compose ps shows only exposed container ports, not host mappings. Existing checker inspects requested HostConfig bindings rather than active NetworkSettings bindings; it missed this. Marked FAILED_VALIDATION and investigating internal-network semantics. Isolated persistence is still running. Ubuntu integration unavailable; Rancher WSL distro has working Docker 29.9.2/socket. Backend 33 tests/lint/format/mypy and frontend 29 tests/lint/types PASS. No permission or architectural change yet.
+
+### Scoped networking correction selected
+
+Resumed IN_PROGRESS after identifying the prepared manifest conflict: internal-only Docker network suppresses host publication on this Engine. Docker Compose networking documentation confirms internal networks are intended for services unreachable outside the container network. Keep the same three services/images/volumes and explicit loopback bindings, use a standard project bridge with loopback default binding, and retain an internal portless network for disposable persistence tests. Strengthen the checker to inspect actual published ports and exercise host protocols; add PostgreSQL invalid-password rejection. This is required to satisfy existing local-network acceptance, not a Rancher-specific architecture replacement. No daemon/firewall/integration settings will change.
+
+### Network implementation / persistence diagnostic checkpoint
+
+Updated only manifest networking plus checker/tests: development bridge defaults to loopback publication; disposable projects retain an internal portless network. Checker now verifies active Docker bindings, Windows host PostgreSQL SCRAM challenge, Redis auth and MLflow Host protection; PostgreSQL invalid password must fail. Static policy and 15 offline tests PASS; initial new host-probe lint nested-context warning corrected. First old-code persistence run reached post-restart checking then exited with a redacted Docker command error; disposable cleanup ran. Diagnose exact operation on the next run rather than claiming persistence success. Prior host failure preserved above.
+
+### Host networking acceptance recovered
+
+Compose config PASS; down without --volumes preserved development storage and recreated the network/services with the scoped bridge correction. up --wait PASS; all three active published bindings now explicitly 127.0.0.1. Strengthened default checker PASS, including PostgreSQL valid/invalid authentication plus host SCRAM challenge, Redis unauthenticated rejection/authenticated host PING, pgvector SQL/version, MLflow health/version/UI and untrusted Host rejection. Independent Windows and Rancher WSL /health both HTTP 200/OK. Isolated persistence diagnostic rerun pending. No Rancher daemon/firewall changes.
+
+### Persistence timeout correction
+
+Diagnostic rerun reproduced failure after restart: container-side urllib timed out at the 5-second HTTP deadline (no data mismatch established). Test cleanup succeeded. Runtime resources: 8 CPUs / 16594784256 bytes RAM; development MLflow OOMKilled false, restart count zero. Recorded FAILED_VALIDATION for persistence and resumed IN_PROGRESS for scoped test fix: HTTP deadline 15 seconds (still bounded by outer 30-second Docker execution), no retry, endpoint-specific redacted failure diagnostics. All exact data/version/security assertions retained. Windows netstat confirms listeners only on 127.0.0.1 for 5432/6379/5000.
+
+### Usage-limit interruption recovered - 2026-12-22
+
+Read current state/tracker/handover/log/phase and inspected Git status/diffs before changes; prior required project/foundation/runbook context retained. Collected pending tool session 38153: exit 0, persistence PASS after restart AND recreation. Read-only Docker inspection confirms three healthy development containers, correct digest images, 127.0.0.1 active bindings and three original named volumes; no marketpulse-check containers/networks/volumes remain. No code restart, image download or volume deletion. Reconciled stale state/handover before continuing. Final live spot check and documentation gates remain; prior backend/frontend regression evidence still applies because code/locks are unchanged.
+
+## 2026-12-22 - P1-T04 completed after interruption recovery
+
+- Recovered final isolated test exit 0: PostgreSQL row, Redis value, MLflow experiment metadata and text artifact survived graceful restart and container recreation. Exact assertions retained, no retries. Docker inventory confirms all disposable test containers/network/volumes removed; original three development volumes preserved.
+- Final recovery checks PASS: Compose config and strengthened default live checker, all health/version/auth/pgvector/host protocols, 15 offline infrastructure tests/static policy, scoped Ruff lint/format, both repository validators/default mode and whitespace gate. Existing source compilation/ignore probes PASS. Backend 33 tests/lint/format/mypy and frontend 29 tests/lint/typecheck passed before interruption and were not unnecessarily repeated; source and lockfiles remain unchanged. No build/browser rerun claimed for this infrastructure task.
+- Observed environment: Rancher Desktop Moby; Windows CLI 29.9.3-rd, Linux Engine 29.9.2/amd64, Compose v5.7.0, default context, 8 CPUs and 16594784256 bytes VM memory. Windows named-pipe access needs normal approved permissions; Ubuntu integration unavailable. Rancher WSL socket and Windows-to-WSL loopback access verified, without daemon/firewall/ACL changes.
+- In-scope fixes preserved: project bridge with explicit/default loopback binding instead of internal-only development network; actual publication and host-protocol checks; PostgreSQL invalid-password rejection; MLflow HTTP test timeout 15 seconds after recorded five-second failure. Disposable networks remain internal and portless. No paid credentials/workloads or telemetry.
+- Marked P1-T04 COMPLETED in phase/tracker/state/handover after mandatory acceptance succeeded. Phase 01 4/6; all 46 later tasks remain NOT_STARTED. Reconciled README/ROADMAP/master plan/foundation/runbook/provenance/issues/changelog and repository notes. Three development containers remain running and healthy; no test resources. No commit/push or P1-T05. Final post-record validators/whitespace gates follow.
+
+Final post-completion gates: both repository validators/default mode and Git whitespace PASS. Manual review restored the tracker status-enum wording accidentally altered during status recovery (task statuses were already correct). All 20 candidate text files (13 modified, 7 new) pass UTF-8/whitespace and generated-local-secret exclusion checks; secrets remain ignored, index empty, HEAD fcf5602. No unrelated application changes. Three healthy development containers/volumes retained, no disposable test resources; P1-T04 COMPLETED and stop.
+
+## Authorized P1-T04 Git checkpoint preparation
+
+User authorized commit and normal push with message feat: add local infrastructure stack [P1-T04]. Reviewed staged/unstaged changes and all 20 candidate files; generated local credentials absent from candidate contents. P1-T04 COMPLETED, Phase 01 4/6, P1-T05 NOT_STARTED. Both repository validators/default mode and whitespace PASS. Local/remote main matched fcf5602 before checkpoint. Paid/live defaults remain disabled; static infrastructure validation confirms policy. Only administrative state/handover/tracker notes adjusted to reflect authorization; implementation unchanged. Stage explicit reviewed paths, inspect staged content/whitespace, commit and normal push; verify remote hash/clean tree afterward. This entry is preparation evidence, not a claim of unexecuted publication.

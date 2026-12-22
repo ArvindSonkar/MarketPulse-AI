@@ -1,0 +1,75 @@
+{
+  "name": "marketpulse-local",
+  "services": {
+    "postgres": {
+      "image": "pgvector/pgvector:1.0.0-pg18-trixie@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d",
+      "environment": {
+        "POSTGRES_USER": "marketpulse",
+        "POSTGRES_DB": "marketpulse",
+        "POSTGRES_PASSWORD_FILE": "/run/secrets/postgres_password",
+        "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256"
+      },
+      "secrets": ["postgres_password"],
+      "ports": ["127.0.0.1:5432:5432"],
+      "volumes": [
+        "postgres_data:/var/lib/postgresql",
+        {"type": "bind", "source": "./postgres/init.sql", "target": "/docker-entrypoint-initdb.d/001-vector.sql", "read_only": true, "bind": {"create_host_path": false}}
+      ],
+      "healthcheck": {
+        "test": ["CMD-SHELL", "PGPASSWORD=$$(cat /run/secrets/postgres_password) psql -h 127.0.0.1 -U marketpulse -d marketpulse -Atqc \"SELECT extversion FROM pg_extension WHERE extname = 'vector'\" | grep -qx '1.0.0'"],
+        "interval": "5s", "timeout": "5s", "retries": 24, "start_period": "30s"
+      },
+      "networks": ["local"],
+      "security_opt": ["no-new-privileges:true"],
+      "mem_limit": "1g", "cpus": 1.0, "pids_limit": 256, "shm_size": "128m",
+      "restart": "no", "stop_grace_period": "30s",
+      "logging": {"driver": "local", "options": {"max-size": "10m", "max-file": "3"}}
+    },
+    "redis": {
+      "image": "redis:8.12.2-trixie@sha256:f0f308ce3b9a22a57e11df9e8d7fdfc48daf4351c3ca3d2c017a2fb0e9df071a",
+      "command": ["redis-server", "/usr/local/etc/redis/redis.conf"],
+      "secrets": ["redis_password", "redis_acl"],
+      "ports": ["127.0.0.1:6379:6379"],
+      "volumes": [
+        "redis_data:/data",
+        {"type": "bind", "source": "./redis/redis.conf", "target": "/usr/local/etc/redis/redis.conf", "read_only": true, "bind": {"create_host_path": false}}
+      ],
+      "healthcheck": {
+        "test": ["CMD-SHELL", "REDISCLI_AUTH=$$(cat /run/secrets/redis_password) redis-cli --no-auth-warning ping | grep -qx PONG"],
+        "interval": "5s", "timeout": "5s", "retries": 24, "start_period": "10s"
+      },
+      "networks": ["local"],
+      "security_opt": ["no-new-privileges:true"],
+      "mem_limit": "512m", "cpus": 0.5, "pids_limit": 128,
+      "restart": "no", "stop_grace_period": "30s",
+      "logging": {"driver": "local", "options": {"max-size": "10m", "max-file": "3"}}
+    },
+    "mlflow": {
+      "image": "ghcr.io/mlflow/mlflow:v3.18.2@sha256:fd627a926b12cc242fa12617b5709dfe3b272a842b85ede1d7117a3edd4ee5e7",
+      "entrypoint": ["mlflow"],
+      "command": ["server", "--host", "0.0.0.0", "--port", "5000", "--workers", "1", "--backend-store-uri", "sqlite:////mlflow-data/mlflow.db", "--artifacts-destination", "/mlflow-data/artifacts", "--serve-artifacts", "--allowed-hosts", "localhost:*,127.0.0.1:*", "--cors-allowed-origins", "http://127.0.0.1:5000,http://localhost:5000", "--x-frame-options", "DENY"],
+      "environment": {"MLFLOW_DISABLE_TELEMETRY": "true", "DO_NOT_TRACK": "true", "HOME": "/tmp", "PAID_PROVIDERS_ENABLED": "false", "PAID_API_CALLS_APPROVED": "false", "PAID_API_BUDGET_INR": "0", "LIVE_TRADING_ENABLED": "false"},
+      "ports": ["127.0.0.1:5000:5000"],
+      "volumes": ["mlflow_data:/mlflow-data"],
+      "read_only": true,
+      "tmpfs": ["/tmp:rw,noexec,nosuid,size=128m"],
+      "cap_drop": ["ALL"],
+      "security_opt": ["no-new-privileges:true"],
+      "healthcheck": {
+        "test": ["CMD", "python", "-c", "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:5000/health',timeout=3); assert r.status == 200"],
+        "interval": "5s", "timeout": "5s", "retries": 24, "start_period": "40s"
+      },
+      "networks": ["local"],
+      "mem_limit": "1g", "cpus": 1.0, "pids_limit": 256,
+      "restart": "no", "stop_grace_period": "30s",
+      "logging": {"driver": "local", "options": {"max-size": "10m", "max-file": "3"}}
+    }
+  },
+  "networks": {"local": {"driver": "bridge", "driver_opts": {"com.docker.network.bridge.host_binding_ipv4": "127.0.0.1"}}},
+  "volumes": {"postgres_data": {}, "redis_data": {}, "mlflow_data": {}},
+  "secrets": {
+    "postgres_password": {"file": "./secrets/postgres_password"},
+    "redis_password": {"file": "./secrets/redis_password"},
+    "redis_acl": {"file": "./secrets/redis_acl"}
+  }
+}

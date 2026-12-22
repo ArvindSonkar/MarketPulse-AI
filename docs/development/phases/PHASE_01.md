@@ -6,11 +6,11 @@ Establish a reproducible repository and local service skeleton without introduci
 
 ## Entry and exit gates
 
-P1-T01, P1-T02 and P1-T03 are COMPLETED; later tasks are NOT_STARTED. Phase 01 remains IN_PROGRESS (3/6 tasks complete). Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
+P1-T01 through P1-T04 are COMPLETED; P1-T05/P1-T06 remain NOT_STARTED. Phase 01 remains IN_PROGRESS (4/6 tasks complete). Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
 
 ## Validation convention
 
-Commands run from the repository root. P1-T01 repository checks and P1-T02 backend checks now exist; P1-T03 commands now exist; P1-T04 through P1-T06 remain **future acceptance targets**. Backend commands below use the isolated Windows interpreter; Linux uses backend/.venv/bin/python or the locked uv environment. Implement later checks within their task and record actual results. Use disposable local test data for integration, never production data. Tests use synthetic fixtures/mocks and no paid calls. Document changes to acceptance commands with a reason.
+Commands run from the repository root. P1-T01 repository checks and P1-T02 backend checks now exist; P1-T03 commands now exist; P1-T04 runtime acceptance is verified; P1-T05/P1-T06 remain **future acceptance targets**. Backend commands below use the isolated Windows interpreter; Linux uses backend/.venv/bin/python or the locked uv environment. Implement later checks within their task and record actual results. Use disposable local test data for integration, never production data. Tests use synthetic fixtures/mocks and no paid calls. Document changes to acceptance commands with a reason.
 
 ## P1-T01 — Repository scaffold and toolchain decisions
 
@@ -90,13 +90,24 @@ Validation setup: use Node 24.24.0/npm 11.21.3 as documented in frontend/README.
 - Validation commands:
 
 ```powershell
+python scripts/init_local_stack.py
+python scripts/check_local_stack.py --static
+python -m unittest discover -s scripts/tests -p test_local_stack.py -v
 docker compose -f infra/compose.yaml config --quiet
 docker compose -f infra/compose.yaml up -d
+docker compose -f infra/compose.yaml up -d --wait --wait-timeout 180
 python scripts/check_local_stack.py
+python scripts/check_local_stack.py --persistence
+python scripts/validate_workflow.py
+python scripts/validate_foundation.py
 ```
 
-- Status: NOT_STARTED
-- Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
+- Status: COMPLETED
+- Known blockers: None for P1-T04 acceptance. Native Ubuntu Docker integration is unavailable; the Windows CLI to Rancher WSL Engine workflow is verified. Production authentication/backups and application adapters remain later work.
+
+Completion evidence (2026-12-22): recovered existing implementation and completed runtime acceptance using Rancher Desktop Moby (Windows CLI 29.9.3-rd, Linux Engine 29.9.2, Compose v5.7.0, default context). Compose config/up/wait, PostgreSQL 18.7 authentication and pgvector 1.0.0 SQL, Redis 8.12.2 authentication, MLflow 3.18.2 APIs, all health checks and Windows/Rancher-WSL loopback networking PASS. Isolated test verified SQL, Redis, MLflow metadata and text artifact survival after restart and container recreation; cleanup confirmed with no test resources remaining. Fifteen offline tests, static policy, script lint/format/compilation, both repository validators/default mode and Git whitespace/ignore checks PASS. Backend 33 tests/lint/format/mypy and frontend 29 tests/lint/typecheck PASS; source/locks unchanged. No commit/push or P1-T05. Failure/recovery evidence is preserved in SESSION_LOG.md.
+
+Scoped runtime corrections: the prepared internal-only development network prevented host publication, so it now uses a project bridge with explicit/default loopback binding; disposable tests remain internal and portless. Checker verifies active bindings and host protocols, not just requested config. MLflow test HTTP deadline increased from 5 to a bounded 15 seconds following a post-restart timeout; exact persistence assertions retained and no automatic retries. Commands include setup and isolated persistence to enforce the original contract. Run using the environment owning Docker; see infra/README.md.
 
 ## P1-T05 — Offline CI and quality checks
 

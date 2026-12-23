@@ -34,3 +34,9 @@ Final live fresh dotenv configuration and actual postgres/redis outage/recovery 
 ## P2-T01 completion - 2026-12-23
 
 23 synthetic contract cases PASS. Shared runner exit 0: 57 backend tests/one explicit live skip, lint/format/mypy, 16 stdlib tests, frontend 29 tests/lint/typecheck/build, CI/repository validators. No blocker; point-in-time helper conservatively uses observed/retrieved timestamps, not event date. Actual provider semantics/licensing and authorization remain later tasks. No new dependencies, API calls, models, infrastructure operations, commit/push or P2-T02. Phase 02 1/4 IN_PROGRESS; P2-T01 COMPLETED.
+
+## P2-T02 limitations - 2026-12-23
+
+No acceptance blocker. Budget accounting is process-local/nondurable; all concurrent requests in one approved run must share a ledger. Reusing an approval with a fresh ledger after restart or across independent workers is unsupported. Durable/distributed accounting must precede paid workers/comparisons. Trusted composition owns approvals, clock, bindings and upper cost bounds; no real billing receipts or authentication UI exists. The factory conservatively retains upper bounds on all outcomes. Concrete adapter permissions/credentials/prices remain future review. No actual paid integration is activated. Earlier skeleton-only provider/settings notes are superseded by P2-T01/P2-T02; free defaults remain unchanged.
+
+Production paid-provider activation prerequisite: implement and validate durable, shared budget enforcement across processes/restarts and billing reconciliation (including uncertain charges) before activation. Track this with P10-T02 budget/comparison work and the production release gates; P2-T04 mock adapters do not authorize activation. This checkpoint implements neither prerequisite.

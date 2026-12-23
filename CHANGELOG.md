@@ -44,3 +44,7 @@ Added opt-in authenticated PostgreSQL/pgvector and Redis readiness, locked drive
 ## P2-T01
 
 Added typed provider protocols, immutable provenance/availability envelopes, capability registry, redacted error mapping and 23 synthetic contract tests. No concrete adapters or network calls.
+
+## P2-T02 - 2026-12-23
+
+Added typed provider selectors, fail-closed settings, injected four-protocol factory, scoped/expiring run approvals, exact atomic budget reservations and conservative settlement. Reuses P2-T01 registry/envelopes/errors and rejects future knowledge timestamps. Redacted exception contexts and added 58 synthetic gate tests. Free defaults and disabled paid flags preserved; no concrete adapters, dependencies, calls, models or infrastructure changes. Phase 02 2/4 complete; P2-T03 not started.

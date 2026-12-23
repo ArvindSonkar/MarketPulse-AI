@@ -1,17 +1,15 @@
-# Handover - P2-T01 COMPLETED
+# Handover - P2-T02 COMPLETED
 
-Phase 01 remains COMPLETED (6/6). Phase 02 IN_PROGRESS (1/4); P2-T01 COMPLETED. Stop here. P2-T02 and later tasks remain NOT_STARTED.
+Phase 02 IN_PROGRESS (2/4). P2-T01/P2-T02 COMPLETED; P2-T03/P2-T04 NOT_STARTED. Stop here. P2-T02 commit and normal push authorized; publication verification follows.
 
-Baseline 3ae32606ea6da753bef76eae5f90c0b997a1f6bb verified against live GitHub main from clean checkout; hosted run 51167035975 SUCCESS verified in prior publication session. New contracts-only changes are uncommitted; no push.
+P2-T01 checkpoint 0c230ec54f05ecc676480d1ef4e7ec77c7c3417b verified against clean local main, origin/main and live remote at entry. GitHub API independently verified [Offline quality run 51171884263](https://github.com/ArvindSonkar/MarketPulse-AI/actions/runs/51171884263) SUCCESS for that SHA. Current P2-T02 changes are uncommitted.
 
-See [provider contracts](../architecture/PROVIDER_CONTRACTS.md). Added providers/contracts.py (typed requests, four structural async protocols, immutable discriminated envelopes and payloads), providers/registry.py (injected metadata, capability checks, redacted errors/parser), and tests/providers/test_contracts.py (explicitly synthetic deterministic fixtures).
+Implemented config.py selectors and fail-closed guards; providers/budget.py immutable scoped/expiring approval and lock-protected exact micro-INR reservations/settlement; providers/factory.py injected four-protocol facade with registry/envelope/provenance/time validation and redacted errors. Tests/providers/test_configuration.py contains 58 deterministic synthetic acceptance cases. No adapters, routes or dependencies added; defaults and .env.example remain free/disabled.
 
-Validation: 23 contract tests PASS. Shared quality runner exit 0: 57 backend tests, one explicitly skipped live infrastructure test, backend lint/format/mypy, 16 stdlib tests, frontend 29 tests/lint/typecheck/build, static infrastructure policy and both repository/CI validators. No infrastructure restart or volume modification. No dependencies/lock changes, external provider calls, models, ingestion, predictions or trading. Paid flags remain disabled.
+Validation: mandatory 58 acceptance cases PASS; final full backend 115 PASS, one explicitly skipped live infrastructure case; Ruff check/format and strict mypy PASS. Shared runner completed with 16 stdlib tests, static infrastructure policy, workflow/foundation/CI validators and frontend 29 tests/lint/typecheck/build PASS. Backend rerun after final arithmetic/envelope hardening PASS. Final record/secret/whitespace checks are in SESSION_LOG.md. No live infrastructure rerun needed: source/volumes/configuration unchanged.
 
-Temporal policy: event time may be unknown/scheduled; observation <= retrieval; conservative as-of eligibility requires both knowledge timestamps <= cutoff. Preserve revision/source/model/input IDs. This provides a contract, not a backtesting engine or guarantee that an adapter's timestamps are truthful. Absence states are separate from zero. Error boundaries expose stable codes only; future adapters must avoid logging raw payloads/validation errors. No automatic retry/fallback, selection, paid/hybrid/comparison mode or authorization gate implemented.
+See [configuration design](../architecture/PROVIDER_CONFIGURATION.md). One ledger must be shared across an approved run; it is not durable/distributed. Restart requires new approval accounting for prior/uncertain spend. Environment flags are insufficient authorization. Adapter bounds must cover all potential costs; factory retains the full bound even on success/error/cancellation because billing receipts do not yet exist. No retry/fallback, automatic approval, model download or paid access. Groww token policy remains provisional until P2-T04 official contract review.
 
-Next task, only after authorization: P2-T02 - Configuration, budget and approval gates. Its contract is in PHASE_02.md. Do not infer authorization from this handover.
+Next only after authorization: P2-T03 - Free market, GDELT, RSS and Ollama adapters. Review current official permissions/terms/capabilities, implement free adapters with offline fixtures through these existing gates. No paid fallback or automatic downloads. Preserve development data and volumes. Read AGENTS.md and inspect all modified/untracked files before continuing. Do not repeat completed implementation.
 
-Resume instruction: Follow AGENTS.md and this handover; inspect uncommitted P2-T01 changes and existing validation evidence, run repository validators, and await explicit authorization to publish or begin P2-T02. Preserve existing infrastructure and disabled paid defaults.
-
-Suggested commit: feat: define provider contracts and capability registry [P2-T01]
+Suggested commit: feat: add provider configuration and approval budget gates [P2-T02]

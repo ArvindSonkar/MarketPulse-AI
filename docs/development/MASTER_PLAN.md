@@ -108,10 +108,14 @@ Each task has focused offline acceptance checks plus relevant integration checks
 
 A task is COMPLETED only when deliverables exist, acceptance checks ran successfully, relevant regressions are addressed, and phase/tracker/state/handover/log agree. Required failures mean FAILED_VALIDATION; missing external prerequisites mean BLOCKED. A production claim additionally requires restoration drills, security review, operating runbooks and documented limitations. Bootstrap validation proves documentation consistency only, not application correctness.
 
-Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](../architecture/LOCAL_DEVELOPMENT.md). P2-T01 contracts/registry are COMPLETED; Phase 02 IN_PROGRESS (2/4). P2-T02 COMPLETED; P2-T03 requires separate authorization. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.
+Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](../architecture/LOCAL_DEVELOPMENT.md). P2-T01 contracts/registry are COMPLETED; Phase 02 IN_PROGRESS (3/4). P2-T02 COMPLETED; P2-T03 COMPLETED offline; P2-T04 requires separate authorization. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.
 
 P2-T01 adds offline typed provider contracts, provenance/time/availability envelopes, capability registry and synthetic tests. No concrete provider adapters or external calls exist.
 
 P2-T02 adds typed selectors, an injected provider factory, explicit scoped/expiring run approvals, exact atomic budget reservations and redacted failures. Free/local defaults remain unchanged. See [configuration architecture](../architecture/PROVIDER_CONFIGURATION.md). No concrete adapters, external provider calls or paid activation.
 
 Production paid-provider activation prerequisite: implement and validate durable, shared budget enforcement across processes/restarts and billing reconciliation (including uncertain charges) before activation. Track this with P10-T02 budget/comparison work and the production release gates; P2-T04 mock adapters do not authorize activation. This checkpoint implements neither prerequisite.
+
+All future tasks must follow [permanent engineering standards](ENGINEERING_STANDARDS.md), proportionately to scope. P2-T03 is COMPLETED offline; no live calls or paid activation.
+
+P2-T03 adds offline adapters and bounded injected transport; source entitlement/live verification remain explicit deployment prerequisites. See [provider policy](../architecture/PROVIDER_POLICY.md) and [adapter design](../architecture/FREE_ADAPTERS.md). Earlier no-adapter statements are historical checkpoint descriptions.

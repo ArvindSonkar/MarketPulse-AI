@@ -82,3 +82,5 @@ The P1-T02 session also verified real Uvicorn startup on ephemeral loopback port
 Follow [Phase 01](../docs/development/phases/PHASE_01.md) and [handover](../docs/development/HANDOVER.md). P1-T03 now supplies the frontend shell and server-mediated connectivity check; P1-T04/P1-T06 supply validated infrastructure and readiness. P2-T02 is completed; P2-T03 requires separate authorization. Preserve this service and its lockfile. No automatic commit, push or next-task execution.
 
 See [provider configuration and budget design](../docs/architecture/PROVIDER_CONFIGURATION.md) for trusted composition, exact reservations, expiry, redaction and process-local limitations. No concrete paid integration is enabled.
+
+P2-T03 adds offline-tested free adapters and optional metadata fields. No startup hook or route activates them. See [composition and troubleshooting](../docs/architecture/FREE_ADAPTERS.md) and [permissions](../docs/architecture/PROVIDER_POLICY.md). httpx2 is now a runtime dependency at its existing locked version. Run backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/providers/test_free_adapters.py for acceptance.

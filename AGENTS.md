@@ -2,7 +2,7 @@
 
 ## Start every session
 
-1. Read this file, then [README.md](README.md) and [MASTER_PLAN.md](docs/development/MASTER_PLAN.md).
+1. Read this file, then [README.md](README.md) and [MASTER_PLAN.md](docs/development/MASTER_PLAN.md). Read and follow [ENGINEERING_STANDARDS.md](docs/development/ENGINEERING_STANDARDS.md) proportionately to the authorized task.
 2. Read [DEVELOPMENT_STATE.md](docs/development/DEVELOPMENT_STATE.md), [TASK_TRACKER.md](docs/development/TASK_TRACKER.md), and [HANDOVER.md](docs/development/HANDOVER.md).
 3. Read the current phase document linked from the tracker. During bootstrap, use the P0-T01 definition in the tracker; before Phase 01, read [PHASE_01.md](docs/development/phases/PHASE_01.md).
 4. Inspect `git status --short --branch`, `git diff`, `git diff --cached`, the current branch and recent commits. Inspect relevant untracked files too; Git diff does not show them. An unborn branch has no HEAD.

@@ -40,8 +40,10 @@ GET /health reports liveness; GET /ready defaults to service-only readiness. Nei
 
 The repository remote is [ArvindSonkar/MarketPulse-AI](https://github.com/ArvindSonkar/MarketPulse-AI). Checkpoint c074cf9 covers P0-T01/P1-T01. P1-T02 is checkpoint 0e3b19d. The user authorized the completed P1-T03 checkpoint with message `feat: initialize Next.js dashboard skeleton [P1-T03]`; inspect Git history and remote refs for its hash and publication evidence. Future commits and pushes require authorization.
 
-Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](docs/architecture/LOCAL_DEVELOPMENT.md). P2-T01 contracts/registry are COMPLETED; Phase 02 IN_PROGRESS (2/4). P2-T02 COMPLETED; P2-T03 requires separate authorization. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.
+Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](docs/architecture/LOCAL_DEVELOPMENT.md). P2-T01 contracts/registry are COMPLETED; Phase 02 IN_PROGRESS (3/4). P2-T02 COMPLETED; P2-T03 COMPLETED offline; P2-T04 requires separate authorization. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.
 
 P2-T01 adds offline typed provider contracts, provenance/time/availability envelopes, capability registry and synthetic tests. No concrete provider adapters or external calls exist.
 
 P2-T02 adds typed selectors, an injected provider factory, explicit scoped/expiring run approvals, exact atomic budget reservations and redacted failures. Free/local defaults remain unchanged. See [configuration architecture](docs/architecture/PROVIDER_CONFIGURATION.md). No concrete adapters, external provider calls or paid activation.
+
+P2-T03 implements offline-tested free market/GDELT/RSS/Ollama adapters and secure injected transport. All live integrations remain disabled; source permissions, installed models and live compatibility are unverified. See [provider policy](docs/architecture/PROVIDER_POLICY.md), [adapter design](docs/architecture/FREE_ADAPTERS.md) and [engineering standards](docs/development/ENGINEERING_STANDARDS.md). Earlier no-adapter statements describe prior checkpoints.

@@ -6,7 +6,7 @@ Create normalized provider boundaries with free defaults, approved paid opt-in a
 
 ## Entry and exit gates
 
-Phase 02 IN_PROGRESS; P2-T01/P2-T02 COMPLETED (2/4); later tasks NOT_STARTED. Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
+Phase 02 IN_PROGRESS; P2-T01/P2-T02/P2-T03 COMPLETED (3/4); P2-T04 NOT_STARTED. Start only in an authorized session after verifying listed dependencies. Follow [AGENTS.md](../../../AGENTS.md), update [state](../DEVELOPMENT_STATE.md) before implementation and stop after one bounded task. Exit requires every task below to be COMPLETED with actual validation evidence; entering the next phase requires authorization.
 
 ## Validation convention
 
@@ -54,10 +54,10 @@ backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/providers/test
 - Validation commands:
 
 ```powershell
-python -m pytest backend/tests/providers/test_free_adapters.py
+backend/.venv/Scripts/python.exe -m pytest -W error backend/tests/providers/test_free_adapters.py
 ```
 
-- Status: NOT_STARTED
+- Status: COMPLETED
 - Known blockers: None recorded; prerequisites are represented by dependencies. Tool, license or service failures found during implementation must be recorded before proceeding.
 
 ## P2-T04 — Optional OpenAI and Groww data adapters
@@ -78,4 +78,6 @@ python -m pytest backend/tests/providers/test_paid_adapters.py backend/tests/pro
 
 P2-T01 completion (2026-12-23): typed protocols/envelopes/provenance, explicit availability, immutable capability registry and safe error boundaries implemented without adapters or dependencies. 23 deterministic synthetic contract tests PASS; shared runner PASS (57 backend tests, one explicit live skip, lint/format/mypy; 16 stdlib tests; frontend 29 tests/lint/typecheck/build; CI/workflow/foundation validators). Acceptance uses pinned backend interpreter instead of global Python. See [contract architecture](../../architecture/PROVIDER_CONTRACTS.md). P2-T02 subsequently completed; see evidence below.
 
-P2-T02 completion (2026-12-23): factory/settings/run approval/budget and redaction deliverables implemented. 58 synthetic configuration acceptance tests PASS; final backend 115 PASS/one explicit live skip; backend lint/format/strict mypy, frontend 29 tests/lint/typecheck/build, 16 stdlib tests and all repository/CI/static infrastructure validators PASS. Acceptance uses pinned backend Python because global Python is not the backend runtime. Accounting is process-local, exact micro-INR and conservative; no adapters or paid activation. P2-T03 remains NOT_STARTED.
+P2-T02 completion (2026-12-23): factory/settings/run approval/budget and redaction deliverables implemented. 58 synthetic configuration acceptance tests PASS; final backend 115 PASS/one explicit live skip; backend lint/format/strict mypy, frontend 29 tests/lint/typecheck/build, 16 stdlib tests and all repository/CI/static infrastructure validators PASS. Acceptance uses pinned backend Python because global Python is not the backend runtime. Accounting is process-local, exact micro-INR and conservative; no adapters or paid activation. P2-T03 subsequently completed offline; see evidence below.
+
+P2-T03 completion: 49 deterministic adapter acceptance cases PASS; backend 164 PASS/one explicit live skip, lint/format/strict mypy, frontend 29 tests/lint/typecheck/build, 16 stdlib tests and repository/CI/static checks PASS. Implemented adapters, secure injected HTTP transport, provider policy and permanent engineering standards. Completion is offline implementation only: market/RSS permissions and all live compatibility remain unverified, integrations disabled. No paid calls/models/downloads or P2-T04. See PROVIDER_POLICY.md and FREE_ADAPTERS.md.

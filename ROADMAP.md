@@ -1,6 +1,6 @@
 # Roadmap
 
-The documentation bootstrap, repository scaffold and minimal FastAPI/settings/health/readiness service and responsive Next.js shell, plus the validated local infrastructure stack, are implemented. Phase 01 is COMPLETED; Phase 02 is IN_PROGRESS (2/4); phases 03-12 remain NOT_STARTED. No market-intelligence feature exists yet. Each phase is gated by verified dependencies and session scope; agents stop after one bounded task and never automatically start the next phase. See the [task tracker](docs/development/TASK_TRACKER.md) for individual status and the [master plan](docs/development/MASTER_PLAN.md) for requirements.
+The documentation bootstrap, repository scaffold and minimal FastAPI/settings/health/readiness service and responsive Next.js shell, plus the validated local infrastructure stack, are implemented. Phase 01 is COMPLETED; Phase 02 is IN_PROGRESS (3/4); phases 03-12 remain NOT_STARTED. No market-intelligence feature exists yet. Each phase is gated by verified dependencies and session scope; agents stop after one bounded task and never automatically start the next phase. See the [task tracker](docs/development/TASK_TRACKER.md) for individual status and the [master plan](docs/development/MASTER_PLAN.md) for requirements.
 
 | Phase | Planned outcome | Tasks | Status | Specification |
 | --- | --- | --- | --- | --- |
@@ -19,8 +19,10 @@ The documentation bootstrap, repository scaffold and minimal FastAPI/settings/he
 
 P1-T01 establishes layout/decisions and P1-T02 adds the minimal backend. P1-T03 adds the validated dashboard shell and server-mediated connectivity boundary. **P1-T04: Local infrastructure stack** is COMPLETED with runtime/network/persistence validation on Rancher Desktop Moby. **P1-T05: Offline CI and quality checks** is COMPLETED locally; P1-T05 hosted execution succeeded. Provider integrations come later and remain free by default. Production readiness does not imply deployment authorization.
 
-P1-T05 offline CI COMPLETED with local acceptance; hosted run successful. P1-T06 COMPLETED; P2-T01 COMPLETED; P2-T02 COMPLETED; P2-T03 requires separate authorization.
+P1-T05 offline CI COMPLETED with local acceptance; hosted run successful. P1-T06 COMPLETED; P2-T01 COMPLETED; P2-T02 COMPLETED; P2-T03 COMPLETED offline; P2-T04 requires separate authorization.
 
-Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](docs/architecture/LOCAL_DEVELOPMENT.md). P2-T01 COMPLETED; Phase 02 IN_PROGRESS (2/4). P2-T02 COMPLETED; P2-T03 requires separate authorization. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.
+Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](docs/architecture/LOCAL_DEVELOPMENT.md). P2-T01 COMPLETED; Phase 02 IN_PROGRESS (3/4). P2-T02 COMPLETED; P2-T03 COMPLETED offline; P2-T04 requires separate authorization. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.
 
 P2-T02 adds typed selectors, an injected provider factory, explicit scoped/expiring run approvals, exact atomic budget reservations and redacted failures. Free/local defaults remain unchanged. See [configuration architecture](docs/architecture/PROVIDER_CONFIGURATION.md). No concrete adapters, external provider calls or paid activation.
+
+P2-T03 implements offline-tested free market/GDELT/RSS/Ollama adapters and secure injected transport. All live integrations remain disabled; source permissions, installed models and live compatibility are unverified. See [provider policy](docs/architecture/PROVIDER_POLICY.md), [adapter design](docs/architecture/FREE_ADAPTERS.md) and [engineering standards](docs/development/ENGINEERING_STANDARDS.md). Earlier no-adapter statements describe prior checkpoints.

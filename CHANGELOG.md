@@ -48,3 +48,7 @@ Added typed provider protocols, immutable provenance/availability envelopes, cap
 ## P2-T02 - 2026-12-23
 
 Added typed provider selectors, fail-closed settings, injected four-protocol factory, scoped/expiring run approvals, exact atomic budget reservations and conservative settlement. Reuses P2-T01 registry/envelopes/errors and rejects future knowledge timestamps. Redacted exception contexts and added 58 synthetic gate tests. Free defaults and disabled paid flags preserved; no concrete adapters, dependencies, calls, models or infrastructure changes. Phase 02 2/4 complete; P2-T03 not started.
+
+## P2-T03 - 2026-12-23
+
+Added offline-tested free market, GDELT, RSS/Atom and local Ollama adapters; bounded injected HTTP transport with URL/DNS/redirect/stream safeguards, retry/quota controls and safe diagnostics. Added optional normalized metadata and 49 synthetic acceptance cases. Moved existing locked httpx2 to runtime dependencies without version changes. Established permanent ENGINEERING_STANDARDS.md and AGENTS requirement, dated provider policy and troubleshooting design. Live integrations remain disabled and unverified; no paid calls/models/infrastructure changes. Phase 02 3/4 complete; P2-T04 not started.

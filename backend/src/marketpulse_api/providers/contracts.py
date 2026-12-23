@@ -1,6 +1,6 @@
 """Immutable normalized contracts; timestamps describe knowledge, not just events."""
 
-from datetime import datetime
+from datetime import date, datetime
 from enum import StrEnum
 from typing import Annotated, Literal, Protocol, Self
 
@@ -65,12 +65,20 @@ class MarketData(Contract):
     currency: Identifier
     price: Value[Finite]
     volume: Value[Annotated[int, Field(strict=True, ge=0)]]
+    exchange: Identifier | None = None
+    source_symbol: Identifier | None = None
+    session_date: date | None = None
+    price_basis: Literal["unknown", "unadjusted", "adjusted"] = "unknown"
+    frequency: Literal["unknown", "daily"] = "unknown"
 
 
 class News(Contract):
     kind: Literal["news"] = "news"
     headline: Annotated[str, Field(min_length=1, max_length=4096)]
     text: Value[str]
+    source_url: Annotated[str, Field(max_length=4096)] | None = None
+    language: Annotated[str, Field(max_length=128)] | None = None
+    source_domain: Annotated[str, Field(max_length=253)] | None = None
 
 
 class Analysis(Contract):

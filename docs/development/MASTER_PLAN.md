@@ -4,7 +4,7 @@
 
 Build a reproducible market intelligence and research platform connecting global news and events to Indian NSE/BSE stock behavior. Begin with a versioned Nifty 500 universe. Produce calibrated probabilistic predictions with horizons, timestamps, confidence and provenance; evaluate matured outcomes and use supervised learning to test improvements over time.
 
-The current baseline contains the documentation workflow, scaffold and minimal FastAPI/settings/health/readiness backend with offline tests. All market-intelligence components below remain PLANNED. [Foundation decisions](../architecture/FOUNDATION.md) select Node 24/npm 11 and CPython 3.13/uv; the backend now pins CPython 3.13.18/uv 0.14.0 with a dependency lock. P1-T03 adds the responsive Next.js shell and server-mediated typed connectivity check with Node 24.24.0/npm 11.21.3 and locked dependencies. P1-T04 local infrastructure is validated; Linux workers remain future work. Completion requires actual deliverables and executed acceptance evidence. Self-learning means governed supervised retraining on verified labels, never uncontrolled autonomous production changes.
+The current baseline contains the documentation workflow, scaffold and minimal FastAPI/settings/health/readiness backend with offline tests. Provider boundaries/adapters are offline-tested; ingestion, persistence and market-intelligence workflows below remain PLANNED. [Foundation decisions](../architecture/FOUNDATION.md) select Node 24/npm 11 and CPython 3.13/uv; the backend now pins CPython 3.13.18/uv 0.14.0 with a dependency lock. P1-T03 adds the responsive Next.js shell and server-mediated typed connectivity check with Node 24.24.0/npm 11.21.3 and locked dependencies. P1-T04 local infrastructure is validated; Linux workers remain future work. Completion requires actual deliverables and executed acceptance evidence. Self-learning means governed supervised retraining on verified labels, never uncontrolled autonomous production changes.
 
 ## Required capabilities and phase ownership
 
@@ -84,7 +84,7 @@ Backtests must model fees, slippage, liquidity constraints and executable timing
 
 ## Provider and cost policy
 
-Provider selection must be configuration based, capability checked and fail closed. Default selectors are `free`, `gdelt_rss` and `ollama`; these are proposed adapter identifiers, not existing integrations. Paid selection requires the paid enable flag, an explicitly approved run, a positive budget limit and required credentials. Network checks must be mocked in CI. Free quota exhaustion causes delay, a visible degraded state or another permitted free source, never billing.
+Provider selection must be configuration based, capability checked and fail closed. Default selectors are `free`, `gdelt_rss` and `ollama`; adapters exist offline, but live application integrations remain disabled. Paid selection requires the paid enable flag, an explicitly approved run, a positive budget limit and required credentials. Network checks must be mocked in CI. Free quota exhaustion causes delay, a visible degraded state or another permitted free source, never billing.
 
 Budget enforcement must occur before dispatch: reserve estimated cost for in-flight work, reject requests that would exceed the approved cap, and reconcile actual/uncertain spend conservatively, including retries and concurrent jobs. Stop a comparison at its cap; approval must never imply unlimited spending. P2-T02 now implements process-local atomic reservations and conservative accounting. Durable/distributed comparison accounting remains P10-T02 work; the example configuration keeps paid access disabled.
 
@@ -108,7 +108,7 @@ Each task has focused offline acceptance checks plus relevant integration checks
 
 A task is COMPLETED only when deliverables exist, acceptance checks ran successfully, relevant regressions are addressed, and phase/tracker/state/handover/log agree. Required failures mean FAILED_VALIDATION; missing external prerequisites mean BLOCKED. A production claim additionally requires restoration drills, security review, operating runbooks and documented limitations. Bootstrap validation proves documentation consistency only, not application correctness.
 
-Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](../architecture/LOCAL_DEVELOPMENT.md). P2-T01 contracts/registry are COMPLETED; Phase 02 IN_PROGRESS (3/4). P2-T02 COMPLETED; P2-T03 COMPLETED offline; P2-T04 requires separate authorization. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.
+Phase 01 closure: P1-T06 COMPLETED with authenticated service readiness and real outage/recovery acceptance. Phase 01 COMPLETED (6/6). See [local runbook](../architecture/LOCAL_DEVELOPMENT.md). P2-T01 contracts/registry are COMPLETED; Phase 02 COMPLETED (4/4, offline scope). P2-T02 COMPLETED; P2-T03 COMPLETED offline; P2-T04 COMPLETED offline; P3-T01 requires separate authorization. P1-T05 hosted run 51048583498 independently confirmed SUCCESS.
 
 P2-T01 adds offline typed provider contracts, provenance/time/availability envelopes, capability registry and synthetic tests. No concrete provider adapters or external calls exist.
 
@@ -119,3 +119,5 @@ Production paid-provider activation prerequisite: implement and validate durable
 All future tasks must follow [permanent engineering standards](ENGINEERING_STANDARDS.md), proportionately to scope. P2-T03 is COMPLETED offline; no live calls or paid activation.
 
 P2-T03 adds offline adapters and bounded injected transport; source entitlement/live verification remain explicit deployment prerequisites. See [provider policy](../architecture/PROVIDER_POLICY.md) and [adapter design](../architecture/FREE_ADAPTERS.md). Earlier no-adapter statements are historical checkpoint descriptions.
+
+P2-T04 completes optional offline OpenAI/Groww adapters with capability-scoped direct dispatch gates, exact atomic reservations, versioned estimates and synthetic isolation tests. No paid activation or live provider requests. See [paid adapter design](../architecture/PAID_ADAPTERS.md). Durable shared budgets, crash recovery and billing reconciliation remain production prerequisites. Phase 03 remains NOT_STARTED.

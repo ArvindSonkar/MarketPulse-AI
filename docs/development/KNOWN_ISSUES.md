@@ -44,3 +44,28 @@ Production paid-provider activation prerequisite: implement and validate durable
 ## P2-T03 deployment limitations
 
 Offline acceptance passes, not live interoperability. Alpha Vantage intended-use/redistribution entitlement unresolved; no publisher RSS feed approved. Keep both disabled pending documented permission. Installed Ollama model/license and cloud-disabled server verification pending; no downloads. No complete NSE/BSE/Nifty 500 coverage or daily close-time guarantee. News batches require collect(); the single-envelope contract returns first item. Strict older wire readers require coordinated deployment for additive metadata fields. Per-transport quota is nondurable and must not reset source allowance across runs/processes; no automatic reset. HTTP TLS/SNI and provider schemas need separately authorized live smoke tests. Existing process-local paid accounting limitation and durable shared billing prerequisites remain. No Redis caching/database persistence added.
+
+## P2-T04 limitations - 2026-12-23
+
+No offline acceptance blocker. Live API/TLS interoperability remains unverified. Reviewed OpenAI
+snapshot gpt-4.1-mini-2025-04-14 is deprecated; a fresh model/availability/versioned-price review
+is required before live use, never automatic substitution. Explicit all-in currency/fee/tax
+ceiling is operator input, not a verified market rate. Provider-reported token counts produce
+an estimated charge, not a reconciled invoice. Full-context reservation is deliberately loose
+and can deny otherwise cheap requests. No safe configuration means no dispatch.
+
+Groww account entitlements, current subscription price, intended-use/redistribution/retention
+permission and read-only credential scope remain unresolved. Only mapped NSE/BSE CASH quotes
+exist offline; no history, derivatives, account or trading support. Subscription allocations
+are bookkeeping bounds, not per-request prices or subscription purchases. Real-time delivery
+and complete market coverage are not established. Positive permission references alone do
+not establish a license. All live bindings remain absent.
+
+Accounting/quotas remain process-local and nondurable. One ledger must cover the approved run;
+one shared adapter/client per credential is required, but other processes/clients remain
+unaccounted for. Do not restart a spent approval or recreate clients to reset limits. Durable
+shared enforcement, crash recovery and billing reconciliation are mandatory before production
+paid activation; track with P10-T02 and production release gates. Trusted Python composition
+is not a malicious-code sandbox. Synthetic offline success establishes neither permission
+nor production billing safety. Earlier P2-T02 statements deferring concrete adapters are
+superseded by P2-T03/P2-T04. Existing free-source/model restrictions remain unchanged.

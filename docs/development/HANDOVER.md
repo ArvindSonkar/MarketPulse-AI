@@ -1,23 +1,51 @@
-# Handover - P2-T03 COMPLETED offline
+# Handover
 
-Phase 02 IN_PROGRESS (3/4); P2-T04 NOT_STARTED. Stop at this boundary. P2-T03 commit/normal push authorized; verification follows.
+P2-T04 COMPLETED for authorized offline scope; Phase 02 COMPLETED (4/4). P3-T01 remains NOT_STARTED and requires separate authorization. HEAD remains 4ff8869fb3b52b954d690f77f62d7769eb163380; prior hosted run 51323163992 SUCCESS. Nothing staged, committed or pushed during P2-T04.
 
-Baseline d70ca6154ceed4bbce026717989a15331b603a2b verified on clean local main and live remote at entry; preceding publication session independently confirmed hosted run 51270500218 SUCCESS. All current changes are uncommitted P2-T03 plus authorized permanent engineering standards.
+Follow [engineering standards](ENGINEERING_STANDARDS.md), [provider policy](../architecture/PROVIDER_POLICY.md) and [paid design/troubleshooting](../architecture/PAID_ADAPTERS.md). AGENTS.md already mandates the permanent standards; no new exceptions.
 
-Read [engineering standards](ENGINEERING_STANDARDS.md), now mandatory through AGENTS.md, [provider policy](../architecture/PROVIDER_POLICY.md) and [adapter architecture/recovery](../architecture/FREE_ADAPTERS.md).
+Implemented four paid modules: paid_gate.py (adapter-owned capability/run/budget enforcement and single-use concrete dispatch authority), paid_openai.py (bounded structured text analysis, versioned integer pricing and usage estimate), paid_groww.py (entitlement/expiry-gated CASH quote only), paid_http.py (fixed HTTPS routes, no retry/redirect, bounded streams/cleanup). Reused registry, normalized provenance, factory and atomic ledger. Optional analysis metadata and explicit capability approval preserve existing defaults. Three deterministic test files cover 57 cases. Policy and design include dated official references and unresolved limits.
 
-Implemented free_market.py (compact unadjusted daily, explicit symbol map and permissions), free_news.py (GDELT/RSS/Atom metadata/deduplication), free_ollama.py (local analysis/embeddings), free_transport.py (bounded deadlines/retries/quotas/structured logs) and free_http.py (fixed endpoints, exact feeds, public DNS pinning/TLS hostname, redirect denial, bounded streams/cleanup). Optional contract metadata preserves URLs/language/exchange/session/basis. Existing factory/registry/gates reused. News collect() returns a bounded batch; news() preserves the single-record contract. No persistence/cache/workers/routes added.
+Newly executed validation: 57 acceptance PASS; final backend 221 PASS/one explicit live-infrastructure skip; Ruff check/format, strict mypy PASS. Shared quality runner exit 0: 16 stdlib tests, frontend 29 tests/lint/types/production build, workflow/foundation/CI/static infrastructure checks PASS. Final backend rerun covers seven additional cases and diagnostic fields added after the runner began. Offline lock check PASS (36 packages) after sandbox cache denial and normal-permission retry. Dependencies/locks unchanged. Final record/credential/whitespace gates recorded in SESSION_LOG.md.
 
-Moved already-locked httpx2 from dev to runtime: no new versions or downloads. Initial offline resolver cache failure and sandbox cache denial recorded; direct dependency metadata reclassification validated by offline uv lock --check (36 packages). All test records/credentials are synthetic.
+Only official documentation web research and read-only Git checkpoint verification used external services. All provider transport calls in tests are synthetic mocks. No live provider requests, paid calls/expenditure, model/dependency downloads or infrastructure/volume changes. No actual credentials required. Paid flags remain disabled; no application bindings added. Alpha Vantage and publisher RSS remain disabled pending intended-use permission.
 
-Validation: 49 adapter acceptance tests PASS; full backend 164 PASS/one explicit live skip; Ruff check/format/strict mypy PASS. Shared runner exit 0 with frontend 29 tests/lint/typecheck/build, 16 stdlib tests, static infrastructure/CI/repository checks. Final SNI review against installed httpcore2 corrected hostname to str; targeted 49 tests/lint/format/mypy rerun PASS. No live provider calls, model downloads, paid dispatch, infrastructure/volume changes or P2-T04.
+Production limitations: OpenAI reviewed snapshot is deprecated, live model/rates must be reviewed anew; no substitution. Groww subscription/market entitlements, redistribution rights and read-only credential scope unresolved. Historical capabilities disabled. Live HTTP/API/model interoperability, installed Ollama model/license and complete NSE/BSE/Nifty 500 coverage unverified. Budgets/quotas are process-local/nondurable; all requests in a run must share the ledger, and all account usage needs accounting. Missing usage/ambiguous failures retain full reservation. Usage-derived estimates are not verified invoices. Durable shared enforcement, crash recovery and billing reconciliation are mandatory production prerequisites; P2-T04 does not implement them.
 
-Deployment limits: market source standard terms cover personal non-commercial use; this project's intended-use permission is unresolved. No RSS publisher approved. These adapters remain disabled. Local Ollama requires verified installed model/license and server cloud-disabled configuration; no such verification claimed. No live TLS/provider interoperability or complete NSE/BSE/Nifty 500 coverage claimed. Quota allowance is per shared transport, counts attempts and never auto-resets; do not recreate a transport to evade provider quotas. API settings alone never activate adapters. Production paid activation still requires durable shared accounting/billing reconciliation.
+Resume safely: inspect staged/unstaged/untracked changes and final log, retain completed implementation and validations. Rerun only affected checks. Publication needs explicit authorization. Do not start Phase 03 automatically or use paid/live calls to validate this offline task.
 
-Resume: inspect all staged/unstaged/untracked files and final log evidence. Preserve implementation. Only after authorization start P2-T04 using its existing definition; source permissions and live checks require separate explicit authorization. No need to reinstall existing dependencies or rerun unchanged infrastructure.
+Exact next task: **P3-T01 - Schema and migration baseline**, dependency P2-T04. Scope: durable identities, market bars, news, ingestion runs, event embeddings, audit metadata, migrations, constraints and repository interfaces. Deliverables: database models, migration chain and migration/repository integration tests. Acceptance: apply to empty local test database and reapply safely; uniqueness/time constraints reject bad records; pgvector dimensions and versions explicit. Planned command: `python -m pytest backend/tests/integration/test_migrations.py backend/tests/integration/test_repositories.py`. The tests do not yet exist. Dependency ready; verify isolated database/tooling and obtain authorization before implementation. Preserve development volumes.
 
-Suggested commit: feat: add offline free provider adapters and engineering standards [P2-T03]
+Suggested commit: feat: add gated optional OpenAI and Groww data adapters [P2-T04]
 
-## P2-T03 interruption recovery
+## File inventory (24)
 
-Recovered final checkpoint without implementation changes. The final acceptance evidence is 49 adapter cases, superseding the earlier 45-case progress report. Reused recorded full backend 164 PASS/one explicit live skip, frontend 29 PASS/lint/typecheck/build, backend lint/format/strict mypy, 16 stdlib tests and offline lock validation; tested implementation and test files are unchanged. Reviewed HTTP DNS pinning, redirect/stream boundaries, permission gates, retries, redaction and no paid fallback. Newly executed workflow/foundation/CI validators, git diff --check, credential/exclusion/UTF-8 review PASS. Parsed old/new lockfiles: all package versions and third-party dependency/artifact entries identical; only existing httpx2 classification changes. All 24 candidate files preserved; empty index; no infrastructure/frontend/default configuration changes. P2-T03 remains COMPLETED offline, Phase 02 3/4, P2-T04 NOT_STARTED. Source entitlement/live compatibility limitations remain; no live provider calls, downloads, expenditure, commit or push. No mandatory implementation work remained.
+Created (8):
+
+- backend/src/marketpulse_api/providers/paid_gate.py
+- backend/src/marketpulse_api/providers/paid_groww.py
+- backend/src/marketpulse_api/providers/paid_http.py
+- backend/src/marketpulse_api/providers/paid_openai.py
+- backend/tests/providers/conftest.py
+- backend/tests/providers/test_isolation.py
+- backend/tests/providers/test_paid_adapters.py
+- docs/architecture/PAID_ADAPTERS.md
+
+Modified (16):
+
+- AGENTS.md (current inventory only; standards reference preserved)
+- CHANGELOG.md
+- README.md
+- ROADMAP.md
+- backend/README.md
+- backend/src/marketpulse_api/providers/budget.py
+- backend/src/marketpulse_api/providers/contracts.py
+- backend/src/marketpulse_api/providers/factory.py
+- docs/architecture/PROVIDER_POLICY.md
+- docs/development/DEVELOPMENT_STATE.md
+- docs/development/HANDOVER.md
+- docs/development/KNOWN_ISSUES.md
+- docs/development/MASTER_PLAN.md
+- docs/development/SESSION_LOG.md
+- docs/development/TASK_TRACKER.md
+- docs/development/phases/PHASE_02.md

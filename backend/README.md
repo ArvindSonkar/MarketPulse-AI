@@ -22,6 +22,12 @@ The bootstrap Python only installs uv into tmp/tooling; backend execution uses i
 
 Do not share .venv between Windows and WSL. Future Celery workers run on Linux. Dependency changes require an intentional uv lock update and relevant validation; a routine sync must use --locked. An offline sync succeeds only after the required packages/interpreter have been cached.
 
+P2-T04 adds optional offline-tested OpenAI analysis and Groww CASH quote adapters, with explicit
+capability-scoped approval and direct-call budget gates. No live bindings are composed by default.
+See [paid design/recovery](../docs/architecture/PAID_ADAPTERS.md) and dated
+[provider policy](../docs/architecture/PROVIDER_POLICY.md). No dependency change; production
+paid activation still requires durable shared enforcement, crash recovery and billing reconciliation.
+
 ## Start and stop
 
 From the repository root:

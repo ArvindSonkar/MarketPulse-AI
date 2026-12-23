@@ -20,6 +20,7 @@ from marketpulse_api.providers.contracts import (
     Query,
     TextQuery,
 )
+from marketpulse_api.providers.paid_gate import GuardedAdapter
 from marketpulse_api.providers.registry import (
     CapabilityRegistry,
     ErrorCode,
@@ -119,7 +120,17 @@ class ProviderFactory:
             raise ProviderError(ErrorCode.UNAVAILABLE)
         ticket = None
         ledger = self._ledger
-        if provider_id in {"openai", "groww"}:
+        target = {
+            Capability.MARKET: binding.market,
+            Capability.NEWS: binding.news,
+            Capability.ANALYSIS: binding.analysis,
+            Capability.EMBEDDINGS: binding.embeddings,
+        }[capability]
+        guarded = isinstance(target, GuardedAdapter)
+        if guarded and isinstance(target, GuardedAdapter):
+            if not target.gate.matches(settings, ledger, self._run_id):
+                raise ProviderError(ErrorCode.PERMISSION)
+        if provider_id in {"openai", "groww"} and not guarded:
             credential = (
                 settings.openai_api_key if provider_id == "openai" else settings.groww_access_token
             )

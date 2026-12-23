@@ -8,7 +8,7 @@ from typing import Annotated
 
 from pydantic import AwareDatetime, Field
 
-from marketpulse_api.providers.contracts import Contract, Identifier
+from marketpulse_api.providers.contracts import Capability, Contract, Identifier
 from marketpulse_api.providers.registry import ErrorCode, ProviderError
 
 Money = Annotated[
@@ -23,6 +23,7 @@ class RunApproval(Contract):
     provider_ids: frozenset[Identifier] = Field(min_length=1)
     budget_inr: Money
     expires_at: AwareDatetime
+    capabilities: frozenset[Capability] = frozenset()
 
 
 def valid_money(amount: Decimal, *, zero: bool = False) -> bool:

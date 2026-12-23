@@ -36,7 +36,7 @@ git -c safe.directory=C:/Users/arso0922/Desktop/MarketPulse/MarketPulse-AI statu
 | P2-T01 | Provider contracts and capability registry | P1-T06 | COMPLETED | [Phase 02](phases/PHASE_02.md) |
 | P2-T02 | Configuration, budget and approval gates | P2-T01 | COMPLETED | [Phase 02](phases/PHASE_02.md) |
 | P2-T03 | Free market, GDELT, RSS and Ollama adapters | P2-T02 | COMPLETED | [Phase 02](phases/PHASE_02.md) |
-| P2-T04 | Optional OpenAI and Groww data adapters | P2-T03 | NOT_STARTED | [Phase 02](phases/PHASE_02.md) |
+| P2-T04 | Optional OpenAI and Groww data adapters | P2-T03 | COMPLETED | [Phase 02](phases/PHASE_02.md) |
 | P3-T01 | Schema and migration baseline | P2-T04 | NOT_STARTED | [Phase 03](phases/PHASE_03.md) |
 | P3-T02 | NSE/BSE security master and Nifty 500 universe | P3-T01 | NOT_STARTED | [Phase 03](phases/PHASE_03.md) |
 | P3-T03 | Historical market data ingestion | P3-T02 | NOT_STARTED | [Phase 03](phases/PHASE_03.md) |
@@ -78,4 +78,4 @@ git -c safe.directory=C:/Users/arso0922/Desktop/MarketPulse/MarketPulse-AI statu
 | P12-T03 | Performance and release validation | P12-T02 | NOT_STARTED | [Phase 12](phases/PHASE_12.md) |
 | P12-T04 | Production handover and release decision | P12-T03 | NOT_STARTED | [Phase 12](phases/PHASE_12.md) |
 
-P0-T01 through P2-T03 are COMPLETED. Phase 01 remains COMPLETED (6/6); Phase 02 IN_PROGRESS (3/4). P2-T03 COMPLETED offline; P2-T04 requires separate authorization. No commit/push or paid activity in this session.
+P0-T01 through P2-T04 are COMPLETED (provider adapters: offline scope). Phase 01 remains COMPLETED (6/6); Phase 02 COMPLETED (4/4). P3-T01 NOT_STARTED and requires separate authorization. No commit/push or paid activity in P2-T04; live readiness remains unverified.

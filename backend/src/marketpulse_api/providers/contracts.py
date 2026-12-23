@@ -86,6 +86,10 @@ class Analysis(Contract):
     input_record_id: Identifier
     model_version: Identifier
     summary: Value[str]
+    input_tokens: Annotated[int, Field(strict=True, ge=0)] | None = None
+    output_tokens: Annotated[int, Field(strict=True, ge=0)] | None = None
+    pricing_version: Identifier | None = None
+    usage_estimate_inr: str | None = None
 
 
 class Embeddings(Contract):

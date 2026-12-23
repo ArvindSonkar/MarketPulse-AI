@@ -2,6 +2,14 @@
 
 Only record actual repository changes. Planned functionality belongs in ROADMAP.md and phase documents.
 
+## P2-T04 - Optional paid adapters (2026-12-23)
+
+- Added offline-tested Responses analysis and Groww CASH quotes, adapter-owned capability/run/expiry gates and single-use concrete HTTP dispatch authority. No order/account/fund routes, hidden retries, model substitution or paid fallback.
+- Reused atomic process-local ledger/factory/contracts; added versioned exact micro-INR bounds and explicit provider usage estimates. Unknown usage/ambiguous failures retain the full reservation; no invoice accuracy claim.
+- Added 57 synthetic acceptance tests; final backend 221 PASS/one live skip, frontend 29 PASS, lint/format/types/build and repository/CI checks PASS. Existing dependencies and locks unchanged.
+- Dated official policy, architecture, troubleshooting and resumable records synchronized. Reviewed OpenAI snapshot deprecated; Groww entitlement/licensing/scope unresolved. All live bindings disabled. Durable shared budgets, crash recovery and billing reconciliation remain prerequisites.
+- Phase 02 COMPLETED (4/4 offline). P3-T01 NOT_STARTED. No provider calls, expenditure, model downloads, infrastructure changes, commit or push.
+
 ## Unreleased - 2026-12-22
 
 - Completed P1-T04 on Rancher Desktop Moby: digest-pinned PostgreSQL 18.7/pgvector 1.0.0, Redis 8.12.2 and MLflow 3.18.2 with persistent volumes, authenticated health checks, local credentials, telemetry off and resource limits.
